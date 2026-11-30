@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "name": "Vietnamese labels and units",
+      "passed": true
+    },
+    {
+      "name": "Weekly YoY chart uses current and prior ISO week",
+      "passed": true
+    },
+    {
+      "name": "Weekly table exposes previous ISO and growth",
+      "passed": true
+    },
+    {
+      "name": "Weekly JavaScript runtime",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

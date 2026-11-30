@@ -1,0 +1,694 @@
+{
+  "source": "isolated test fixture",
+  "checks": [
+    {
+      "name": "0/9 overview readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 overview loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 overview JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "0/9 overview six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 overview no fabricated zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 overview no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 delivery readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 delivery loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 delivery JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "0/9 delivery six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 delivery no fabricated zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 delivery no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 hub readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 hub loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 hub JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "0/9 hub six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 hub no fabricated zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 hub no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 transfer readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 transfer loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 transfer JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "0/9 transfer six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 transfer no fabricated zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 transfer no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 staff readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 staff loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 staff JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "0/9 staff six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 staff no fabricated zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 staff no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 explorer readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 explorer loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "0/9 explorer JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "0/9 explorer no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 overview readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 overview loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 overview JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "4/9 overview six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 overview no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 delivery readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 delivery loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 delivery JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "4/9 delivery six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 delivery no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 hub readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 hub loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 hub JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "4/9 hub six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 hub no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 transfer readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 transfer loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 transfer JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "4/9 transfer six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 transfer no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 staff readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 staff loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 staff JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "4/9 staff six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 staff no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 explorer readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 explorer loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4/9 explorer JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "4/9 explorer no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 overview readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 overview loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 overview JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "9/9 overview six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 overview no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 delivery readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 delivery loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 delivery JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "9/9 delivery six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 delivery no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 hub readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 hub loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 hub JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "9/9 hub six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 hub no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 transfer readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 transfer loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 transfer JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "9/9 transfer six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 transfer no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 staff readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 staff loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 staff JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "9/9 staff six KPI cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 staff no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 explorer readiness",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 explorer loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9/9 explorer JS runtime",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "9/9 explorer no page overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Sidebar collapses",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Connection metadata dialog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1366px overview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1366px delivery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1366px hub",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1366px transfer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1366px staff",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1366px explorer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1024px overview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1024px delivery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1024px hub",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1024px transfer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1024px staff",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 1024px explorer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 768px overview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 768px delivery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 768px hub",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 768px transfer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 768px staff",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 768px explorer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 390px overview",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 390px delivery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 390px hub",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 390px transfer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 390px staff",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Responsive 390px explorer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile navigation opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile navigation closes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dynamic city filter applied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Chart detail table",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CSV downloaded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "What-if results or explicit coverage refusal",
+      "passed": true,
+      "detail": "Nhu cầu lịch sử\n3.405,2\nNăng lực theo định mức điều chỉnh\n1.640\nKhả thi sau giới hạn kho\n—\nNhu cầu còn thiếu\n1.765,2\n\nKịch bản lịch sử, không phải dự báo hay số nhân viên tuyển. Giờ bổ sung phân đều các ngày; SORT giới hạn từng kho/ngày. Chưa mô phỏng lịch đến của việc và ca."
+    },
+    {
+      "name": "July comparison period",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorer multi-measure pivot",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pivot CSV downloaded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Time roll-up",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorer chart line",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorer chart bar",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorer chart stacked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorer chart area",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorer chart donut",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explorer chart table",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Discovery remove views",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Discovery new views without reload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No JavaScript exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "passed": 137,
+  "total": 137,
+  "javascript_errors": [],
+  "console_errors": []
+}

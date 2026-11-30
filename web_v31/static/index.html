@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1d3a">
+  <meta name="description" content="ExpressCourier Operations Intelligence: phân tích giao nhận, kho, trung chuyển và kế hoạch nhân sự từ Data Mart v3.1.">
+  <title>ExpressCourier · Operations Intelligence</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/vendor/echarts.min.js" defer></script>
+  <script src="/static/vendor/lucide.min.js" defer></script>
+  <script src="/static/charts.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Đến nội dung chính</a>
+<button id="scrim" class="scrim" aria-label="Đóng menu" hidden></button>
+<aside id="sidebar" aria-label="Điều hướng chính">
+  <a class="brand" href="#overview" aria-label="ExpressCourier — Tổng quan"><span class="logo">EC</span><span class="brand-copy">ExpressCourier<small>Operations Intelligence</small></span></a>
+  <nav id="nav"></nav>
+  <div class="sidebar-foot"><div class="network-mark" aria-hidden="true"><i data-lucide="route"></i></div><p>Vận hành có cơ sở.<br>Quyết định có dữ liệu.</p><div class="warehouse-version"><span class="signal"></span><span>Data Warehouse v3.1<small>Hà Nội · TP.HCM / 2024–2025</small></span></div></div>
+  <button class="collapse" id="collapse" aria-label="Thu gọn thanh điều hướng" aria-expanded="true"><i data-lucide="panel-left-close"></i><span>Thu gọn menu</span></button>
+</aside>
+<main id="content" tabindex="-1">
+  <header class="page-header"><div class="heading"><div class="breadcrumb"><button id="mobile-menu" class="icon-button" aria-label="Mở điều hướng" aria-expanded="false"><i data-lucide="menu"></i></button><span>Business Intelligence <span class="slash">/</span> Operations</span></div><h1 id="title">Tổng quan</h1><p id="subtitle">Bức tranh vận hành từ giao nhận đến nguồn lực.</p></div><button id="refresh" class="primary"><i data-lucide="refresh-cw"></i><span>Làm mới</span></button></header>
+  <section class="filterbar" aria-label="Bộ lọc phân tích">
+    <label class="period-select">Khoảng thời gian<select id="preset"><option value="july">Tháng 7/2025</option><option value="year">Năm 2025</option><option value="all">Toàn kỳ quan sát</option><option value="custom">Tùy chọn</option></select></label>
+    <label>Từ ngày<input type="date" id="from" min="2024-01-01" max="2025-12-31" value="2025-07-01"></label>
+    <label>Đến ngày <span class="muted">(không gồm)</span><input type="date" id="to" min="2024-01-02" max="2026-01-01" value="2025-08-01"></label>
+    <div id="page-filters" class="page-filters"></div>
+    <label class="granularity">Mức thời gian<select id="time-grain"><option value="year">Năm</option><option value="month">Tháng</option><option value="week">Tuần ISO</option><option value="day" selected>Ngày</option></select></label>
+    <button id="apply" class="filter-apply"><i data-lucide="sliders-horizontal"></i>Áp dụng</button>
+  </section>
+  <div id="message" role="status" aria-live="polite"></div>
+  <section id="page" aria-live="polite" aria-busy="true"></section>
+  <section class="data-status" aria-label="Trạng thái dữ liệu"><span id="status" class="status-label">Đang kiểm tra kết nối</span><span id="source">Nguồn: —</span><span id="fresh">Lần đọc / đồng bộ: —</span><span id="cutoff">Mốc nghiệp vụ: —</span><button id="connection-details" class="text-button">Chi tiết kết nối</button></section>
+  <dialog id="data-dialog"><div class="dialog-heading"><h2>Kết nối & độ phủ dữ liệu</h2><button id="close-dialog" class="icon-button" aria-label="Đóng"><i data-lucide="x"></i></button></div><div id="data-details"></div></dialog>
+  <footer><span>ExpressCourier <span class="muted">/ Operations Intelligence v3.1</span></span><span>Dữ liệu nghiệp vụ mô phỏng · Múi giờ Việt Nam</span></footer>
+</main>
+</body></html>

@@ -1,0 +1,1233 @@
+{
+  "mart_delivery.v_shipment_cohort_daily": {
+    "title": "Nhu cầu và chất lượng giao nhận",
+    "owner": "Trưởng phòng giao nhận",
+    "question": "Q1–Q2: Khu vực nào nhiều đơn, giao trễ, giao lại? Q3: tổng lưu kho mỗi đơn?",
+    "date_key": "order_date_key",
+    "date_basis": "Ngày tạo đơn; kết quả đến cutoff",
+    "grain": [
+      "order_date_key",
+      "sender_area_key",
+      "receiver_area_key",
+      "service_key"
+    ],
+    "filters": {
+      "receiver_city_id": "Thành phố nhận",
+      "sender_area_key": "Khu vực gửi",
+      "receiver_area_key": "Khu vực nhận",
+      "service_key": "Dịch vụ"
+    },
+    "groups": {
+      "receiver_city_id": "Thành phố nhận",
+      "sender_area_key": "Khu vực gửi",
+      "receiver_area_key": "Khu vực nhận",
+      "service_key": "Dịch vụ",
+      "area_pair": "Luồng gửi → nhận"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "shipment_count",
+      "delivered_count",
+      "returned_count",
+      "closed_shipment_count",
+      "sla_eligible_count",
+      "on_time_count",
+      "late_delivery_count",
+      "sla_unknown_count",
+      "attempted_shipment_count",
+      "retried_shipment_count",
+      "delivery_lead_time_minutes",
+      "delivery_lead_time_valid_count",
+      "total_dwell_minutes",
+      "total_dwell_valid_shipment_count"
+    ],
+    "metrics": {
+      "shipment_count": {
+        "label": "Số vận đơn",
+        "numerator": "shipment_count",
+        "denominator": null,
+        "unit": "đơn",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "delivered_count": {
+        "label": "Đã giao",
+        "numerator": "delivered_count",
+        "denominator": null,
+        "unit": "đơn",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "returned_count": {
+        "label": "Hoàn hàng",
+        "numerator": "returned_count",
+        "denominator": null,
+        "unit": "đơn",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "on_time_rate": {
+        "label": "Giao đúng hạn",
+        "numerator": "on_time_count",
+        "denominator": "sla_eligible_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "late_rate": {
+        "label": "Giao trễ",
+        "numerator": "late_delivery_count",
+        "denominator": "sla_eligible_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "sla_coverage": {
+        "label": "Độ phủ SLA",
+        "numerator": "sla_eligible_count",
+        "denominator": "delivered_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "retry_rate": {
+        "label": "Giao lại",
+        "numerator": "retried_shipment_count",
+        "denominator": "attempted_shipment_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "return_rate": {
+        "label": "Hoàn hàng",
+        "numerator": "returned_count",
+        "denominator": "closed_shipment_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "lead_time": {
+        "label": "Thời gian giao TB",
+        "numerator": "delivery_lead_time_minutes",
+        "denominator": "delivery_lead_time_valid_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "shipment_dwell": {
+        "label": "Tổng lưu kho TB mỗi đơn",
+        "numerator": "total_dwell_minutes",
+        "denominator": "total_dwell_valid_shipment_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "service_share": {
+        "label": "Tỷ trọng dịch vụ",
+        "numerator": "shipment_count",
+        "denominator": null,
+        "unit": "%",
+        "factor": 100,
+        "kind": "share",
+        "share_group": "service_key",
+        "remove_filter": "service_key"
+      }
+    }
+  },
+  "mart_delivery.v_delivery_attempt_cohort_daily": {
+    "title": "Lần giao và lý do thất bại",
+    "owner": "Trưởng phòng giao nhận",
+    "question": "Q2: Vì sao giao thất bại?",
+    "date_key": "order_date_key",
+    "date_basis": "Ngày tạo đơn",
+    "grain": [
+      "order_date_key",
+      "sender_area_key",
+      "receiver_area_key",
+      "service_key",
+      "task_state_key"
+    ],
+    "filters": {
+      "receiver_city_id": "Thành phố nhận",
+      "sender_area_key": "Khu vực gửi",
+      "receiver_area_key": "Khu vực nhận",
+      "service_key": "Dịch vụ"
+    },
+    "groups": {
+      "receiver_city_id": "Thành phố nhận",
+      "sender_area_key": "Khu vực gửi",
+      "receiver_area_key": "Khu vực nhận",
+      "service_key": "Dịch vụ",
+      "failure_reason": "Lý do thất bại"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "delivery_request_count",
+      "delivery_attempt_count",
+      "success_attempt_count",
+      "failed_attempt_count"
+    ],
+    "metrics": {
+      "delivery_attempt_count": {
+        "label": "Số lần giao",
+        "numerator": "delivery_attempt_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "failed_attempt_count": {
+        "label": "Lần giao thất bại",
+        "numerator": "failed_attempt_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "failure_rate": {
+        "label": "Tỷ lệ giao thất bại",
+        "numerator": "failed_attempt_count",
+        "denominator": "delivery_attempt_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "failure_reason_share": {
+        "label": "Cơ cấu lý do thất bại",
+        "numerator": "failed_attempt_count",
+        "denominator": null,
+        "unit": "%",
+        "factor": 100,
+        "kind": "share",
+        "share_group": "failure_reason",
+        "remove_filter": null
+      },
+      "success_attempt_count": {
+        "label": "Lần giao thành công",
+        "numerator": "success_attempt_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "sum"
+      }
+    }
+  },
+  "mart_hub.v_hub_visit_daily": {
+    "title": "Thời gian xử lý tại kho",
+    "owner": "Quản lý kho",
+    "question": "Q3: Kiện nằm kho bao lâu và công đoạn nào chờ lâu nhất?",
+    "date_key": "out_date_key",
+    "date_basis": "Ngày xuất kho của lượt đã đóng",
+    "grain": [
+      "out_date_key",
+      "hub_key",
+      "visit_type_key"
+    ],
+    "filters": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho",
+      "visit_type_key": "Loại lượt"
+    },
+    "groups": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho",
+      "visit_type_key": "Loại lượt"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "closed_visit_count",
+      "dwell_minutes",
+      "valid_dwell_visit_count",
+      "sort_wait_minutes",
+      "valid_sort_wait_count",
+      "sorting_minutes",
+      "valid_sorting_count",
+      "outbound_wait_minutes",
+      "valid_outbound_wait_count",
+      "no_sort_wait_minutes",
+      "valid_no_sort_wait_count",
+      "full_sort_visit_count",
+      "full_sort_dwell_minutes",
+      "full_sort_wait_minutes",
+      "full_sorting_minutes",
+      "full_sort_outbound_wait_minutes"
+    ],
+    "metrics": {
+      "closed_visit_count": {
+        "label": "Lượt đã xuất",
+        "numerator": "closed_visit_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "avg_dwell": {
+        "label": "Lưu kho TB",
+        "numerator": "dwell_minutes",
+        "denominator": "valid_dwell_visit_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "avg_sort_wait": {
+        "label": "Chờ phân loại TB",
+        "numerator": "sort_wait_minutes",
+        "denominator": "valid_sort_wait_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "avg_sort": {
+        "label": "Phân loại TB",
+        "numerator": "sorting_minutes",
+        "denominator": "valid_sorting_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "avg_outbound_wait": {
+        "label": "Chờ xuất TB",
+        "numerator": "outbound_wait_minutes",
+        "denominator": "valid_outbound_wait_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "avg_no_sort": {
+        "label": "Chờ xuất không phân loại TB",
+        "numerator": "no_sort_wait_minutes",
+        "denominator": "valid_no_sort_wait_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "sort_wait_share": {
+        "label": "Tỷ trọng chờ phân loại",
+        "numerator": "full_sort_wait_minutes",
+        "denominator": "full_sort_dwell_minutes",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "sorting_share": {
+        "label": "Tỷ trọng phân loại",
+        "numerator": "full_sorting_minutes",
+        "denominator": "full_sort_dwell_minutes",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "outbound_share": {
+        "label": "Tỷ trọng chờ xuất",
+        "numerator": "full_sort_outbound_wait_minutes",
+        "denominator": "full_sort_dwell_minutes",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      }
+    }
+  },
+  "mart_hub.v_hub_daily": {
+    "title": "Công suất và tồn kho",
+    "owner": "Quản lý kho",
+    "question": "Q4a/b: Kho nào đạt giới hạn? Tồn cuối ngày và hàng chờ xuất biến động ra sao?",
+    "date_key": "date_key",
+    "date_basis": "Ngày quan sát kho",
+    "grain": [
+      "date_key",
+      "hub_key"
+    ],
+    "filters": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho"
+    },
+    "groups": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "sort_capacity_count",
+      "sort_requested_count",
+      "sorted_count",
+      "unsorted_opening_count",
+      "unsorted_eod_count",
+      "sort_ready_new_count",
+      "sort_ready_opening_count",
+      "sort_ready_eod_count",
+      "capacity_reached_flag",
+      "valid_capacity_day_count",
+      "inbound_count",
+      "outbound_count",
+      "opening_inventory_count",
+      "closing_inventory_count",
+      "sorted_waiting_outbound_count",
+      "no_sort_inventory_count",
+      "unknown_inventory_state_count",
+      "inventory_valid_day_count",
+      "sort_balance_valid_day_count",
+      "sort_ready_balance_valid_day_count"
+    ],
+    "metrics": {
+      "inbound_count": {
+        "label": "Nhập kho",
+        "numerator": "inbound_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "outbound_count": {
+        "label": "Xuất kho",
+        "numerator": "outbound_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "sorted_count": {
+        "label": "Đã phân loại",
+        "numerator": "sorted_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "utilization": {
+        "label": "Sử dụng công suất",
+        "numerator": "sorted_count",
+        "denominator": "sort_capacity_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio",
+        "valid_flag": "valid_capacity_day_count"
+      },
+      "capacity_reached_rate": {
+        "label": "Ngày-kho đạt giới hạn",
+        "numerator": "capacity_reached_flag",
+        "denominator": "valid_capacity_day_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio",
+        "valid_flag": "valid_capacity_day_count"
+      },
+      "closing_inventory": {
+        "label": "Tồn cuối kỳ",
+        "numerator": "closing_inventory_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "last",
+        "valid_flag": "inventory_valid_day_count"
+      },
+      "opening_inventory": {
+        "label": "Tồn đầu kỳ",
+        "numerator": "opening_inventory_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "first",
+        "valid_flag": "inventory_valid_day_count"
+      },
+      "max_inventory": {
+        "label": "Tồn cao nhất theo ngày",
+        "numerator": "closing_inventory_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "daily_max",
+        "valid_flag": "inventory_valid_day_count"
+      },
+      "avg_inventory": {
+        "label": "Tồn TB theo ngày",
+        "numerator": "closing_inventory_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "daily_avg",
+        "valid_flag": "inventory_valid_day_count"
+      },
+      "unsorted_eod": {
+        "label": "Chưa phân loại cuối kỳ",
+        "numerator": "unsorted_eod_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "last",
+        "valid_flag": "sort_balance_valid_day_count"
+      },
+      "sorted_waiting": {
+        "label": "Đã phân loại chờ xuất cuối kỳ",
+        "numerator": "sorted_waiting_outbound_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "last",
+        "valid_flag": "inventory_valid_day_count"
+      },
+      "physical_response": {
+        "label": "Đáp ứng nhu cầu vật lý",
+        "numerator": "sorted_count",
+        "denominator": null,
+        "unit": "%",
+        "factor": 100,
+        "kind": "boundary_ratio",
+        "opening": "unsorted_opening_count",
+        "new": "sort_requested_count",
+        "valid_flag": "sort_balance_valid_day_count"
+      },
+      "ready_response": {
+        "label": "Đáp ứng nhu cầu ready",
+        "numerator": "sorted_count",
+        "denominator": null,
+        "unit": "%",
+        "factor": 100,
+        "kind": "boundary_ratio",
+        "opening": "sort_ready_opening_count",
+        "new": "sort_ready_new_count",
+        "valid_flag": "sort_ready_balance_valid_day_count"
+      },
+      "capacity_reached_flag": {
+        "label": "Số ngày-kho chạm giới hạn",
+        "numerator": "capacity_reached_flag",
+        "denominator": null,
+        "unit": "ngày-kho",
+        "factor": 1,
+        "kind": "sum",
+        "valid_flag": "valid_capacity_day_count"
+      }
+    }
+  },
+  "mart_transfer.v_transfer_flow_daily": {
+    "title": "Luồng kiện trung chuyển",
+    "owner": "Điều phối trung chuyển",
+    "question": "Q4c: Luồng nội thành nào nhiều kiện nhất?",
+    "date_key": "completed_date_key",
+    "date_basis": "Ngày đến kho",
+    "grain": [
+      "completed_date_key",
+      "from_hub_key",
+      "to_hub_key",
+      "transfer_direction"
+    ],
+    "filters": {
+      "city_id": "Thành phố nguồn",
+      "from_hub_key": "Kho nguồn",
+      "to_hub_key": "Kho đích",
+      "transfer_direction": "Chiều kiện"
+    },
+    "groups": {
+      "city_id": "Thành phố nguồn",
+      "from_hub_key": "Kho nguồn",
+      "to_hub_key": "Kho đích",
+      "transfer_direction": "Chiều kiện",
+      "hub_pair": "Tuyến nguồn → đích"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "transfer_count",
+      "transfer_minutes",
+      "valid_transfer_duration_count"
+    ],
+    "metrics": {
+      "transfer_count": {
+        "label": "Kiện trung chuyển",
+        "numerator": "transfer_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "avg_transfer": {
+        "label": "Thời gian chuyển TB (kịch bản cố định)",
+        "numerator": "transfer_minutes",
+        "denominator": "valid_transfer_duration_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      }
+    }
+  },
+  "mart_transfer.v_transfer_wait_daily": {
+    "title": "Thời gian chờ trung chuyển",
+    "owner": "Điều phối trung chuyển",
+    "question": "Q4c: Kiện chờ từ ready tới khởi hành bao lâu?",
+    "date_key": "departed_date_key",
+    "date_basis": "Ngày khởi hành kiện",
+    "grain": [
+      "departed_date_key",
+      "from_hub_key",
+      "to_hub_key",
+      "transfer_direction"
+    ],
+    "filters": {
+      "city_id": "Thành phố nguồn",
+      "from_hub_key": "Kho nguồn",
+      "to_hub_key": "Kho đích",
+      "transfer_direction": "Chiều kiện"
+    },
+    "groups": {
+      "city_id": "Thành phố nguồn",
+      "from_hub_key": "Kho nguồn",
+      "to_hub_key": "Kho đích",
+      "transfer_direction": "Chiều kiện",
+      "hub_pair": "Tuyến nguồn → đích"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "departed_transfer_count",
+      "transfer_wait_minutes",
+      "valid_wait_count"
+    ],
+    "metrics": {
+      "departed_transfer_count": {
+        "label": "Kiện đã khởi hành",
+        "numerator": "departed_transfer_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "avg_wait": {
+        "label": "Chờ trung chuyển TB",
+        "numerator": "transfer_wait_minutes",
+        "denominator": "valid_wait_count",
+        "unit": "phút",
+        "factor": 1,
+        "kind": "ratio"
+      }
+    }
+  },
+  "mart_transfer.v_transfer_trip_daily": {
+    "title": "Sức chở chuyến trung chuyển",
+    "owner": "Điều phối trung chuyển",
+    "question": "Q4c: Chuyến có tận dụng sức chở không?",
+    "date_key": "trip_start_date_key",
+    "date_basis": "Ngày bắt đầu chuyến",
+    "grain": [
+      "trip_start_date_key",
+      "from_hub_key",
+      "to_hub_key"
+    ],
+    "filters": {
+      "city_id": "Thành phố nguồn",
+      "from_hub_key": "Kho nguồn",
+      "to_hub_key": "Kho đích"
+    },
+    "groups": {
+      "city_id": "Thành phố nguồn",
+      "from_hub_key": "Kho nguồn",
+      "to_hub_key": "Kho đích",
+      "hub_pair": "Tuyến nguồn → đích"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "transfer_trip_count",
+      "trip_duration_minutes",
+      "valid_trip_duration_count",
+      "loaded_known_trip_count",
+      "loaded_known_parcel_count",
+      "valid_load_trip_count",
+      "valid_loaded_parcel_count",
+      "valid_parcel_capacity_count"
+    ],
+    "metrics": {
+      "transfer_trip_count": {
+        "label": "Số chuyến trung chuyển",
+        "numerator": "transfer_trip_count",
+        "denominator": null,
+        "unit": "chuyến",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "avg_loaded": {
+        "label": "Kiện TB/chuyến",
+        "numerator": "loaded_known_parcel_count",
+        "denominator": "loaded_known_trip_count",
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "ratio"
+      },
+      "fill_rate": {
+        "label": "Lấp đầy sức chở",
+        "numerator": "valid_loaded_parcel_count",
+        "denominator": "valid_parcel_capacity_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "load_coverage": {
+        "label": "Độ phủ sức chở",
+        "numerator": "valid_load_trip_count",
+        "denominator": "transfer_trip_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      }
+    }
+  },
+  "mart_staff.v_workload_daily": {
+    "title": "Khối lượng và cao điểm",
+    "owner": "Quản lý nhân sự / kế hoạch",
+    "question": "Q5: Tuần nào cao điểm theo vai trò? So với cùng kỳ năm trước?",
+    "date_key": "date_key",
+    "date_basis": "Ngày ready / hoàn thành / snapshot backlog",
+    "grain": [
+      "date_key",
+      "hub_key",
+      "role_key"
+    ],
+    "filters": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho",
+      "role_key": "Vai trò"
+    },
+    "groups": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho",
+      "role_key": "Vai trò"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "new_ready_task_count",
+      "completed_task_count",
+      "opening_backlog_count",
+      "closing_backlog_count",
+      "workload_balance_valid_flag"
+    ],
+    "metrics": {
+      "new_ready_task_count": {
+        "label": "Nhiệm vụ mới ready",
+        "numerator": "new_ready_task_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "completed_task_count": {
+        "label": "Nhiệm vụ hoàn thành",
+        "numerator": "completed_task_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "opening_backlog": {
+        "label": "Tồn nhiệm vụ đầu kỳ",
+        "numerator": "opening_backlog_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "first",
+        "valid_flag": "workload_balance_valid_flag"
+      },
+      "closing_backlog": {
+        "label": "Tồn nhiệm vụ cuối kỳ",
+        "numerator": "closing_backlog_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "last",
+        "valid_flag": "workload_balance_valid_flag"
+      },
+      "demand": {
+        "label": "Nhu cầu cần xử lý",
+        "numerator": "new_ready_task_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "demand",
+        "opening": "opening_backlog_count",
+        "new": "new_ready_task_count",
+        "valid_flag": "workload_balance_valid_flag"
+      },
+      "completion_rate": {
+        "label": "Đáp ứng nhu cầu",
+        "numerator": "completed_task_count",
+        "denominator": null,
+        "unit": "%",
+        "factor": 100,
+        "kind": "boundary_ratio",
+        "opening": "opening_backlog_count",
+        "new": "new_ready_task_count",
+        "valid_flag": "workload_balance_valid_flag"
+      }
+    }
+  },
+  "mart_staff.v_staff_capacity_daily": {
+    "title": "Năng lực và bố trí ca",
+    "owner": "Quản lý nhân sự / kế hoạch",
+    "question": "Q6: Giờ công đáp ứng nhu cầu không? Cần bố trí thêm bao nhiêu ca quy đổi?",
+    "date_key": "work_date_key",
+    "date_basis": "Ngày ca; nhu cầu theo kỳ ready",
+    "grain": [
+      "work_date_key",
+      "hub_key",
+      "role_key"
+    ],
+    "filters": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho",
+      "role_key": "Vai trò"
+    },
+    "groups": {
+      "city_id": "Thành phố",
+      "hub_key": "Kho",
+      "role_key": "Vai trò"
+    },
+    "labels": {
+      "sender_area_key": [
+        "sender_area_name",
+        "sender_area_id"
+      ],
+      "receiver_area_key": [
+        "receiver_area_name",
+        "receiver_area_id"
+      ],
+      "receiver_city_id": [
+        "receiver_city_name"
+      ],
+      "city_id": [
+        "city_name"
+      ],
+      "service_key": [
+        "service_name"
+      ],
+      "hub_key": [
+        "hub_name",
+        "hub_id"
+      ],
+      "from_hub_key": [
+        "from_hub_name"
+      ],
+      "to_hub_key": [
+        "to_hub_name"
+      ],
+      "role_key": [
+        "role_code"
+      ],
+      "visit_type_key": [
+        "visit_type_code"
+      ],
+      "task_state_key": [
+        "task_status"
+      ]
+    },
+    "base_columns": [
+      "shift_count",
+      "worked_shift_count",
+      "absent_shift_count",
+      "planned_work_minutes",
+      "available_work_minutes",
+      "planned_shift_valid_count",
+      "available_shift_valid_count",
+      "productive_minutes",
+      "productive_shift_valid_count",
+      "standard_capacity_count",
+      "standard_capacity_valid_count",
+      "standard_tasks_per_hour",
+      "productivity_eligible_shift_count",
+      "productivity_task_count",
+      "productivity_available_minutes",
+      "excluded_shift_count",
+      "excluded_task_count",
+      "activity_eligible_shift_count",
+      "activity_productive_minutes",
+      "activity_available_minutes",
+      "sort_capacity_count",
+      "feasible_sort_capacity_count",
+      "capacity_coverage_valid_flag",
+      "transfer_trip_count",
+      "transfer_parcel_count",
+      "valid_load_trip_count",
+      "valid_loaded_parcel_count",
+      "valid_parcel_capacity_count"
+    ],
+    "metrics": {
+      "shift_count": {
+        "label": "Số ca",
+        "numerator": "shift_count",
+        "denominator": null,
+        "unit": "ca",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "available_hours": {
+        "label": "Giờ công khả dụng (phần xác định)",
+        "numerator": "available_work_minutes",
+        "denominator": null,
+        "unit": "giờ",
+        "factor": 0.016666666666666666,
+        "kind": "sum"
+      },
+      "productivity": {
+        "label": "Năng suất thực tế",
+        "numerator": "productivity_task_count",
+        "denominator": "productivity_available_minutes",
+        "unit": "tác vụ/giờ",
+        "factor": 60,
+        "kind": "ratio"
+      },
+      "activity_share": {
+        "label": "Tỷ lệ thời gian hoạt động",
+        "numerator": "activity_productive_minutes",
+        "denominator": "activity_available_minutes",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "absent_rate": {
+        "label": "Tỷ lệ ca vắng",
+        "numerator": "absent_shift_count",
+        "denominator": "shift_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "standard_capacity": {
+        "label": "Năng lực định mức (phần xác định)",
+        "numerator": "standard_capacity_count",
+        "denominator": null,
+        "unit": "tác vụ",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "feasible_sort_capacity": {
+        "label": "Năng lực phân loại khả thi (phần xác định)",
+        "numerator": "feasible_sort_capacity_count",
+        "denominator": null,
+        "unit": "kiện",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "transfer_fill_rate": {
+        "label": "Lấp đầy sức chở theo ca",
+        "numerator": "valid_loaded_parcel_count",
+        "denominator": "valid_parcel_capacity_count",
+        "unit": "%",
+        "factor": 100,
+        "kind": "ratio"
+      },
+      "excluded_task_count": {
+        "label": "Nhiệm vụ bị loại khỏi mẫu",
+        "numerator": "excluded_task_count",
+        "denominator": null,
+        "unit": "lượt",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "worked_shift_count": {
+        "label": "Số ca làm việc",
+        "numerator": "worked_shift_count",
+        "denominator": null,
+        "unit": "ca",
+        "factor": 1,
+        "kind": "sum"
+      },
+      "absent_shift_count": {
+        "label": "Số ca vắng mặt",
+        "numerator": "absent_shift_count",
+        "denominator": null,
+        "unit": "ca",
+        "factor": 1,
+        "kind": "sum"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "name": "delivery default ranking table",
+      "passed": true
+    },
+    {
+      "name": "transfer default ranking table",
+      "passed": true
+    },
+    {
+      "name": "Dynamic donut total",
+      "passed": true
+    },
+    {
+      "name": "Mobile overflow final",
+      "passed": true
+    },
+    {
+      "name": "Final JavaScript runtime",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "passed": 5,
+  "total": 5
+}
