@@ -67,18 +67,20 @@ def pg_connect():
     import psycopg
     return psycopg.connect(pg_url(),connect_timeout=15)
 def publish(payload):
-    from psycopg.types.json import Jsonb
+    from snapshot_v2 import publish_v2
     if set(payload['views'])!=set(REGISTRY):raise ValueError('Không xuất bản một phần: cần đủ 9 view')
     for name,view in payload['views'].items():
         if view.get('error'):raise ValueError('View chưa đúng hợp đồng: '+name)
         validate(name,view['columns'],view['rows'])
-    with pg_connect() as c:
-        c.execute('CREATE TABLE IF NOT EXISTS public.ecdw_web_snapshot (id integer PRIMARY KEY CHECK (id=1), payload jsonb NOT NULL)')
-        c.execute('INSERT INTO public.ecdw_web_snapshot(id,payload) VALUES(1,%s) ON CONFLICT(id) DO UPDATE SET payload=EXCLUDED.payload',(Jsonb(payload),))
-        # commit occurs on exit; readers see old or new complete snapshot
+    publish_v2(payload, pg_connect)
 
-def read_cloud():
+def read_cloud(previous=None):
+    from snapshot_v2 import read_v2
     with pg_connect() as c:
+        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+        result=read_v2(c, previous)
+        if result is not None:return result
+        # Backwards-compatible reader; do not delete a previously committed v1 snapshot.
         if not c.execute("SELECT to_regclass('public.ecdw_web_snapshot')").fetchone()[0]:return {'views':{},'mode':'Render PostgreSQL','synced_at':None,'data_as_of':None}
         row=c.execute('SELECT payload FROM public.ecdw_web_snapshot WHERE id=1').fetchone()
         if not row:return {'views':{},'mode':'Render PostgreSQL','synced_at':None,'data_as_of':None}
@@ -89,7 +91,7 @@ _refreshing=False;_error=False;_retry_at=0
 def _refresh():
     global _cache,_at,_refreshing,_error,_retry_at
     try:
-        new=read_cloud() if os.environ.get('DATABASE_URL') else read_local(REGISTRY)
+        new=read_cloud(_cache) if os.environ.get('DATABASE_URL') else read_local(REGISTRY)
         with _lock:
             _cache=new;_at=time.monotonic();_error=False
     except Exception:
