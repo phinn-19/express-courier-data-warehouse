@@ -1,6 +1,8 @@
 """Semantic layer: never infer aggregation from numeric type alone."""
 from __future__ import annotations
 from collections import defaultdict
+from bisect import bisect_left
+from itertools import chain
 from datetime import date,timedelta
 from pathlib import Path
 import json, math
@@ -77,9 +79,35 @@ def evaluate(rows,s,m,a,b):
         if kind=='demand':return result(dem,dem)
         num=total(rows,n,True);return result(div(num,dem,f),num,dem)
     raise ValueError('Unknown aggregation')
+class DateIndexedRows(list):
+    """Cloud snapshot rows: select date windows without scanning every row.
+
+    Snapshot rows are read-only by contract; preserve original order so existing
+    aggregation semantics (including floating-point summation) do not change.
+    """
+    def __init__(self, rows, date_key):
+        super().__init__(rows)
+        self.date_key = date_key
+        self._positions = defaultdict(list)
+        for i, row in enumerate(self):
+            self._positions[row[date_key]].append(i)
+        self._days = sorted(self._positions)
+
+    def between(self, lo, hi):
+        start = bisect_left(self._days, lo)
+        stop = bisect_left(self._days, hi)
+        if start == 0 and stop == len(self._days):
+            return self[:]
+        positions = sorted(chain.from_iterable(self._positions[d] for d in self._days[start:stop]))
+        return [self[i] for i in positions]
+
 def filtered(rows,s,filters,a,b):
     lo,hi=key(a),key(b);dc=s['date_key']
     choices={k:{str(x) for x in (v if isinstance(v,list) else [v])} for k,v in filters.items()}
+    if isinstance(rows, DateIndexedRows) and rows.date_key == dc:
+        candidates=rows.between(lo,hi)
+        if not choices:return candidates
+        return [r for r in candidates if all(str(r.get(k)) in values for k,values in choices.items())]
     if not choices:return [r for r in rows if lo<=r[dc]<hi]
     return [r for r in rows if lo<=r[dc]<hi and all(str(r.get(k)) in values for k,values in choices.items())]
 def buckets(rows,s,group,a,b):

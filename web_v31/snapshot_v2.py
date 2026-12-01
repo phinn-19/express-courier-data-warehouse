@@ -77,7 +77,20 @@ def read_v2(c, previous=None):
     manifest = decode(record[0])
     if previous and previous.get('_snapshot_digest') == manifest['_snapshot_digest']:
         return {**manifest, 'views': previous['views'], 'mode': 'Render PostgreSQL'}
+    # Fetch compressed parts in one round trip, not one SQL query per chunk.
+    # The manifest and all parts still belong to the same repeatable-read commit.
+    expected_parts = [part for spec in manifest['views'].values() for part in spec['parts']]
+    if len(set(expected_parts)) != len(expected_parts):
+        raise RuntimeError('Duplicate cloud snapshot part')
+    records = c.execute(
+        f'SELECT part,payload FROM {TABLE} WHERE part = ANY(%s)',
+        (expected_parts,),
+    ).fetchall() if expected_parts else []
+    blobs = dict(records)
+    if set(blobs) != set(expected_parts):
+        raise RuntimeError('Incomplete cloud snapshot')
     views = {}
+    from engine import REGISTRY, DateIndexedRows
     # Share repeated immutable strings/integers; keep no large uncompressed JSON buffer.
     pool = {}
     def share(value):
@@ -88,14 +101,13 @@ def read_v2(c, previous=None):
         index = {key: i for i, key in enumerate(spec['columns'])}
         rows = []
         for part in spec['parts']:
-            record = c.execute(f'SELECT payload FROM {TABLE} WHERE part=%s', (part,)).fetchone()
-            if record is None:
-                raise RuntimeError('Incomplete cloud snapshot')
-            for values in decode(record[0]):
+            for values in decode(blobs.pop(part)):
                 if len(values) != len(index):
                     raise RuntimeError('Cloud snapshot column mismatch')
                 rows.append(CompactRow(index, [share(v) for v in values]))
         if len(rows) != spec['row_count']:
             raise RuntimeError('Cloud snapshot row count mismatch')
+        if name in REGISTRY and REGISTRY[name]['date_key'] in index:
+            rows = DateIndexedRows(rows, REGISTRY[name]['date_key'])
         views[name] = {**{k: v for k, v in spec.items() if k not in ('parts', 'row_count')}, 'rows': rows}
     return {**manifest, 'views': views, 'mode': 'Render PostgreSQL'}
