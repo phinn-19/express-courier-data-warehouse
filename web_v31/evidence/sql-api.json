@@ -1,0 +1,46 @@
+{
+  "period": [
+    "2025-07-01",
+    "2025-08-01"
+  ],
+  "checks": [
+    {
+      "view": "mart_delivery.v_shipment_cohort_daily",
+      "metric": "shipment_count",
+      "sql": 9893.0,
+      "api": 9893.0,
+      "passed": true
+    },
+    {
+      "view": "mart_delivery.v_shipment_cohort_daily",
+      "metric": "on_time_rate",
+      "sql": 56.48186314921682,
+      "api": 56.481863149216814,
+      "passed": true
+    },
+    {
+      "view": "mart_hub.v_hub_daily",
+      "metric": "closing_inventory",
+      "sql": null,
+      "api": null,
+      "passed": true
+    },
+    {
+      "view": "mart_transfer.v_transfer_trip_daily",
+      "metric": "fill_rate",
+      "sql": 15.561926605504587,
+      "api": 15.561926605504587,
+      "passed": true
+    },
+    {
+      "view": "mart_staff.v_staff_capacity_daily",
+      "metric": "productivity",
+      "sql": 3.2054665409990575,
+      "api": 3.2054665409990575,
+      "passed": true
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "writes": 0
+}

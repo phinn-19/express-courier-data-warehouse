@@ -1,0 +1,45 @@
+name: 'express_courier_dw'
+version: '1.0.0'
+config-version: 2
+
+profile: 'express_courier_dw'
+
+# Default paths preserve the legacy project. The T07 wrapper sets v3_1 only
+# in its child process; no project or legacy source files are moved.
+model-paths: ["{{ ('v3_1_t10/models' if env_var('EXPRESS_DW_STAGE', 't09') == 't10' else 'v3_1/models') if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' else 'models' }}"]
+macro-paths: ["{{ ('v3_1_t10/macros' if env_var('EXPRESS_DW_STAGE', 't09') == 't10' else 'v3_1/macros') if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' else 'macros' }}"]
+seed-paths: ["{{ 'v3_1/seeds' if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' else 'seeds' }}"]
+test-paths: ["{{ ('v3_1_t10/tests' if env_var('EXPRESS_DW_STAGE', 't09') == 't10' else 'v3_1/tests') if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' else 'tests' }}"]
+analysis-paths: ["{{ 'v3_1/analyses' if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' else 'analyses' }}"]
+snapshot-paths: ["{{ 'v3_1/snapshots' if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' else 'snapshots' }}"]
+function-paths: ["{{ 'v3_1/functions' if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' else 'functions' }}"]
+# docs-paths keeps dbt's default: the active source paths above.
+
+on-run-start:
+  - "{% if env_var('EXPRESS_DW_MODE', 'legacy') == 'v3_1' %}{{ v31_write_guard() }}{% endif %}"
+
+seeds:
+  express_courier_dw:
+    hub_attribute_changes:
+      +schema: stg
+      +tags: [hub, hub_scd2]
+      +pre-hook: "IF DB_NAME() <> N'ExpressCourierDW_Demo' THROW 51000, N'Hub SCD2 requires Demo', 1;"
+      +column_types:
+        hub_id: varchar(40)
+        effective_date: date
+        capacity_tier: varchar(16)
+        operating_mode: varchar(16)
+        data_origin: varchar(20)
+        scenario_id: varchar(40)
+
+models:
+  express_courier_dw:
+    staging:
+      +materialized: table
+      +schema: stg
+    marts:
+      +materialized: table
+      +schema: dw
+    operations:
+      +materialized: table
+      +schema: mart

@@ -1,0 +1,35 @@
+IF OBJECT_ID(N'dw.fact_hub_daily',N'U') IS NULL
+BEGIN
+ CREATE TABLE dw.fact_hub_daily (
+ hub_daily_key INT IDENTITY(1,1) NOT NULL,
+ [hub_key] INT NOT NULL,
+ [date_key] INT NOT NULL,
+ [sort_capacity_count] INT NULL,
+ [sort_requested_count] INT NULL,
+ [sorted_count] INT NULL,
+ [sort_ready_new_count] INT NULL,
+ [sort_ready_opening_count] INT NULL,
+ [sort_ready_eod_count] INT NULL,
+ [unsorted_opening_count] INT NULL,
+ [unsorted_eod_count] INT NULL,
+ [capacity_reached_flag] INT NULL,
+ [valid_capacity_day_count] INT NULL,
+ [inbound_count] INT NULL,
+ [outbound_count] INT NULL,
+ [opening_inventory_count] INT NULL,
+ [closing_inventory_count] INT NULL,
+ [sorted_waiting_outbound_count] INT NULL,
+ [no_sort_inventory_count] INT NULL,
+ [unknown_inventory_state_count] INT NULL,
+ [inventory_valid_day_count] INT NULL,
+ [sort_balance_valid_day_count] INT NULL,
+ [sort_ready_balance_valid_day_count] INT NULL,
+ [known_opening_inventory_count] INT NULL,
+ [known_closing_inventory_count] INT NULL,
+ [unknown_presence_count] INT NULL,
+ CONSTRAINT PK_fact_hub_daily PRIMARY KEY (hub_daily_key),
+ CONSTRAINT UQ_fact_hub_daily UNIQUE (hub_key,date_key),
+ CONSTRAINT FK_fact_hub_daily_hub_key FOREIGN KEY ([hub_key]) REFERENCES dw.dim_hub([hub_key]),
+ CONSTRAINT FK_fact_hub_daily_date_key FOREIGN KEY ([date_key]) REFERENCES dw.dim_date([date_key])
+ );
+END;

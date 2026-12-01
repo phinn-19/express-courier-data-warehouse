@@ -1,0 +1,9 @@
+{
+  "status": "PASS_STATIC_ONLY",
+  "dockerfile_unchanged": true,
+  "dockerfile_sha256": "3fa5cd42bff4c111a884d43492b5783d247f5d38e41e18749739a089fc3f9828",
+  "root_directory": "web_v31",
+  "port": "${PORT:-10000}",
+  "runtime_build": "NOT_RUN_DOCKER_DAEMON_ACCESS_DENIED",
+  "notes": "Runtime sources/static assets present, Windows pyodbc marker retained, tests/evidence/.qa/env excluded from Docker context"
+}

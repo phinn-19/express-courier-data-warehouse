@@ -1,0 +1,89 @@
+{
+  "status": "PASS_OFFLINE_ONLY",
+  "cases": [
+    {
+      "name": "central_config",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pipeline": {
+        "stage": "Environment",
+        "mode": "execute",
+        "started_at": "2026-12-01T01:22:43.2254601+07:00",
+        "finished_at": "2026-12-01T01:22:43.7209890+07:00",
+        "duration_seconds": 0.4955289,
+        "exit_code": 0,
+        "error": null,
+        "steps": [
+          {
+            "name": "rebuild-preflight",
+            "started_at": "2026-12-01T01:22:43.3031730+07:00",
+            "finished_at": "2026-12-01T01:22:43.7069857+07:00",
+            "duration_seconds": 0.40381269999999997,
+            "exit_code": 0,
+            "log": "rebuild-preflight.log"
+          }
+        ],
+        "evidence": "D:\\ExpressCourierDW\\submission\\qa\\rebuild_assessment\\smoke_central_config\\Environment_20261201_012243_225_f315e6a8"
+      },
+      "profile_result": {
+        "status": "CONFIG_VALID_NO_DATABASE_CONNECTION",
+        "database": "ExpressCourierDW_V3_1_TEST",
+        "archive_sha256": "943ba6d3714cbedcf7af12056462723fb0db3c5b67ef2e4e950f9be51ef0ae4b",
+        "workspace_free_gib": 160.7,
+        "writers_enabled": false,
+        "layers": {
+          "python": "SELECT-only preflight implemented",
+          "dbt": "Existing production guard unchanged; portable writer not implemented",
+          "sql": "Existing production guard unchanged; portable writer not implemented"
+        },
+        "scope": "Configuration/isolation assessment, never end-to-end rebuild acceptance"
+      }
+    },
+    {
+      "name": "missing_secret_probe",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "pipeline": {
+        "stage": "Environment",
+        "mode": "execute",
+        "started_at": "2026-12-01T01:22:44.6755245+07:00",
+        "finished_at": "2026-12-01T01:22:45.2043986+07:00",
+        "duration_seconds": 0.5288741,
+        "exit_code": 1,
+        "error": "Step failed: rebuild-preflight (exit 1)",
+        "steps": [
+          {
+            "name": "rebuild-preflight",
+            "started_at": "2026-12-01T01:22:44.7516007+07:00",
+            "finished_at": "2026-12-01T01:22:45.1716712+07:00",
+            "duration_seconds": 0.42007049999999996,
+            "exit_code": 1,
+            "log": "rebuild-preflight.log"
+          }
+        ],
+        "evidence": "D:\\ExpressCourierDW\\submission\\qa\\rebuild_assessment\\smoke_missing_secret_probe\\Environment_20261201_012244_675_e730f47f"
+      },
+      "profile_result": {
+        "status": "REFUSED",
+        "reason": "TEST_PASSWORD_ENV_MISSING",
+        "writers_enabled": false
+      }
+    },
+    {
+      "name": "writer_stays_blocked",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "pipeline": {
+        "stage": "All",
+        "mode": "execute",
+        "started_at": "2026-12-01T01:22:45.9628230+07:00",
+        "finished_at": "2026-12-01T01:22:46.0413439+07:00",
+        "duration_seconds": 0.07852089999999999,
+        "exit_code": 1,
+        "error": "DATABASE_WRITER_BLOCKED: accepted Python/dbt/SQL guards bind the original production DB; no validated isolated rebuild exists. See PIPELINE_RUNBOOK.md. No SQL has run.",
+        "steps": [],
+        "evidence": "D:\\ExpressCourierDW\\submission\\qa\\rebuild_assessment\\smoke_writer_stays_blocked\\All_20261201_012245_962_e50c97b1"
+      }
+    }
+  ]
+}

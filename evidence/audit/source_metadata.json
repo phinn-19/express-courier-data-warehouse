@@ -1,0 +1,17 @@
+{
+  "branch": "feature/v3-1-t07",
+  "head": "b86c97f184df23a2851d4df2d1b1483c1d7c6a9a",
+  "status_before": "M .gitignore\n M README.md\n M dbt/dbt_project.yml\n M dbt/models/marts/_hub_gold.yml\n M dbt/models/marts/fact_hub_event.sql\n?? config/dbt_demo/\n?? config/v3_1/\n?? dbt/macros/require_hub_scd2_demo.sql\n?? dbt/models/marts/_hub_history.yml\n?? dbt/models/marts/dim_hub_history.sql\n?? dbt/seeds/\n?? dbt/tests/assert_hub_scd2_boundaries.sql\n?? dbt/tests/assert_hub_scd2_event_mapping.sql\n?? dbt/tests/assert_hub_scd2_first_coverage.sql\n?? dbt/tests/assert_hub_scd2_hub_type_reconciliation.sql\n?? dbt/tests/assert_hub_scd2_intervals.sql\n?? dbt/tests/assert_hub_scd2_source_contract.sql\n?? dbt/tests/assert_hub_scd2_version_rules.sql\n?? dbt/v3_1/\n?? dbt/v3_1_t10/\n?? dbt_build_multicity.txt\n?? docs/DATA_DICTIONARY.md\n?? docs/ETL_ELT_PIPELINE_DIAGRAM.md\n?? docs/HUB_DEMO_BASELINE_REPORT.md\n?? docs/HUB_DEMO_BASELINE_RUNBOOK.md\n?? docs/HUB_SCD2_DESIGN.md\n?? docs/HUB_SCD2_DRIVE_D_PREFLIGHT.md\n?? docs/HUB_SCD2_IMPLEMENTATION_REPORT.md\n?? docs/HUB_SCD2_RUNBOOK.md\n?? docs/MASTER_BLUEPRINT.md\n?? docs/POWER_BI_SCD2_IMPACT.md\n?? docs/SCD_STRATEGY_MATRIX.md\n?? docs/T10A_RUN_GUIDE.md\n?? docs/v3_1/\n?? lineage_preview/\n?? requirements-v31-dbt.txt\n?? requirements-v31-loader.txt\n?? research/\n?? scripts/Run-HubSCD2Demo.ps1\n?? scripts/export_powerbi_multicity.py\n?? scripts/hub_demo_evidence.py\n?? scripts/hub_scd2_evidence.py\n?? scripts/run_hub_scd2_demo.py\n?? scripts/v31/\n?? sql/10_Create_Hub_SimRaw_DEMO.sql\n?? sql/HUB_EXPORT_PICKUP_REFERENCE_DEMO.sql\n?? sql/HUB_SCD2_VERIFY_DEMO.sql\n?? sql/PLAN_CLONE_EXPRESSCOURIERDW_DEMO.sql\n?? sql/T10A_Dimensions.sql\n?? sql/T10A_LoadDimensions.sql\n?? sql/v3_1/\n?? submission/",
+  "snapshot": "Working tree including uncommitted and untracked v3.1 files; not just HEAD",
+  "ignored_directory_classes": [
+    ".git",
+    ".pytest_cache",
+    ".qa",
+    ".venv",
+    ".venv-dbt",
+    "__pycache__",
+    "dbt_packages",
+    "submission",
+    "target"
+  ]
+}

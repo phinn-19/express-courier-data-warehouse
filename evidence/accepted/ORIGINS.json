@@ -1,0 +1,44 @@
+[
+  {
+    "label": "t10a",
+    "source": "logs/t10a/20261130_102152_a73cc865/T10A_EVIDENCE.json",
+    "target": "evidence/accepted/T10A_EVIDENCE.json",
+    "sha256": "327569e2e168a19f17d6aed2d49248c20eb5a0b36a6ed5c82ed1e2adb9a92172",
+    "status": "PASS"
+  },
+  {
+    "label": "t10c_replay",
+    "source": "logs/t10c/20261130_115139_a081b3e0/T10C_EVIDENCE.json",
+    "target": "evidence/accepted/T10C_EVIDENCE.json",
+    "sha256": "4b9f81480013314cd58d6891518f40fa396c550528797b2ac902255ba191cb70",
+    "status": "FACT_REPLAY_PASS_T10C_PENDING"
+  },
+  {
+    "label": "t10c",
+    "source": "logs/t10c_complete/20261130_115118_40cb598f/T10C_COMPLETE_EVIDENCE.json",
+    "target": "evidence/accepted/T10C_COMPLETE_EVIDENCE.json",
+    "sha256": "8031a81c8be3f5332bf479f24c66487192eadb1a2ab43c066a478d036f24e10b",
+    "status": "PASS_T10C_LOCAL_SCOPE"
+  },
+  {
+    "label": "t11",
+    "source": "logs/t11/20261130_123149_838b489d/T11_EVIDENCE.json",
+    "target": "evidence/accepted/T11_EVIDENCE.json",
+    "sha256": "a304511328534916a44e135bd3e812a9d9f3c17b4305410fdddab207965c537d",
+    "status": "PASS_T11_LOCAL_SCOPE"
+  },
+  {
+    "label": "t12",
+    "source": "logs/t12/20261130_142329_94712f90/T12_EVIDENCE.json",
+    "target": "evidence/accepted/T12_EVIDENCE.json",
+    "sha256": "a4c3156644ef18890d768f530c96d7885d5d0ef390935ea59c11a9706240f03f",
+    "status": "PASS_T12_SQL_SCOPE"
+  },
+  {
+    "label": "index",
+    "source": "logs/index_benchmark/20261130_132620_ef423954/INDEX_EVIDENCE.json",
+    "target": "evidence/accepted/INDEX_EVIDENCE.json",
+    "sha256": "66597f239ffa51fa15d641154fa9a18f68f7115afd425e78ffb5c879dc328b06",
+    "status": "PASS_INDEX_BENCHMARK_KEPT"
+  }
+]

@@ -1,0 +1,445 @@
+{
+  "task": "T11",
+  "status": "PASS_T11_LOCAL_SCOPE",
+  "views": {
+    "mart_delivery.v_shipment_cohort_daily": {
+      "rows": 91204,
+      "columns": [
+        "order_date_key",
+        "sender_area_key",
+        "receiver_area_key",
+        "service_key",
+        "shipment_count",
+        "delivered_count",
+        "returned_count",
+        "closed_shipment_count",
+        "sla_eligible_count",
+        "on_time_count",
+        "late_delivery_count",
+        "sla_unknown_count",
+        "attempted_shipment_count",
+        "retried_shipment_count",
+        "delivery_lead_time_minutes",
+        "delivery_lead_time_valid_count",
+        "total_dwell_minutes",
+        "total_dwell_valid_shipment_count",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "sender_area_id",
+        "sender_area_name",
+        "sender_city_id",
+        "sender_city_name",
+        "receiver_area_id",
+        "receiver_area_name",
+        "receiver_city_id",
+        "receiver_city_name",
+        "service_name"
+      ],
+      "grain": [
+        "order_date_key",
+        "sender_area_key",
+        "receiver_area_key",
+        "service_key"
+      ],
+      "status": "PASS"
+    },
+    "mart_delivery.v_delivery_attempt_cohort_daily": {
+      "rows": 111726,
+      "columns": [
+        "order_date_key",
+        "sender_area_key",
+        "receiver_area_key",
+        "service_key",
+        "task_state_key",
+        "delivery_request_count",
+        "delivery_attempt_count",
+        "success_attempt_count",
+        "failed_attempt_count",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "sender_area_id",
+        "sender_area_name",
+        "sender_city_id",
+        "sender_city_name",
+        "receiver_area_id",
+        "receiver_area_name",
+        "receiver_city_id",
+        "receiver_city_name",
+        "service_name",
+        "task_status",
+        "delivery_outcome",
+        "failure_reason"
+      ],
+      "grain": [
+        "order_date_key",
+        "sender_area_key",
+        "receiver_area_key",
+        "service_key",
+        "task_state_key"
+      ],
+      "status": "PASS"
+    },
+    "mart_hub.v_hub_visit_daily": {
+      "rows": 11744,
+      "columns": [
+        "out_date_key",
+        "hub_key",
+        "visit_type_key",
+        "closed_visit_count",
+        "dwell_minutes",
+        "valid_dwell_visit_count",
+        "sort_wait_minutes",
+        "valid_sort_wait_count",
+        "sorting_minutes",
+        "valid_sorting_count",
+        "outbound_wait_minutes",
+        "valid_outbound_wait_count",
+        "no_sort_wait_minutes",
+        "valid_no_sort_wait_count",
+        "full_sort_visit_count",
+        "full_sort_dwell_minutes",
+        "full_sort_wait_minutes",
+        "full_sorting_minutes",
+        "full_sort_outbound_wait_minutes",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "hub_id",
+        "hub_name",
+        "city_id",
+        "city_name",
+        "visit_type_code",
+        "requires_sorting"
+      ],
+      "grain": [
+        "out_date_key",
+        "hub_key",
+        "visit_type_key"
+      ],
+      "status": "PASS"
+    },
+    "mart_hub.v_hub_daily": {
+      "rows": 2924,
+      "columns": [
+        "date_key",
+        "hub_key",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "hub_id",
+        "hub_name",
+        "city_id",
+        "city_name",
+        "sort_capacity_count",
+        "sort_requested_count",
+        "sorted_count",
+        "unsorted_opening_count",
+        "unsorted_eod_count",
+        "sort_ready_new_count",
+        "sort_ready_opening_count",
+        "sort_ready_eod_count",
+        "capacity_reached_flag",
+        "valid_capacity_day_count",
+        "inbound_count",
+        "outbound_count",
+        "opening_inventory_count",
+        "closing_inventory_count",
+        "sorted_waiting_outbound_count",
+        "no_sort_inventory_count",
+        "unknown_inventory_state_count",
+        "inventory_valid_day_count",
+        "sort_balance_valid_day_count",
+        "sort_ready_balance_valid_day_count"
+      ],
+      "grain": [
+        "date_key",
+        "hub_key"
+      ],
+      "status": "PASS"
+    },
+    "mart_transfer.v_transfer_flow_daily": {
+      "rows": 3837,
+      "columns": [
+        "completed_date_key",
+        "from_hub_key",
+        "to_hub_key",
+        "transfer_direction",
+        "transfer_count",
+        "transfer_minutes",
+        "valid_transfer_duration_count",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "from_hub_name",
+        "from_hub_id",
+        "city_id",
+        "city_name",
+        "to_hub_name",
+        "to_hub_id"
+      ],
+      "grain": [
+        "completed_date_key",
+        "from_hub_key",
+        "to_hub_key",
+        "transfer_direction"
+      ],
+      "status": "PASS"
+    },
+    "mart_transfer.v_transfer_wait_daily": {
+      "rows": 3837,
+      "columns": [
+        "departed_date_key",
+        "from_hub_key",
+        "to_hub_key",
+        "transfer_direction",
+        "departed_transfer_count",
+        "transfer_wait_minutes",
+        "valid_wait_count",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "from_hub_name",
+        "from_hub_id",
+        "city_id",
+        "city_name",
+        "to_hub_name",
+        "to_hub_id"
+      ],
+      "grain": [
+        "departed_date_key",
+        "from_hub_key",
+        "to_hub_key",
+        "transfer_direction"
+      ],
+      "status": "PASS"
+    },
+    "mart_transfer.v_transfer_trip_daily": {
+      "rows": 2888,
+      "columns": [
+        "trip_start_date_key",
+        "from_hub_key",
+        "to_hub_key",
+        "transfer_trip_count",
+        "trip_duration_minutes",
+        "valid_trip_duration_count",
+        "loaded_known_trip_count",
+        "loaded_known_parcel_count",
+        "valid_load_trip_count",
+        "valid_loaded_parcel_count",
+        "valid_parcel_capacity_count",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "from_hub_name",
+        "from_hub_id",
+        "city_id",
+        "city_name",
+        "to_hub_name",
+        "to_hub_id"
+      ],
+      "grain": [
+        "trip_start_date_key",
+        "from_hub_key",
+        "to_hub_key"
+      ],
+      "status": "PASS"
+    },
+    "mart_staff.v_workload_daily": {
+      "rows": 11696,
+      "columns": [
+        "date_key",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "hub_key",
+        "hub_id",
+        "hub_name",
+        "city_id",
+        "city_name",
+        "role_key",
+        "role_code",
+        "new_ready_task_count",
+        "completed_task_count",
+        "opening_backlog_count",
+        "closing_backlog_count",
+        "workload_balance_valid_flag"
+      ],
+      "grain": [
+        "date_key",
+        "hub_key",
+        "role_key"
+      ],
+      "status": "PASS"
+    },
+    "mart_staff.v_staff_capacity_daily": {
+      "rows": 11696,
+      "columns": [
+        "work_date_key",
+        "full_date",
+        "iso_year",
+        "iso_week",
+        "is_full_observed_week",
+        "hub_key",
+        "hub_id",
+        "hub_name",
+        "city_id",
+        "city_name",
+        "role_key",
+        "role_code",
+        "shift_count",
+        "worked_shift_count",
+        "absent_shift_count",
+        "planned_work_minutes",
+        "available_work_minutes",
+        "planned_shift_valid_count",
+        "available_shift_valid_count",
+        "productive_minutes",
+        "productive_shift_valid_count",
+        "standard_capacity_count",
+        "standard_capacity_valid_count",
+        "standard_tasks_per_hour",
+        "productivity_eligible_shift_count",
+        "productivity_task_count",
+        "productivity_available_minutes",
+        "excluded_shift_count",
+        "excluded_task_count",
+        "activity_eligible_shift_count",
+        "activity_productive_minutes",
+        "activity_available_minutes",
+        "sort_capacity_count",
+        "capacity_coverage_valid_flag",
+        "transfer_trip_count",
+        "transfer_parcel_count",
+        "valid_load_trip_count",
+        "valid_loaded_parcel_count",
+        "valid_parcel_capacity_count",
+        "feasible_sort_capacity_count"
+      ],
+      "grain": [
+        "work_date_key",
+        "hub_key",
+        "role_key"
+      ],
+      "status": "PASS"
+    }
+  },
+  "reconciliation": {
+    "shipment_count": {
+      "mart": 183394,
+      "fact": 183394,
+      "status": "PASS"
+    },
+    "sla_eligible": {
+      "mart": 178408,
+      "fact": 178408,
+      "status": "PASS"
+    },
+    "delivery_attempts": {
+      "mart": 202902,
+      "fact": 202902,
+      "status": "PASS"
+    },
+    "closed_visits": {
+      "mart": 262539,
+      "fact": 262539,
+      "status": "PASS"
+    },
+    "hub_inbound": {
+      "mart": 263751,
+      "fact": 263751,
+      "status": "PASS"
+    },
+    "hub_outbound": {
+      "mart": 262539,
+      "fact": 262539,
+      "status": "PASS"
+    },
+    "transfer_arrivals": {
+      "mart": 55953,
+      "fact": 55953,
+      "status": "PASS"
+    },
+    "transfer_departures": {
+      "mart": 55953,
+      "fact": 55953,
+      "status": "PASS"
+    },
+    "transfer_trips": {
+      "mart": 10949,
+      "fact": 10949,
+      "status": "PASS"
+    },
+    "ready_tasks": {
+      "mart": 684149,
+      "fact": 684149,
+      "status": "PASS"
+    },
+    "completed_tasks": {
+      "mart": 683009,
+      "fact": 683009,
+      "status": "PASS"
+    },
+    "shifts": {
+      "mart": 36257,
+      "fact": 36257,
+      "status": "PASS"
+    }
+  },
+  "coverage": {
+    "mart_staff.v_workload_daily": {
+      "invalid_or_not_applicable_rows": 0,
+      "flag": "workload_balance_valid_flag"
+    },
+    "mart_staff.v_staff_capacity_daily": {
+      "invalid_or_not_applicable_rows": 2924,
+      "flag": "capacity_coverage_valid_flag"
+    },
+    "mart_hub.v_hub_daily": {
+      "invalid_or_not_applicable_rows": 2798,
+      "flag": "inventory_valid_day_count"
+    }
+  },
+  "remaining": [
+    "T12 comprehensive KPI/API and boundary tests",
+    "index benchmark",
+    "Render sync"
+  ],
+  "binding": {
+    "t09_run_id": "b6cee5e9-0403-446f-8fa3-b11c1fdd70a3",
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2"
+  },
+  "outside_axis": {
+    "shipment_count": 40,
+    "sla_eligible": 40,
+    "delivery_attempts": 42,
+    "closed_visits": 0,
+    "hub_inbound": 0,
+    "hub_outbound": 0,
+    "transfer_arrivals": 0,
+    "transfer_departures": 0,
+    "transfer_trips": 0,
+    "ready_tasks": 105,
+    "completed_tasks": 0,
+    "shifts": 0
+  },
+  "checks": {
+    "sla_balance": 0,
+    "stage_balance": 0,
+    "capacity_hard_limit": 0,
+    "workload_balance": 0,
+    "transfer_capacity": 0,
+    "sort_only": 0
+  }
+}

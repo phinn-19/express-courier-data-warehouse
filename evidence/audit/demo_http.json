@@ -1,0 +1,8 @@
+{
+  "/": {
+    "error_type": "URLError"
+  },
+  "/api/health": {
+    "error_type": "URLError"
+  }
+}

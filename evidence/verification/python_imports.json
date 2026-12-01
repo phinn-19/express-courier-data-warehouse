@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "imports": [
+    "environment",
+    "raw_source",
+    "raw_schema",
+    "raw_loader",
+    "staging_contract",
+    "run_staging",
+    "run_dimensions",
+    "run_hub_visit",
+    "run_remaining_facts",
+    "run_marts",
+    "accept_t12"
+  ],
+  "scope": "import only, no main/connect calls"
+}

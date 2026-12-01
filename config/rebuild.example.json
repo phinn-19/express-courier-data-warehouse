@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+  "expected_server_identity": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+  "database": "ExpressCourierDW_V3_1_TEST",
+  "authentication": "sql_password_env",
+  "login": "ecdw_v31_test",
+  "password_env": "EXPRESS_DW_TEST_PASSWORD",
+  "driver": "ODBC Driver 18 for SQL Server",
+  "encrypt": true,
+  "trust_server_certificate": true,
+  "archive": "data/ExpressCourierDW_v3_1_data.zip",
+  "capacity_path": ".",
+  "min_free_gib": 10,
+  "stop_data_used_mib": 9216,
+  "marker_name": "ExpressCourierDW.IsolatedRebuild",
+  "marker_value": "v3.1:TEST_ONLY"
+}

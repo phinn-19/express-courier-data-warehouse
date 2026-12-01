@@ -1,0 +1,14 @@
+# Local Windows authentication. No passwords. Keep profiles.yml ignored by Git.
+express_courier_dw:
+  target: v3_1
+  outputs:
+    v3_1:
+      type: sqlserver
+      driver: 'ODBC Driver 18 for SQL Server'
+      server: 'LAPTOP-FEPL79DG\SQLEXPRESS'
+      database: 'ExpressCourierDW_V3_1'
+      schema: transform
+      windows_login: true
+      encrypt: true
+      trust_cert: true  # Local development certificate only.
+      threads: 2

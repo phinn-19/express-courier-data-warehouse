@@ -1,0 +1,20 @@
+{
+  "stage": "Environment",
+  "mode": "execute",
+  "started_at": "2026-12-01T00:44:04.4798788+07:00",
+  "finished_at": "2026-12-01T00:44:09.6216569+07:00",
+  "duration_seconds": 5.1417781,
+  "exit_code": 0,
+  "error": null,
+  "steps": [
+    {
+      "name": "environment",
+      "started_at": "2026-12-01T00:44:04.6475113+07:00",
+      "finished_at": "2026-12-01T00:44:09.5981090+07:00",
+      "duration_seconds": 4.950597699999999,
+      "exit_code": 0,
+      "log": "environment.log"
+    }
+  ],
+  "evidence": "D:\\ExpressCourierDW\\submission\\qa\\runs\\Environment_20261201_004404_479_6e4202c9"
+}

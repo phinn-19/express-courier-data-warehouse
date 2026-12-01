@@ -1,0 +1,3 @@
+{{ config(materialized='table', schema='transform', pre_hook=v31_transform_guard(), as_columnstore=false) }}
+WITH a AS (SELECT N'courier_trips' source_table,_raw_row_id,employee_id,shift_id,start_at,end_at FROM (SELECT * FROM {{ ref('nrm_courier_trips') }} WHERE _base_disposition='KEEP') a WHERE start_at IS NOT NULL AND end_at>=start_at UNION ALL SELECT N'sort_tasks' source_table,_raw_row_id,employee_id,shift_id,start_at,end_at FROM (SELECT * FROM {{ ref('nrm_sort_tasks') }} WHERE _base_disposition='KEEP') a WHERE start_at IS NOT NULL AND end_at>=start_at)
+SELECT a.*,MAX(end_at) OVER(PARTITION BY employee_id ORDER BY start_at,end_at,_raw_row_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) previous_end FROM a

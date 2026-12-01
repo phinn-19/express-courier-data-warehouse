@@ -1,0 +1,9 @@
+17:44:12  Running with dbt=1.12.6
+17:44:13  Registered adapter: sqlserver=1.12.2
+17:44:19  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 4 unused configuration paths:
+- models.express_courier_dw.marts
+- models.express_courier_dw.staging
+- models.express_courier_dw.operations
+- seeds.express_courier_dw.hub_attribute_changes
+17:44:19  Performance info: D:\ExpressCourierDW\submission\qa\parse_t10\target\perf_info.json

@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('p_dim_task_state') }} WHERE ([task_status]=N'UNKNOWN' AND [delivery_outcome]=N'UNKNOWN' AND [failure_reason]=N'UNKNOWN' AND [return_reason]=N'UNKNOWN' AND [transfer_direction]=N'UNKNOWN') OR ([task_status]=N'N/A' AND [delivery_outcome]=N'N/A' AND [failure_reason]=N'N/A' AND [return_reason]=N'N/A' AND [transfer_direction]=N'N/A')

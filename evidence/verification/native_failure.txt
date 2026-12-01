@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "D:\ExpressCourierDW\submission\ExpressCourierDW_v3_1\scripts\v31\raw_loader.py", line 297, in <module>
+    main()
+  File "D:\ExpressCourierDW\submission\ExpressCourierDW_v3_1\scripts\v31\raw_loader.py", line 288, in main
+    _, manifest_sha, version, files = source.inspect()
+                                      ^^^^^^^^^^^^^^^^
+  File "D:\ExpressCourierDW\submission\ExpressCourierDW_v3_1\scripts\v31\raw_source.py", line 100, in inspect
+    with self.binary('manifest.json') as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "D:\ExpressCourierDW\submission\ExpressCourierDW_v3_1\scripts\v31\raw_source.py", line 67, in binary
+    with zipfile.ZipFile(self.path) as archive:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\zipfile\__init__.py", line 1354, in __init__
+    self._RealGetContents()
+  File "C:\Program Files\Python312\Lib\zipfile\__init__.py", line 1421, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file

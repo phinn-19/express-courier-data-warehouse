@@ -1,0 +1,27 @@
+{
+  "status": "PASS_OFFLINE_WITH_DECLARED_LIMITATIONS",
+  "python_syntax_files": 57,
+  "web_tests_passed": 42,
+  "orchestration_cases": 27,
+  "clean_checks_passed": 76,
+  "dirty_files_passed": 16,
+  "reproduced_csv_checksums": 32,
+  "dbt_parse": [
+    "t09",
+    "t10"
+  ],
+  "source_original_files_unchanged": 360,
+  "sql_writes": 0,
+  "cloud_sync_started": false,
+  "commit_or_push": false,
+  "limitations": [
+    "Missing official member names/student IDs/work assignments",
+    "V3.1 handoff not published to remote",
+    "No validated portable SQL rebuild",
+    "Docker daemon unavailable; image not rebuilt",
+    "Demo/cloud live status unverified",
+    "Fresh dependency install not exercised"
+  ],
+  "phase": "initial_packaging_before_rebuild_assessment",
+  "followup_report": "evidence/rebuild/FOLLOWUP_VERIFICATION.json"
+}

@@ -1,0 +1,1 @@
+SELECT p.* FROM {{ ref('p_fact_hub_daily') }} p WHERE p.hub_key IS NULL OR NOT EXISTS(SELECT 1 FROM dw.dim_hub d WHERE d.hub_key=p.hub_key) OR p.date_key IS NULL OR NOT EXISTS(SELECT 1 FROM dw.dim_date d WHERE d.date_key=p.date_key)

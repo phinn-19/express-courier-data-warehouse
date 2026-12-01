@@ -1,0 +1,92 @@
+[
+  {
+    "file": "python.svg",
+    "url": "https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white",
+    "sha256": "ad2361d44b59793b3a5e53153971bfc9ae572795b217bb3e6cc78de9774bb108",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "sql-server.svg",
+    "url": "https://img.shields.io/badge/SQL_Server-2022-CC2927",
+    "sha256": "03c40cfa973eee0d54b34669f37b197f5d5989cbba7c0f4a7b5827f0c9f6bea2",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "dbt.svg",
+    "url": "https://img.shields.io/badge/dbt-Transformation-FF694B?logo=dbt&logoColor=white",
+    "sha256": "ca3491e914a66435abce33d9d913462cca58f9aa97376d2ddb666831f4580246",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "fastapi.svg",
+    "url": "https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white",
+    "sha256": "f9c677af73143600bc750672107d849245fc860101752a9ba4f00236b69e2184",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "echarts.svg",
+    "url": "https://img.shields.io/badge/Apache_ECharts-Visualization-AA344D?logo=apacheecharts&logoColor=white",
+    "sha256": "1e4de0d5ea13ca40415e412e9129423d9bf7098e372485547ddde228c72a2c58",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "postgresql.svg",
+    "url": "https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white",
+    "sha256": "842383a1904c1fae6172ba4463b104c2acf5292770fdcf93a98f4eb85aa72ce3",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "docker.svg",
+    "url": "https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white",
+    "sha256": "0f3a9ece968f8e5e58d1447f8c7ca48e236b04dc452db4753856890f6cd2ad52",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "render.svg",
+    "url": "https://img.shields.io/badge/Render-Cloud-6558CF?logo=render&logoColor=white",
+    "sha256": "e58a9ffbf9f83106f79e0d4f50946d288c96fe529d60da9ae590dfe17365f4f6",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "powershell.svg",
+    "url": "https://img.shields.io/badge/PowerShell-Orchestration-5391FE",
+    "sha256": "41f7225536d4f160ddb2503638ac78542100ae67d42d6411f70bfdaa683ee8bd",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "dimensions.svg",
+    "url": "https://img.shields.io/badge/Dimensions-12-blue",
+    "sha256": "2481b0e53c96c3f1ce869944ba98c9910aafe1e34ce5ba95d731a05c73e312c3",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "facts.svg",
+    "url": "https://img.shields.io/badge/Facts-6-blue",
+    "sha256": "9514d1a1d32f1a524b1feb0dbe0c7e2905a6899d734251f5daf60c66f12afb87",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "data-marts.svg",
+    "url": "https://img.shields.io/badge/Data_Marts-4-blue",
+    "sha256": "3a461a8251e5406317ec018e317b223505aec567346e5bb941124716a97517d4",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "sql-views.svg",
+    "url": "https://img.shields.io/badge/SQL_Views-9-blue",
+    "sha256": "64b56d8c8b5c7f056064ab02ffb3efea41523e9400749f4d0b8ab0f626f123ff",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "web-tests.svg",
+    "url": "https://img.shields.io/badge/Web_Tests-42%2F42-brightgreen",
+    "sha256": "b76097a073c23dd7a6785dd24efd0e6b22cbbeb51879e6a704a9a10f2aef304a",
+    "download": "curl Mozilla/5.0"
+  },
+  {
+    "file": "data-period.svg",
+    "url": "https://img.shields.io/badge/Data_Period-2024--2025-blue",
+    "sha256": "bf369280d7f6204899ba8817e53f2e5f12c9c6b9f10a094dc18c68f75d66ec7d",
+    "download": "curl Mozilla/5.0"
+  }
+]

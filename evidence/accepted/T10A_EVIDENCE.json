@@ -1,0 +1,484 @@
+{
+  "task": "T10A",
+  "status": "PASS",
+  "note": "T10 is not DONE; facts not implemented",
+  "evidence_dir": "D:\\ExpressCourierDW\\logs\\t10a\\20261130_102152_a73cc865",
+  "binding": {
+    "run_id": "b6cee5e9-0403-446f-8fa3-b11c1fdd70a3",
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2"
+  },
+  "staging_counts": {
+    "cities": 2,
+    "hubs": 4,
+    "areas": 12,
+    "services": 3,
+    "employees": 56,
+    "employee_shifts": 36257,
+    "hub_daily_capacity": 2924,
+    "shipments": 183434,
+    "courier_trips": 119294,
+    "trip_stops": 243281,
+    "pickup_tasks": 183434,
+    "hub_events": 1000528,
+    "sort_tasks": 238113,
+    "transfer_tasks": 55979,
+    "delivery_tasks": 202977,
+    "return_tasks": 3751
+  },
+  "branch": "feature/v3-1-t07",
+  "capacity_before": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 4352.0,
+    "data_used_mib": 3254.5625,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 167.02727127075195,
+    "log_allocated_mib": 1983.9921875,
+    "log_used_mib": 7.26611328125,
+    "log_used_percent": 0.36623698472976685
+  },
+  "project": "already prepared",
+  "dbt_run": {
+    "count": 12,
+    "elapsed_seconds": 18.039
+  },
+  "dbt_test": {
+    "count": 24,
+    "elapsed_seconds": 14.033
+  },
+  "dimensions": {
+    "dim_date": {
+      "real_rows": 1096,
+      "sentinels": 2,
+      "total": 1098,
+      "pk": "date_key",
+      "business_key": [
+        "date_key"
+      ],
+      "indexes": {
+        "PK_dim_date": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "date_key"
+          ]
+        },
+        "UX_dim_date_full_date": {
+          "pk": false,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": true,
+          "filter": "([full_date] IS NOT NULL)",
+          "columns": [
+            "full_date"
+          ]
+        }
+      },
+      "content_sha256": "93bfcfc023c501db6c870c259c78dce5cb6639841cfe8f6eca66834e0e4561bc"
+    },
+    "dim_hub": {
+      "real_rows": 4,
+      "sentinels": 2,
+      "total": 6,
+      "pk": "hub_key",
+      "business_key": [
+        "hub_id"
+      ],
+      "indexes": {
+        "PK_dim_hub": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "hub_key"
+          ]
+        },
+        "UQ_dim_hub_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "hub_id"
+          ]
+        }
+      },
+      "content_sha256": "52c07f168fa07118a7c9fed8ef446538854c68e43ded503d70846990f7cee05b"
+    },
+    "dim_area": {
+      "real_rows": 12,
+      "sentinels": 2,
+      "total": 14,
+      "pk": "area_key",
+      "business_key": [
+        "area_id"
+      ],
+      "indexes": {
+        "PK_dim_area": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "area_key"
+          ]
+        },
+        "UQ_dim_area_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "area_id"
+          ]
+        }
+      },
+      "content_sha256": "9bb70073c5c8f1757ca03fc3ab4695ed23eedc7aca79d0b4f88660ac761cc121"
+    },
+    "dim_service": {
+      "real_rows": 3,
+      "sentinels": 2,
+      "total": 5,
+      "pk": "service_key",
+      "business_key": [
+        "service_id"
+      ],
+      "indexes": {
+        "PK_dim_service": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "service_key"
+          ]
+        },
+        "UQ_dim_service_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "service_id"
+          ]
+        }
+      },
+      "content_sha256": "36cbbf9e7d1e139916115c699a55504ba260697424e2d2e9a49dcbdc7da1968b"
+    },
+    "dim_employee": {
+      "real_rows": 56,
+      "sentinels": 2,
+      "total": 58,
+      "pk": "employee_key",
+      "business_key": [
+        "employee_id"
+      ],
+      "indexes": {
+        "PK_dim_employee": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "employee_key"
+          ]
+        },
+        "UQ_dim_employee_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "employee_id"
+          ]
+        }
+      },
+      "content_sha256": "063c783b873671ac49b583c30e66254e025f1069420bc79537525a0708e46987"
+    },
+    "dim_role": {
+      "real_rows": 4,
+      "sentinels": 2,
+      "total": 6,
+      "pk": "role_key",
+      "business_key": [
+        "role_code"
+      ],
+      "indexes": {
+        "PK_dim_role": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "role_key"
+          ]
+        },
+        "UQ_dim_role_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "role_code"
+          ]
+        }
+      },
+      "content_sha256": "5d0cf8752a3c71fe3a74a6b79b33d36fdfa11cc2016fe2d44cf14957af3c46d3"
+    },
+    "dim_task_type": {
+      "real_rows": 5,
+      "sentinels": 2,
+      "total": 7,
+      "pk": "task_type_key",
+      "business_key": [
+        "task_type_code"
+      ],
+      "indexes": {
+        "PK_dim_task_type": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "task_type_key"
+          ]
+        },
+        "UQ_dim_task_type_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "task_type_code"
+          ]
+        }
+      },
+      "content_sha256": "8b0bea9181eaf6248db96c00458667e5810208e72937282d53cb2f8f1f7cae19"
+    },
+    "dim_shipment_status": {
+      "real_rows": 3,
+      "sentinels": 2,
+      "total": 5,
+      "pk": "shipment_status_key",
+      "business_key": [
+        "status_code"
+      ],
+      "indexes": {
+        "PK_dim_shipment_status": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "shipment_status_key"
+          ]
+        },
+        "UQ_dim_shipment_status_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "status_code"
+          ]
+        }
+      },
+      "content_sha256": "4221de62a23ca5be70e52be17577a2d122b589572742f0c7e9801b4e455e2b34"
+    },
+    "dim_trip_type": {
+      "real_rows": 3,
+      "sentinels": 2,
+      "total": 5,
+      "pk": "trip_type_key",
+      "business_key": [
+        "trip_type_code"
+      ],
+      "indexes": {
+        "PK_dim_trip_type": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "trip_type_key"
+          ]
+        },
+        "UQ_dim_trip_type_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "trip_type_code"
+          ]
+        }
+      },
+      "content_sha256": "33bf1d99644ba38542f0aabb78842cefbab95bd63dc5a60f2168714b420f99e9"
+    },
+    "dim_shift_status": {
+      "real_rows": 3,
+      "sentinels": 2,
+      "total": 5,
+      "pk": "shift_status_key",
+      "business_key": [
+        "shift_status_code"
+      ],
+      "indexes": {
+        "PK_dim_shift_status": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "shift_status_key"
+          ]
+        },
+        "UQ_dim_shift_status_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "shift_status_code"
+          ]
+        }
+      },
+      "content_sha256": "882577a9fa28a7b5d1de270e8ae198331e8e726b835b5362cd9f8055d599da54"
+    },
+    "dim_visit_type": {
+      "real_rows": 5,
+      "sentinels": 2,
+      "total": 7,
+      "pk": "visit_type_key",
+      "business_key": [
+        "visit_type_code"
+      ],
+      "indexes": {
+        "PK_dim_visit_type": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "visit_type_key"
+          ]
+        },
+        "UQ_dim_visit_type_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "visit_type_code"
+          ]
+        }
+      },
+      "content_sha256": "6546caa7a99d991fb2c98f8966a382adb606f2ca9e26497e2afd11e30104572e"
+    },
+    "dim_task_state": {
+      "real_rows": 15,
+      "sentinels": 2,
+      "total": 17,
+      "pk": "task_state_key",
+      "business_key": [
+        "task_status",
+        "delivery_outcome",
+        "failure_reason",
+        "return_reason",
+        "transfer_direction"
+      ],
+      "indexes": {
+        "PK_dim_task_state": {
+          "pk": true,
+          "uq": false,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "task_state_key"
+          ]
+        },
+        "UQ_dim_task_state_business": {
+          "pk": false,
+          "uq": true,
+          "unique": true,
+          "disabled": false,
+          "filtered": false,
+          "filter": null,
+          "columns": [
+            "task_status",
+            "delivery_outcome",
+            "failure_reason",
+            "return_reason",
+            "transfer_direction"
+          ]
+        }
+      },
+      "content_sha256": "6c882aea29076803ac36e0272bc892dd739e4ce040376a89c29d720aee8a5925"
+    }
+  },
+  "physical_commit": true,
+  "capacity_after": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 4352.0,
+    "data_used_mib": 3256.5,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 167.02317428588867,
+    "log_allocated_mib": 1983.9921875,
+    "log_used_mib": 8.54150390625,
+    "log_used_percent": 0.43052104115486145
+  },
+  "replay": "two upserts in the same transaction, contents/keys unchanged; cross-run replay remains T10 final"
+}

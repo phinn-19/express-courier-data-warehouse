@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: v31_t10_visit_stg
+    database: ExpressCourierDW_V3_1
+    schema: stg
+    tables:
+      - name: hub_events
+        identifier: stg_hub_events

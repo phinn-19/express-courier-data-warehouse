@@ -1,0 +1,4 @@
+{
+  "status": "PASS",
+  "scope": "All project nodes, sources and macros in both successful parse manifests still exist after excluding inactive flat files; active paths unchanged"
+}

@@ -1,0 +1,5660 @@
+{
+  "task": "T10C",
+  "status": "FACT_REPLAY_PASS_T10C_PENDING",
+  "mode": "FACT_REPLAY",
+  "remaining_acceptance": [
+    "negative FK test in isolated test database",
+    "dimension mapping stability with changed source catalog",
+    "independent cross-fact business reconciliation"
+  ],
+  "capacity_before": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 4352.0,
+    "data_used_mib": 4173.0,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 162.9139289855957,
+    "log_allocated_mib": 1983.9921875,
+    "log_used_mib": 9.64892578125,
+    "log_used_percent": 0.48633891344070435
+  },
+  "binding": {
+    "run_id": "b6cee5e9-0403-446f-8fa3-b11c1fdd70a3",
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2"
+  },
+  "before": {
+    "dimensions": {
+      "dim_date": {
+        "real_rows": 1096,
+        "sentinels": 2,
+        "total": 1098,
+        "pk": "date_key",
+        "business_key": [
+          "date_key"
+        ],
+        "indexes": {
+          "PK_dim_date": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "date_key"
+            ]
+          },
+          "UX_dim_date_full_date": {
+            "pk": false,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": true,
+            "filter": "([full_date] IS NOT NULL)",
+            "columns": [
+              "full_date"
+            ]
+          }
+        },
+        "content_sha256": "93bfcfc023c501db6c870c259c78dce5cb6639841cfe8f6eca66834e0e4561bc"
+      },
+      "dim_hub": {
+        "real_rows": 4,
+        "sentinels": 2,
+        "total": 6,
+        "pk": "hub_key",
+        "business_key": [
+          "hub_id"
+        ],
+        "indexes": {
+          "PK_dim_hub": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "hub_key"
+            ]
+          },
+          "UQ_dim_hub_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "hub_id"
+            ]
+          }
+        },
+        "content_sha256": "52c07f168fa07118a7c9fed8ef446538854c68e43ded503d70846990f7cee05b"
+      },
+      "dim_area": {
+        "real_rows": 12,
+        "sentinels": 2,
+        "total": 14,
+        "pk": "area_key",
+        "business_key": [
+          "area_id"
+        ],
+        "indexes": {
+          "PK_dim_area": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "area_key"
+            ]
+          },
+          "UQ_dim_area_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "area_id"
+            ]
+          }
+        },
+        "content_sha256": "9bb70073c5c8f1757ca03fc3ab4695ed23eedc7aca79d0b4f88660ac761cc121"
+      },
+      "dim_service": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "service_key",
+        "business_key": [
+          "service_id"
+        ],
+        "indexes": {
+          "PK_dim_service": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "service_key"
+            ]
+          },
+          "UQ_dim_service_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "service_id"
+            ]
+          }
+        },
+        "content_sha256": "36cbbf9e7d1e139916115c699a55504ba260697424e2d2e9a49dcbdc7da1968b"
+      },
+      "dim_employee": {
+        "real_rows": 56,
+        "sentinels": 2,
+        "total": 58,
+        "pk": "employee_key",
+        "business_key": [
+          "employee_id"
+        ],
+        "indexes": {
+          "PK_dim_employee": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "employee_key"
+            ]
+          },
+          "UQ_dim_employee_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "employee_id"
+            ]
+          }
+        },
+        "content_sha256": "063c783b873671ac49b583c30e66254e025f1069420bc79537525a0708e46987"
+      },
+      "dim_role": {
+        "real_rows": 4,
+        "sentinels": 2,
+        "total": 6,
+        "pk": "role_key",
+        "business_key": [
+          "role_code"
+        ],
+        "indexes": {
+          "PK_dim_role": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "role_key"
+            ]
+          },
+          "UQ_dim_role_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "role_code"
+            ]
+          }
+        },
+        "content_sha256": "5d0cf8752a3c71fe3a74a6b79b33d36fdfa11cc2016fe2d44cf14957af3c46d3"
+      },
+      "dim_task_type": {
+        "real_rows": 5,
+        "sentinels": 2,
+        "total": 7,
+        "pk": "task_type_key",
+        "business_key": [
+          "task_type_code"
+        ],
+        "indexes": {
+          "PK_dim_task_type": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_type_key"
+            ]
+          },
+          "UQ_dim_task_type_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_type_code"
+            ]
+          }
+        },
+        "content_sha256": "8b0bea9181eaf6248db96c00458667e5810208e72937282d53cb2f8f1f7cae19"
+      },
+      "dim_shipment_status": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "shipment_status_key",
+        "business_key": [
+          "status_code"
+        ],
+        "indexes": {
+          "PK_dim_shipment_status": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "shipment_status_key"
+            ]
+          },
+          "UQ_dim_shipment_status_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "status_code"
+            ]
+          }
+        },
+        "content_sha256": "4221de62a23ca5be70e52be17577a2d122b589572742f0c7e9801b4e455e2b34"
+      },
+      "dim_trip_type": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "trip_type_key",
+        "business_key": [
+          "trip_type_code"
+        ],
+        "indexes": {
+          "PK_dim_trip_type": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "trip_type_key"
+            ]
+          },
+          "UQ_dim_trip_type_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "trip_type_code"
+            ]
+          }
+        },
+        "content_sha256": "33bf1d99644ba38542f0aabb78842cefbab95bd63dc5a60f2168714b420f99e9"
+      },
+      "dim_shift_status": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "shift_status_key",
+        "business_key": [
+          "shift_status_code"
+        ],
+        "indexes": {
+          "PK_dim_shift_status": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "shift_status_key"
+            ]
+          },
+          "UQ_dim_shift_status_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "shift_status_code"
+            ]
+          }
+        },
+        "content_sha256": "882577a9fa28a7b5d1de270e8ae198331e8e726b835b5362cd9f8055d599da54"
+      },
+      "dim_visit_type": {
+        "real_rows": 5,
+        "sentinels": 2,
+        "total": 7,
+        "pk": "visit_type_key",
+        "business_key": [
+          "visit_type_code"
+        ],
+        "indexes": {
+          "PK_dim_visit_type": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "visit_type_key"
+            ]
+          },
+          "UQ_dim_visit_type_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "visit_type_code"
+            ]
+          }
+        },
+        "content_sha256": "6546caa7a99d991fb2c98f8966a382adb606f2ca9e26497e2afd11e30104572e"
+      },
+      "dim_task_state": {
+        "real_rows": 15,
+        "sentinels": 2,
+        "total": 17,
+        "pk": "task_state_key",
+        "business_key": [
+          "task_status",
+          "delivery_outcome",
+          "failure_reason",
+          "return_reason",
+          "transfer_direction"
+        ],
+        "indexes": {
+          "PK_dim_task_state": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_state_key"
+            ]
+          },
+          "UQ_dim_task_state_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_status",
+              "delivery_outcome",
+              "failure_reason",
+              "return_reason",
+              "transfer_direction"
+            ]
+          }
+        },
+        "content_sha256": "6c882aea29076803ac36e0272bc892dd739e4ce040376a89c29d720aee8a5925"
+      }
+    },
+    "dimension_hashes": {
+      "dim_date": "93bfcfc023c501db6c870c259c78dce5cb6639841cfe8f6eca66834e0e4561bc",
+      "dim_hub": "52c07f168fa07118a7c9fed8ef446538854c68e43ded503d70846990f7cee05b",
+      "dim_area": "9bb70073c5c8f1757ca03fc3ab4695ed23eedc7aca79d0b4f88660ac761cc121",
+      "dim_service": "36cbbf9e7d1e139916115c699a55504ba260697424e2d2e9a49dcbdc7da1968b",
+      "dim_employee": "063c783b873671ac49b583c30e66254e025f1069420bc79537525a0708e46987",
+      "dim_role": "5d0cf8752a3c71fe3a74a6b79b33d36fdfa11cc2016fe2d44cf14957af3c46d3",
+      "dim_task_type": "8b0bea9181eaf6248db96c00458667e5810208e72937282d53cb2f8f1f7cae19",
+      "dim_shipment_status": "4221de62a23ca5be70e52be17577a2d122b589572742f0c7e9801b4e455e2b34",
+      "dim_trip_type": "33bf1d99644ba38542f0aabb78842cefbab95bd63dc5a60f2168714b420f99e9",
+      "dim_shift_status": "882577a9fa28a7b5d1de270e8ae198331e8e726b835b5362cd9f8055d599da54",
+      "dim_visit_type": "6546caa7a99d991fb2c98f8966a382adb606f2ca9e26497e2afd11e30104572e",
+      "dim_task_state": "6c882aea29076803ac36e0272bc892dd739e4ce040376a89c29d720aee8a5925"
+    },
+    "facts": {
+      "fact_hub_visit": {
+        "rows": 263751,
+        "states": {
+          "UNKNOWN": 100,
+          "OPEN": 1112,
+          "CLOSED": 262539
+        },
+        "valid_dwell": 262539,
+        "full_sort": 236959,
+        "valid_no_sort": 25580,
+        "foreign_keys": [
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "visit_type_key",
+            "dw",
+            "dim_visit_type",
+            "visit_type_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "in_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "sort_start_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "sort_end_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "out_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ]
+        ],
+        "pk_unique": [
+          [
+            true,
+            false,
+            false,
+            "hub_visit_key"
+          ],
+          [
+            false,
+            true,
+            false,
+            "visit_id"
+          ]
+        ]
+      },
+      "fact_task": {
+        "rows": 684254,
+        "foreign_keys": [
+          [
+            "task_type_key",
+            "dw",
+            "dim_task_type",
+            "task_type_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "task_state_key",
+            "dw",
+            "dim_task_state",
+            "task_state_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "order_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "requested_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "ready_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "completed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "departed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "operational_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "transfer_to_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "sender_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "receiver_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "service_key",
+            "dw",
+            "dim_service",
+            "service_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_task",
+            true,
+            false,
+            false,
+            "task_key",
+            1
+          ],
+          [
+            "UQ_fact_task",
+            false,
+            true,
+            false,
+            "task_type_key",
+            1
+          ],
+          [
+            "UQ_fact_task",
+            false,
+            true,
+            false,
+            "source_task_id",
+            2
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "task_count": 684254,
+          "ready_valid_count": 684254,
+          "completion_time_valid_count": 683009,
+          "completed_task_count": 683009,
+          "delivery_request_count": 202977,
+          "delivery_attempt_count": 202944,
+          "success_attempt_count": 178447,
+          "failed_attempt_count": 24497,
+          "transfer_request_count": 55979,
+          "transfer_count": 55953,
+          "valid_wait_count": 55953,
+          "valid_transfer_duration_count": 55953,
+          "staff_link_valid_count": 681807,
+          "trip_link_valid_count": 445760
+        }
+      },
+      "fact_courier_trip": {
+        "rows": 119294,
+        "foreign_keys": [
+          [
+            "trip_start_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "trip_end_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shift_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "base_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "destination_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "trip_type_key",
+            "dw",
+            "dim_trip_type",
+            "trip_type_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_courier_trip",
+            true,
+            false,
+            false,
+            "trip_key",
+            1
+          ],
+          [
+            "UQ_fact_courier_trip",
+            false,
+            true,
+            false,
+            "trip_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "trip_count": 119294,
+          "transfer_trip_count": 10949,
+          "valid_trip_duration_count": 119294,
+          "served_parcel_count": 389014,
+          "loaded_parcel_count": 55953,
+          "parcel_capacity_count": 437960,
+          "valid_load_trip_count": 10949,
+          "stop_count": 243281,
+          "staff_link_valid_count": 119064,
+          "parcel_link_valid_count": 119114
+        }
+      },
+      "fact_employee_shift": {
+        "rows": 36257,
+        "foreign_keys": [
+          [
+            "work_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shift_status_key",
+            "dw",
+            "dim_shift_status",
+            "shift_status_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_employee_shift",
+            true,
+            false,
+            false,
+            "employee_shift_key",
+            1
+          ],
+          [
+            "UQ_fact_employee_shift",
+            false,
+            true,
+            false,
+            "shift_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "shift_count": 36257,
+          "absent_shift_count": 1034,
+          "worked_shift_count": 30040,
+          "planned_shift_valid_count": 36257,
+          "available_shift_valid_count": 36257,
+          "productive_shift_valid_count": 36019,
+          "standard_capacity_valid_count": 30409,
+          "productivity_eligible_count": 29694,
+          "excluded_completed_task_count": 10454,
+          "standard_capacity_count": 1175205
+        }
+      },
+      "fact_shipment_lifecycle": {
+        "rows": 183434,
+        "foreign_keys": [
+          [
+            "order_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "pickup_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "delivered_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "returned_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "closed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "promised_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "sender_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "receiver_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "origin_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "destination_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "service_key",
+            "dw",
+            "dim_service",
+            "service_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shipment_status_key",
+            "dw",
+            "dim_shipment_status",
+            "shipment_status_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_shipment_lifecycle",
+            true,
+            false,
+            false,
+            "shipment_key",
+            1
+          ],
+          [
+            "UQ_fact_shipment_lifecycle",
+            false,
+            true,
+            false,
+            "shipment_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "shipment_count": 183434,
+          "delivered_count": 178447,
+          "returned_count": 3742,
+          "closed_shipment_count": 182189,
+          "sla_eligible_count": 178408,
+          "on_time_count": 127974,
+          "late_delivery_count": 50434,
+          "sla_unknown_count": 39,
+          "attempted_shipment_count": 182236,
+          "retried_shipment_count": 17439,
+          "delivery_lead_time_valid_count": 178408,
+          "total_dwell_valid_shipment_count": 179432
+        }
+      },
+      "fact_hub_daily": {
+        "rows": 2924,
+        "foreign_keys": [
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_hub_daily",
+            true,
+            false,
+            false,
+            "hub_daily_key",
+            1
+          ],
+          [
+            "UQ_fact_hub_daily",
+            false,
+            true,
+            false,
+            "hub_key",
+            1
+          ],
+          [
+            "UQ_fact_hub_daily",
+            false,
+            true,
+            false,
+            "date_key",
+            2
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "sort_capacity_count": 290207,
+          "sort_requested_count": 238113,
+          "sorted_count": 237069,
+          "sort_ready_new_count": 238055,
+          "capacity_reached_flag": 939,
+          "valid_capacity_day_count": 2924,
+          "inbound_count": 263751,
+          "outbound_count": 262539,
+          "sort_balance_valid_day_count": 2924,
+          "sort_ready_balance_valid_day_count": 2924
+        }
+      }
+    },
+    "catalog": {
+      "primary_keys": [
+        [
+          "dim_area",
+          "PK_dim_area"
+        ],
+        [
+          "dim_date",
+          "PK_dim_date"
+        ],
+        [
+          "dim_employee",
+          "PK_dim_employee"
+        ],
+        [
+          "dim_hub",
+          "PK_dim_hub"
+        ],
+        [
+          "dim_role",
+          "PK_dim_role"
+        ],
+        [
+          "dim_service",
+          "PK_dim_service"
+        ],
+        [
+          "dim_shift_status",
+          "PK_dim_shift_status"
+        ],
+        [
+          "dim_shipment_status",
+          "PK_dim_shipment_status"
+        ],
+        [
+          "dim_task_state",
+          "PK_dim_task_state"
+        ],
+        [
+          "dim_task_type",
+          "PK_dim_task_type"
+        ],
+        [
+          "dim_trip_type",
+          "PK_dim_trip_type"
+        ],
+        [
+          "dim_visit_type",
+          "PK_dim_visit_type"
+        ],
+        [
+          "fact_courier_trip",
+          "PK_fact_courier_trip"
+        ],
+        [
+          "fact_employee_shift",
+          "PK_fact_employee_shift"
+        ],
+        [
+          "fact_hub_daily",
+          "PK_fact_hub_daily"
+        ],
+        [
+          "fact_hub_visit",
+          "PK_fact_hub_visit"
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "PK_fact_shipment_lifecycle"
+        ],
+        [
+          "fact_task",
+          "PK_fact_task"
+        ]
+      ],
+      "foreign_keys": [
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_base_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_destination_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_employee_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_role_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_shift_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_trip_end_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_trip_start_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_trip_type_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_employee_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_role_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_shift_status_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_work_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_daily",
+          "FK_fact_hub_daily_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_daily",
+          "FK_fact_hub_daily_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_in_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_out_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_sort_end_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_sort_start_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_visit_type_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_closed_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_delivered_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_destination_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_order_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_origin_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_pickup_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_promised_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_receiver_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_returned_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_sender_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_service_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_shipment_status_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_completed_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_departed_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_employee_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_operational_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_order_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_ready_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_receiver_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_requested_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_role_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_sender_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_service_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_task_state_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_task_type_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_transfer_to_hub_key",
+          false,
+          false,
+          0,
+          0
+        ]
+      ],
+      "checks": [
+        [
+          "dim_area",
+          "CK_dim_area_key",
+          false,
+          false
+        ],
+        [
+          "dim_date",
+          "CK_dim_date_calendar",
+          false,
+          false
+        ],
+        [
+          "dim_date",
+          "CK_dim_date_key",
+          false,
+          false
+        ],
+        [
+          "dim_employee",
+          "CK_dim_employee_key",
+          false,
+          false
+        ],
+        [
+          "dim_hub",
+          "CK_dim_hub_key",
+          false,
+          false
+        ],
+        [
+          "dim_role",
+          "CK_dim_role_key",
+          false,
+          false
+        ],
+        [
+          "dim_service",
+          "CK_dim_service_key",
+          false,
+          false
+        ],
+        [
+          "dim_shift_status",
+          "CK_dim_shift_status_key",
+          false,
+          false
+        ],
+        [
+          "dim_shipment_status",
+          "CK_dim_shipment_status_key",
+          false,
+          false
+        ],
+        [
+          "dim_task_state",
+          "CK_dim_task_state_key",
+          false,
+          false
+        ],
+        [
+          "dim_task_type",
+          "CK_dim_task_type_key",
+          false,
+          false
+        ],
+        [
+          "dim_trip_type",
+          "CK_dim_trip_type_key",
+          false,
+          false
+        ],
+        [
+          "dim_visit_type",
+          "CK_dim_visit_type_key",
+          false,
+          false
+        ],
+        [
+          "dim_visit_type",
+          "CK_dim_visit_type_sort",
+          false,
+          false
+        ],
+        [
+          "fact_hub_visit",
+          "CK_fact_hub_visit_flags",
+          false,
+          false
+        ],
+        [
+          "fact_hub_visit",
+          "CK_fact_hub_visit_state",
+          false,
+          false
+        ]
+      ],
+      "indexes": [
+        [
+          "dim_area",
+          "PK_dim_area",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "area_key"
+        ],
+        [
+          "dim_area",
+          "UQ_dim_area_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "area_id"
+        ],
+        [
+          "dim_date",
+          "PK_dim_date",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "date_key"
+        ],
+        [
+          "dim_date",
+          "UX_dim_date_full_date",
+          "NONCLUSTERED",
+          true,
+          false,
+          false,
+          false,
+          true,
+          1,
+          false,
+          "full_date"
+        ],
+        [
+          "dim_employee",
+          "PK_dim_employee",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "employee_key"
+        ],
+        [
+          "dim_employee",
+          "UQ_dim_employee_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "employee_id"
+        ],
+        [
+          "dim_hub",
+          "PK_dim_hub",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "hub_key"
+        ],
+        [
+          "dim_hub",
+          "UQ_dim_hub_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "hub_id"
+        ],
+        [
+          "dim_role",
+          "PK_dim_role",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "role_key"
+        ],
+        [
+          "dim_role",
+          "UQ_dim_role_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "role_code"
+        ],
+        [
+          "dim_service",
+          "PK_dim_service",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "service_key"
+        ],
+        [
+          "dim_service",
+          "UQ_dim_service_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "service_id"
+        ],
+        [
+          "dim_shift_status",
+          "PK_dim_shift_status",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "shift_status_key"
+        ],
+        [
+          "dim_shift_status",
+          "UQ_dim_shift_status_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "shift_status_code"
+        ],
+        [
+          "dim_shipment_status",
+          "PK_dim_shipment_status",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "shipment_status_key"
+        ],
+        [
+          "dim_shipment_status",
+          "UQ_dim_shipment_status_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "status_code"
+        ],
+        [
+          "dim_task_state",
+          "PK_dim_task_state",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "task_state_key"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "task_status"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          2,
+          false,
+          "delivery_outcome"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          3,
+          false,
+          "failure_reason"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          4,
+          false,
+          "return_reason"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          5,
+          false,
+          "transfer_direction"
+        ],
+        [
+          "dim_task_type",
+          "PK_dim_task_type",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "task_type_key"
+        ],
+        [
+          "dim_task_type",
+          "UQ_dim_task_type_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "task_type_code"
+        ],
+        [
+          "dim_trip_type",
+          "PK_dim_trip_type",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "trip_type_key"
+        ],
+        [
+          "dim_trip_type",
+          "UQ_dim_trip_type_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "trip_type_code"
+        ],
+        [
+          "dim_visit_type",
+          "PK_dim_visit_type",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "visit_type_key"
+        ],
+        [
+          "dim_visit_type",
+          "UQ_dim_visit_type_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "visit_type_code"
+        ],
+        [
+          "fact_courier_trip",
+          "PK_fact_courier_trip",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "trip_key"
+        ],
+        [
+          "fact_courier_trip",
+          "UQ_fact_courier_trip",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "trip_id"
+        ],
+        [
+          "fact_employee_shift",
+          "PK_fact_employee_shift",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "employee_shift_key"
+        ],
+        [
+          "fact_employee_shift",
+          "UQ_fact_employee_shift",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "shift_id"
+        ],
+        [
+          "fact_hub_daily",
+          "PK_fact_hub_daily",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "hub_daily_key"
+        ],
+        [
+          "fact_hub_daily",
+          "UQ_fact_hub_daily",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "hub_key"
+        ],
+        [
+          "fact_hub_daily",
+          "UQ_fact_hub_daily",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          2,
+          false,
+          "date_key"
+        ],
+        [
+          "fact_hub_visit",
+          "PK_fact_hub_visit",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "hub_visit_key"
+        ],
+        [
+          "fact_hub_visit",
+          "UQ_fact_hub_visit",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "visit_id"
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "PK_fact_shipment_lifecycle",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "shipment_key"
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "UQ_fact_shipment_lifecycle",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "shipment_id"
+        ],
+        [
+          "fact_task",
+          "PK_fact_task",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "task_key"
+        ],
+        [
+          "fact_task",
+          "UQ_fact_task",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "task_type_key"
+        ],
+        [
+          "fact_task",
+          "UQ_fact_task",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          2,
+          false,
+          "source_task_id"
+        ]
+      ]
+    }
+  },
+  "dbt_tests": {
+    "count": 43,
+    "seconds": 64.135,
+    "tests": [
+      {
+        "id": "test.express_courier_dw.t10_courier_trip_fk",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_courier_trip_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_courier_trip_measures",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_area_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_area_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_date_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_date_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_employee_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_employee_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_hub_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_hub_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_role_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_role_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_service_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_service_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_shift_status_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_shift_status_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_shipment_status_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_shipment_status_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_task_state_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_task_state_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_task_type_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_task_type_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_trip_type_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_trip_type_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_visit_type_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_dim_visit_type_reserved",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_employee_shift_fk",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_employee_shift_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_employee_shift_measures",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_hub_daily_balances",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_hub_daily_fk",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_hub_daily_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_hub_visit_coverage",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_hub_visit_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_hub_visit_measures",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_shipment_lifecycle_fk",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_shipment_lifecycle_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_shipment_lifecycle_measures",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_task_fk",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_task_future",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_task_grain",
+        "status": "pass"
+      },
+      {
+        "id": "test.express_courier_dw.t10_task_measures",
+        "status": "pass"
+      }
+    ]
+  },
+  "replay": {
+    "fact_hub_visit": {
+      "status": "PASS",
+      "before_content": {
+        "rows": 263751,
+        "sha256": "c3e986c1c700206a0bf10f0f5c39535a997a98fae7663ef359942c2b9004b869"
+      },
+      "run": {
+        "count": 1,
+        "seconds": 84.131
+      },
+      "test": {
+        "count": 3,
+        "seconds": 18.041
+      },
+      "physical": {
+        "rows": 263751,
+        "states": {
+          "UNKNOWN": 100,
+          "OPEN": 1112,
+          "CLOSED": 262539
+        },
+        "valid_dwell": 262539,
+        "full_sort": 236959,
+        "valid_no_sort": 25580,
+        "foreign_keys": [
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "visit_type_key",
+            "dw",
+            "dim_visit_type",
+            "visit_type_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "in_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "sort_start_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "sort_end_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "out_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ]
+        ],
+        "pk_unique": [
+          [
+            true,
+            false,
+            false,
+            "hub_visit_key"
+          ],
+          [
+            false,
+            true,
+            false,
+            "visit_id"
+          ]
+        ]
+      },
+      "after_content": {
+        "rows": 263751,
+        "sha256": "c3e986c1c700206a0bf10f0f5c39535a997a98fae7663ef359942c2b9004b869"
+      }
+    },
+    "fact_task": {
+      "status": "PASS",
+      "before_content": {
+        "rows": 684254,
+        "sha256": "b7577e63604d2ec5db994fef554f282657fdf972182a3ea482cdd3bb8fe5a9ef"
+      },
+      "run": {
+        "count": 1,
+        "seconds": 416.709
+      },
+      "test": {
+        "count": 4,
+        "seconds": 48.095
+      },
+      "physical": {
+        "rows": 684254,
+        "foreign_keys": [
+          [
+            "task_type_key",
+            "dw",
+            "dim_task_type",
+            "task_type_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "task_state_key",
+            "dw",
+            "dim_task_state",
+            "task_state_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "order_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "requested_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "ready_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "completed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "departed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "operational_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "transfer_to_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "sender_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "receiver_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "service_key",
+            "dw",
+            "dim_service",
+            "service_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_task",
+            true,
+            false,
+            false,
+            "task_key",
+            1
+          ],
+          [
+            "UQ_fact_task",
+            false,
+            true,
+            false,
+            "task_type_key",
+            1
+          ],
+          [
+            "UQ_fact_task",
+            false,
+            true,
+            false,
+            "source_task_id",
+            2
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "task_count": 684254,
+          "ready_valid_count": 684254,
+          "completion_time_valid_count": 683009,
+          "completed_task_count": 683009,
+          "delivery_request_count": 202977,
+          "delivery_attempt_count": 202944,
+          "success_attempt_count": 178447,
+          "failed_attempt_count": 24497,
+          "transfer_request_count": 55979,
+          "transfer_count": 55953,
+          "valid_wait_count": 55953,
+          "valid_transfer_duration_count": 55953,
+          "staff_link_valid_count": 681807,
+          "trip_link_valid_count": 445760
+        }
+      },
+      "after_content": {
+        "rows": 684254,
+        "sha256": "b7577e63604d2ec5db994fef554f282657fdf972182a3ea482cdd3bb8fe5a9ef"
+      }
+    },
+    "fact_courier_trip": {
+      "status": "PASS",
+      "before_content": {
+        "rows": 119294,
+        "sha256": "6b07a6870242d5be16cf1d37e5781995794fe8acca12adae6fa70ddfd89312ad"
+      },
+      "run": {
+        "count": 1,
+        "seconds": 24.049
+      },
+      "test": {
+        "count": 3,
+        "seconds": 20.057
+      },
+      "physical": {
+        "rows": 119294,
+        "foreign_keys": [
+          [
+            "trip_start_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "trip_end_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shift_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "base_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "destination_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "trip_type_key",
+            "dw",
+            "dim_trip_type",
+            "trip_type_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_courier_trip",
+            true,
+            false,
+            false,
+            "trip_key",
+            1
+          ],
+          [
+            "UQ_fact_courier_trip",
+            false,
+            true,
+            false,
+            "trip_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "trip_count": 119294,
+          "transfer_trip_count": 10949,
+          "valid_trip_duration_count": 119294,
+          "served_parcel_count": 389014,
+          "loaded_parcel_count": 55953,
+          "parcel_capacity_count": 437960,
+          "valid_load_trip_count": 10949,
+          "stop_count": 243281,
+          "staff_link_valid_count": 119064,
+          "parcel_link_valid_count": 119114
+        }
+      },
+      "after_content": {
+        "rows": 119294,
+        "sha256": "6b07a6870242d5be16cf1d37e5781995794fe8acca12adae6fa70ddfd89312ad"
+      }
+    },
+    "fact_employee_shift": {
+      "status": "PASS",
+      "before_content": {
+        "rows": 36257,
+        "sha256": "4fb029e799dab3b2b34c6bb5065be3b41add14acb2b93b94af903b308941c136"
+      },
+      "run": {
+        "count": 1,
+        "seconds": 20.038
+      },
+      "test": {
+        "count": 3,
+        "seconds": 16.036
+      },
+      "physical": {
+        "rows": 36257,
+        "foreign_keys": [
+          [
+            "work_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shift_status_key",
+            "dw",
+            "dim_shift_status",
+            "shift_status_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_employee_shift",
+            true,
+            false,
+            false,
+            "employee_shift_key",
+            1
+          ],
+          [
+            "UQ_fact_employee_shift",
+            false,
+            true,
+            false,
+            "shift_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "shift_count": 36257,
+          "absent_shift_count": 1034,
+          "worked_shift_count": 30040,
+          "planned_shift_valid_count": 36257,
+          "available_shift_valid_count": 36257,
+          "productive_shift_valid_count": 36019,
+          "standard_capacity_valid_count": 30409,
+          "productivity_eligible_count": 29694,
+          "excluded_completed_task_count": 10454,
+          "standard_capacity_count": 1175205
+        }
+      },
+      "after_content": {
+        "rows": 36257,
+        "sha256": "4fb029e799dab3b2b34c6bb5065be3b41add14acb2b93b94af903b308941c136"
+      }
+    },
+    "fact_shipment_lifecycle": {
+      "status": "PASS",
+      "before_content": {
+        "rows": 183434,
+        "sha256": "3a1331f40de6304b65e2bf9173671385521ce090348a1e0403ed15cfbe9e5eda"
+      },
+      "run": {
+        "count": 1,
+        "seconds": 32.057
+      },
+      "test": {
+        "count": 3,
+        "seconds": 22.048
+      },
+      "physical": {
+        "rows": 183434,
+        "foreign_keys": [
+          [
+            "order_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "pickup_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "delivered_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "returned_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "closed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "promised_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "sender_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "receiver_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "origin_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "destination_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "service_key",
+            "dw",
+            "dim_service",
+            "service_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shipment_status_key",
+            "dw",
+            "dim_shipment_status",
+            "shipment_status_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_shipment_lifecycle",
+            true,
+            false,
+            false,
+            "shipment_key",
+            1
+          ],
+          [
+            "UQ_fact_shipment_lifecycle",
+            false,
+            true,
+            false,
+            "shipment_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "shipment_count": 183434,
+          "delivered_count": 178447,
+          "returned_count": 3742,
+          "closed_shipment_count": 182189,
+          "sla_eligible_count": 178408,
+          "on_time_count": 127974,
+          "late_delivery_count": 50434,
+          "sla_unknown_count": 39,
+          "attempted_shipment_count": 182236,
+          "retried_shipment_count": 17439,
+          "delivery_lead_time_valid_count": 178408,
+          "total_dwell_valid_shipment_count": 179432
+        }
+      },
+      "after_content": {
+        "rows": 183434,
+        "sha256": "3a1331f40de6304b65e2bf9173671385521ce090348a1e0403ed15cfbe9e5eda"
+      }
+    },
+    "fact_hub_daily": {
+      "status": "PASS",
+      "before_content": {
+        "rows": 2924,
+        "sha256": "943a07f09483a29a2db65d532386d8b60b7b58c44464add5a03812f9e3be2cbb"
+      },
+      "run": {
+        "count": 1,
+        "seconds": 18.038
+      },
+      "test": {
+        "count": 3,
+        "seconds": 16.036
+      },
+      "physical": {
+        "rows": 2924,
+        "foreign_keys": [
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_hub_daily",
+            true,
+            false,
+            false,
+            "hub_daily_key",
+            1
+          ],
+          [
+            "UQ_fact_hub_daily",
+            false,
+            true,
+            false,
+            "hub_key",
+            1
+          ],
+          [
+            "UQ_fact_hub_daily",
+            false,
+            true,
+            false,
+            "date_key",
+            2
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "sort_capacity_count": 290207,
+          "sort_requested_count": 238113,
+          "sorted_count": 237069,
+          "sort_ready_new_count": 238055,
+          "capacity_reached_flag": 939,
+          "valid_capacity_day_count": 2924,
+          "inbound_count": 263751,
+          "outbound_count": 262539,
+          "sort_balance_valid_day_count": 2924,
+          "sort_ready_balance_valid_day_count": 2924
+        }
+      },
+      "after_content": {
+        "rows": 2924,
+        "sha256": "943a07f09483a29a2db65d532386d8b60b7b58c44464add5a03812f9e3be2cbb"
+      }
+    }
+  },
+  "after": {
+    "dimensions": {
+      "dim_date": {
+        "real_rows": 1096,
+        "sentinels": 2,
+        "total": 1098,
+        "pk": "date_key",
+        "business_key": [
+          "date_key"
+        ],
+        "indexes": {
+          "PK_dim_date": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "date_key"
+            ]
+          },
+          "UX_dim_date_full_date": {
+            "pk": false,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": true,
+            "filter": "([full_date] IS NOT NULL)",
+            "columns": [
+              "full_date"
+            ]
+          }
+        },
+        "content_sha256": "93bfcfc023c501db6c870c259c78dce5cb6639841cfe8f6eca66834e0e4561bc"
+      },
+      "dim_hub": {
+        "real_rows": 4,
+        "sentinels": 2,
+        "total": 6,
+        "pk": "hub_key",
+        "business_key": [
+          "hub_id"
+        ],
+        "indexes": {
+          "PK_dim_hub": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "hub_key"
+            ]
+          },
+          "UQ_dim_hub_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "hub_id"
+            ]
+          }
+        },
+        "content_sha256": "52c07f168fa07118a7c9fed8ef446538854c68e43ded503d70846990f7cee05b"
+      },
+      "dim_area": {
+        "real_rows": 12,
+        "sentinels": 2,
+        "total": 14,
+        "pk": "area_key",
+        "business_key": [
+          "area_id"
+        ],
+        "indexes": {
+          "PK_dim_area": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "area_key"
+            ]
+          },
+          "UQ_dim_area_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "area_id"
+            ]
+          }
+        },
+        "content_sha256": "9bb70073c5c8f1757ca03fc3ab4695ed23eedc7aca79d0b4f88660ac761cc121"
+      },
+      "dim_service": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "service_key",
+        "business_key": [
+          "service_id"
+        ],
+        "indexes": {
+          "PK_dim_service": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "service_key"
+            ]
+          },
+          "UQ_dim_service_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "service_id"
+            ]
+          }
+        },
+        "content_sha256": "36cbbf9e7d1e139916115c699a55504ba260697424e2d2e9a49dcbdc7da1968b"
+      },
+      "dim_employee": {
+        "real_rows": 56,
+        "sentinels": 2,
+        "total": 58,
+        "pk": "employee_key",
+        "business_key": [
+          "employee_id"
+        ],
+        "indexes": {
+          "PK_dim_employee": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "employee_key"
+            ]
+          },
+          "UQ_dim_employee_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "employee_id"
+            ]
+          }
+        },
+        "content_sha256": "063c783b873671ac49b583c30e66254e025f1069420bc79537525a0708e46987"
+      },
+      "dim_role": {
+        "real_rows": 4,
+        "sentinels": 2,
+        "total": 6,
+        "pk": "role_key",
+        "business_key": [
+          "role_code"
+        ],
+        "indexes": {
+          "PK_dim_role": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "role_key"
+            ]
+          },
+          "UQ_dim_role_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "role_code"
+            ]
+          }
+        },
+        "content_sha256": "5d0cf8752a3c71fe3a74a6b79b33d36fdfa11cc2016fe2d44cf14957af3c46d3"
+      },
+      "dim_task_type": {
+        "real_rows": 5,
+        "sentinels": 2,
+        "total": 7,
+        "pk": "task_type_key",
+        "business_key": [
+          "task_type_code"
+        ],
+        "indexes": {
+          "PK_dim_task_type": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_type_key"
+            ]
+          },
+          "UQ_dim_task_type_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_type_code"
+            ]
+          }
+        },
+        "content_sha256": "8b0bea9181eaf6248db96c00458667e5810208e72937282d53cb2f8f1f7cae19"
+      },
+      "dim_shipment_status": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "shipment_status_key",
+        "business_key": [
+          "status_code"
+        ],
+        "indexes": {
+          "PK_dim_shipment_status": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "shipment_status_key"
+            ]
+          },
+          "UQ_dim_shipment_status_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "status_code"
+            ]
+          }
+        },
+        "content_sha256": "4221de62a23ca5be70e52be17577a2d122b589572742f0c7e9801b4e455e2b34"
+      },
+      "dim_trip_type": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "trip_type_key",
+        "business_key": [
+          "trip_type_code"
+        ],
+        "indexes": {
+          "PK_dim_trip_type": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "trip_type_key"
+            ]
+          },
+          "UQ_dim_trip_type_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "trip_type_code"
+            ]
+          }
+        },
+        "content_sha256": "33bf1d99644ba38542f0aabb78842cefbab95bd63dc5a60f2168714b420f99e9"
+      },
+      "dim_shift_status": {
+        "real_rows": 3,
+        "sentinels": 2,
+        "total": 5,
+        "pk": "shift_status_key",
+        "business_key": [
+          "shift_status_code"
+        ],
+        "indexes": {
+          "PK_dim_shift_status": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "shift_status_key"
+            ]
+          },
+          "UQ_dim_shift_status_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "shift_status_code"
+            ]
+          }
+        },
+        "content_sha256": "882577a9fa28a7b5d1de270e8ae198331e8e726b835b5362cd9f8055d599da54"
+      },
+      "dim_visit_type": {
+        "real_rows": 5,
+        "sentinels": 2,
+        "total": 7,
+        "pk": "visit_type_key",
+        "business_key": [
+          "visit_type_code"
+        ],
+        "indexes": {
+          "PK_dim_visit_type": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "visit_type_key"
+            ]
+          },
+          "UQ_dim_visit_type_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "visit_type_code"
+            ]
+          }
+        },
+        "content_sha256": "6546caa7a99d991fb2c98f8966a382adb606f2ca9e26497e2afd11e30104572e"
+      },
+      "dim_task_state": {
+        "real_rows": 15,
+        "sentinels": 2,
+        "total": 17,
+        "pk": "task_state_key",
+        "business_key": [
+          "task_status",
+          "delivery_outcome",
+          "failure_reason",
+          "return_reason",
+          "transfer_direction"
+        ],
+        "indexes": {
+          "PK_dim_task_state": {
+            "pk": true,
+            "uq": false,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_state_key"
+            ]
+          },
+          "UQ_dim_task_state_business": {
+            "pk": false,
+            "uq": true,
+            "unique": true,
+            "disabled": false,
+            "filtered": false,
+            "filter": null,
+            "columns": [
+              "task_status",
+              "delivery_outcome",
+              "failure_reason",
+              "return_reason",
+              "transfer_direction"
+            ]
+          }
+        },
+        "content_sha256": "6c882aea29076803ac36e0272bc892dd739e4ce040376a89c29d720aee8a5925"
+      }
+    },
+    "dimension_hashes": {
+      "dim_date": "93bfcfc023c501db6c870c259c78dce5cb6639841cfe8f6eca66834e0e4561bc",
+      "dim_hub": "52c07f168fa07118a7c9fed8ef446538854c68e43ded503d70846990f7cee05b",
+      "dim_area": "9bb70073c5c8f1757ca03fc3ab4695ed23eedc7aca79d0b4f88660ac761cc121",
+      "dim_service": "36cbbf9e7d1e139916115c699a55504ba260697424e2d2e9a49dcbdc7da1968b",
+      "dim_employee": "063c783b873671ac49b583c30e66254e025f1069420bc79537525a0708e46987",
+      "dim_role": "5d0cf8752a3c71fe3a74a6b79b33d36fdfa11cc2016fe2d44cf14957af3c46d3",
+      "dim_task_type": "8b0bea9181eaf6248db96c00458667e5810208e72937282d53cb2f8f1f7cae19",
+      "dim_shipment_status": "4221de62a23ca5be70e52be17577a2d122b589572742f0c7e9801b4e455e2b34",
+      "dim_trip_type": "33bf1d99644ba38542f0aabb78842cefbab95bd63dc5a60f2168714b420f99e9",
+      "dim_shift_status": "882577a9fa28a7b5d1de270e8ae198331e8e726b835b5362cd9f8055d599da54",
+      "dim_visit_type": "6546caa7a99d991fb2c98f8966a382adb606f2ca9e26497e2afd11e30104572e",
+      "dim_task_state": "6c882aea29076803ac36e0272bc892dd739e4ce040376a89c29d720aee8a5925"
+    },
+    "facts": {
+      "fact_hub_visit": {
+        "rows": 263751,
+        "states": {
+          "UNKNOWN": 100,
+          "OPEN": 1112,
+          "CLOSED": 262539
+        },
+        "valid_dwell": 262539,
+        "full_sort": 236959,
+        "valid_no_sort": 25580,
+        "foreign_keys": [
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "visit_type_key",
+            "dw",
+            "dim_visit_type",
+            "visit_type_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "in_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "sort_start_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "sort_end_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ],
+          [
+            "out_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0
+          ]
+        ],
+        "pk_unique": [
+          [
+            true,
+            false,
+            false,
+            "hub_visit_key"
+          ],
+          [
+            false,
+            true,
+            false,
+            "visit_id"
+          ]
+        ]
+      },
+      "fact_task": {
+        "rows": 684254,
+        "foreign_keys": [
+          [
+            "task_type_key",
+            "dw",
+            "dim_task_type",
+            "task_type_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "task_state_key",
+            "dw",
+            "dim_task_state",
+            "task_state_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "order_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "requested_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "ready_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "completed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "departed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "operational_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "transfer_to_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "sender_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "receiver_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "service_key",
+            "dw",
+            "dim_service",
+            "service_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_task",
+            true,
+            false,
+            false,
+            "task_key",
+            1
+          ],
+          [
+            "UQ_fact_task",
+            false,
+            true,
+            false,
+            "task_type_key",
+            1
+          ],
+          [
+            "UQ_fact_task",
+            false,
+            true,
+            false,
+            "source_task_id",
+            2
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "task_count": 684254,
+          "ready_valid_count": 684254,
+          "completion_time_valid_count": 683009,
+          "completed_task_count": 683009,
+          "delivery_request_count": 202977,
+          "delivery_attempt_count": 202944,
+          "success_attempt_count": 178447,
+          "failed_attempt_count": 24497,
+          "transfer_request_count": 55979,
+          "transfer_count": 55953,
+          "valid_wait_count": 55953,
+          "valid_transfer_duration_count": 55953,
+          "staff_link_valid_count": 681807,
+          "trip_link_valid_count": 445760
+        }
+      },
+      "fact_courier_trip": {
+        "rows": 119294,
+        "foreign_keys": [
+          [
+            "trip_start_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "trip_end_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shift_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "base_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "destination_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "trip_type_key",
+            "dw",
+            "dim_trip_type",
+            "trip_type_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_courier_trip",
+            true,
+            false,
+            false,
+            "trip_key",
+            1
+          ],
+          [
+            "UQ_fact_courier_trip",
+            false,
+            true,
+            false,
+            "trip_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "trip_count": 119294,
+          "transfer_trip_count": 10949,
+          "valid_trip_duration_count": 119294,
+          "served_parcel_count": 389014,
+          "loaded_parcel_count": 55953,
+          "parcel_capacity_count": 437960,
+          "valid_load_trip_count": 10949,
+          "stop_count": 243281,
+          "staff_link_valid_count": 119064,
+          "parcel_link_valid_count": 119114
+        }
+      },
+      "fact_employee_shift": {
+        "rows": 36257,
+        "foreign_keys": [
+          [
+            "work_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "employee_key",
+            "dw",
+            "dim_employee",
+            "employee_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "role_key",
+            "dw",
+            "dim_role",
+            "role_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shift_status_key",
+            "dw",
+            "dim_shift_status",
+            "shift_status_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_employee_shift",
+            true,
+            false,
+            false,
+            "employee_shift_key",
+            1
+          ],
+          [
+            "UQ_fact_employee_shift",
+            false,
+            true,
+            false,
+            "shift_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "shift_count": 36257,
+          "absent_shift_count": 1034,
+          "worked_shift_count": 30040,
+          "planned_shift_valid_count": 36257,
+          "available_shift_valid_count": 36257,
+          "productive_shift_valid_count": 36019,
+          "standard_capacity_valid_count": 30409,
+          "productivity_eligible_count": 29694,
+          "excluded_completed_task_count": 10454,
+          "standard_capacity_count": 1175205
+        }
+      },
+      "fact_shipment_lifecycle": {
+        "rows": 183434,
+        "foreign_keys": [
+          [
+            "order_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "pickup_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "delivered_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "returned_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "closed_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "promised_date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "sender_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "receiver_area_key",
+            "dw",
+            "dim_area",
+            "area_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "origin_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "destination_hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "service_key",
+            "dw",
+            "dim_service",
+            "service_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "shipment_status_key",
+            "dw",
+            "dim_shipment_status",
+            "shipment_status_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_shipment_lifecycle",
+            true,
+            false,
+            false,
+            "shipment_key",
+            1
+          ],
+          [
+            "UQ_fact_shipment_lifecycle",
+            false,
+            true,
+            false,
+            "shipment_id",
+            1
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "shipment_count": 183434,
+          "delivered_count": 178447,
+          "returned_count": 3742,
+          "closed_shipment_count": 182189,
+          "sla_eligible_count": 178408,
+          "on_time_count": 127974,
+          "late_delivery_count": 50434,
+          "sla_unknown_count": 39,
+          "attempted_shipment_count": 182236,
+          "retried_shipment_count": 17439,
+          "delivery_lead_time_valid_count": 178408,
+          "total_dwell_valid_shipment_count": 179432
+        }
+      },
+      "fact_hub_daily": {
+        "rows": 2924,
+        "foreign_keys": [
+          [
+            "hub_key",
+            "dw",
+            "dim_hub",
+            "hub_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ],
+          [
+            "date_key",
+            "dw",
+            "dim_date",
+            "date_key",
+            false,
+            false,
+            0,
+            0,
+            false
+          ]
+        ],
+        "pk_unique": [
+          [
+            "PK_fact_hub_daily",
+            true,
+            false,
+            false,
+            "hub_daily_key",
+            1
+          ],
+          [
+            "UQ_fact_hub_daily",
+            false,
+            true,
+            false,
+            "hub_key",
+            1
+          ],
+          [
+            "UQ_fact_hub_daily",
+            false,
+            true,
+            false,
+            "date_key",
+            2
+          ]
+        ],
+        "diagnostic_sums_not_kpis": {
+          "sort_capacity_count": 290207,
+          "sort_requested_count": 238113,
+          "sorted_count": 237069,
+          "sort_ready_new_count": 238055,
+          "capacity_reached_flag": 939,
+          "valid_capacity_day_count": 2924,
+          "inbound_count": 263751,
+          "outbound_count": 262539,
+          "sort_balance_valid_day_count": 2924,
+          "sort_ready_balance_valid_day_count": 2924
+        }
+      }
+    },
+    "catalog": {
+      "primary_keys": [
+        [
+          "dim_area",
+          "PK_dim_area"
+        ],
+        [
+          "dim_date",
+          "PK_dim_date"
+        ],
+        [
+          "dim_employee",
+          "PK_dim_employee"
+        ],
+        [
+          "dim_hub",
+          "PK_dim_hub"
+        ],
+        [
+          "dim_role",
+          "PK_dim_role"
+        ],
+        [
+          "dim_service",
+          "PK_dim_service"
+        ],
+        [
+          "dim_shift_status",
+          "PK_dim_shift_status"
+        ],
+        [
+          "dim_shipment_status",
+          "PK_dim_shipment_status"
+        ],
+        [
+          "dim_task_state",
+          "PK_dim_task_state"
+        ],
+        [
+          "dim_task_type",
+          "PK_dim_task_type"
+        ],
+        [
+          "dim_trip_type",
+          "PK_dim_trip_type"
+        ],
+        [
+          "dim_visit_type",
+          "PK_dim_visit_type"
+        ],
+        [
+          "fact_courier_trip",
+          "PK_fact_courier_trip"
+        ],
+        [
+          "fact_employee_shift",
+          "PK_fact_employee_shift"
+        ],
+        [
+          "fact_hub_daily",
+          "PK_fact_hub_daily"
+        ],
+        [
+          "fact_hub_visit",
+          "PK_fact_hub_visit"
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "PK_fact_shipment_lifecycle"
+        ],
+        [
+          "fact_task",
+          "PK_fact_task"
+        ]
+      ],
+      "foreign_keys": [
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_base_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_destination_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_employee_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_role_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_shift_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_trip_end_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_trip_start_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_courier_trip",
+          "FK_fact_courier_trip_trip_type_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_employee_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_role_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_shift_status_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_employee_shift",
+          "FK_fact_employee_shift_work_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_daily",
+          "FK_fact_hub_daily_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_daily",
+          "FK_fact_hub_daily_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_in_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_out_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_sort_end_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_sort_start_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_hub_visit",
+          "FK_fact_hub_visit_visit_type_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_closed_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_delivered_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_destination_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_order_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_origin_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_pickup_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_promised_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_receiver_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_returned_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_sender_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_service_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "FK_fact_shipment_lifecycle_shipment_status_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_completed_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_departed_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_employee_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_operational_hub_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_order_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_ready_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_receiver_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_requested_date_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_role_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_sender_area_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_service_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_task_state_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_task_type_key",
+          false,
+          false,
+          0,
+          0
+        ],
+        [
+          "fact_task",
+          "FK_fact_task_transfer_to_hub_key",
+          false,
+          false,
+          0,
+          0
+        ]
+      ],
+      "checks": [
+        [
+          "dim_area",
+          "CK_dim_area_key",
+          false,
+          false
+        ],
+        [
+          "dim_date",
+          "CK_dim_date_calendar",
+          false,
+          false
+        ],
+        [
+          "dim_date",
+          "CK_dim_date_key",
+          false,
+          false
+        ],
+        [
+          "dim_employee",
+          "CK_dim_employee_key",
+          false,
+          false
+        ],
+        [
+          "dim_hub",
+          "CK_dim_hub_key",
+          false,
+          false
+        ],
+        [
+          "dim_role",
+          "CK_dim_role_key",
+          false,
+          false
+        ],
+        [
+          "dim_service",
+          "CK_dim_service_key",
+          false,
+          false
+        ],
+        [
+          "dim_shift_status",
+          "CK_dim_shift_status_key",
+          false,
+          false
+        ],
+        [
+          "dim_shipment_status",
+          "CK_dim_shipment_status_key",
+          false,
+          false
+        ],
+        [
+          "dim_task_state",
+          "CK_dim_task_state_key",
+          false,
+          false
+        ],
+        [
+          "dim_task_type",
+          "CK_dim_task_type_key",
+          false,
+          false
+        ],
+        [
+          "dim_trip_type",
+          "CK_dim_trip_type_key",
+          false,
+          false
+        ],
+        [
+          "dim_visit_type",
+          "CK_dim_visit_type_key",
+          false,
+          false
+        ],
+        [
+          "dim_visit_type",
+          "CK_dim_visit_type_sort",
+          false,
+          false
+        ],
+        [
+          "fact_hub_visit",
+          "CK_fact_hub_visit_flags",
+          false,
+          false
+        ],
+        [
+          "fact_hub_visit",
+          "CK_fact_hub_visit_state",
+          false,
+          false
+        ]
+      ],
+      "indexes": [
+        [
+          "dim_area",
+          "PK_dim_area",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "area_key"
+        ],
+        [
+          "dim_area",
+          "UQ_dim_area_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "area_id"
+        ],
+        [
+          "dim_date",
+          "PK_dim_date",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "date_key"
+        ],
+        [
+          "dim_date",
+          "UX_dim_date_full_date",
+          "NONCLUSTERED",
+          true,
+          false,
+          false,
+          false,
+          true,
+          1,
+          false,
+          "full_date"
+        ],
+        [
+          "dim_employee",
+          "PK_dim_employee",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "employee_key"
+        ],
+        [
+          "dim_employee",
+          "UQ_dim_employee_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "employee_id"
+        ],
+        [
+          "dim_hub",
+          "PK_dim_hub",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "hub_key"
+        ],
+        [
+          "dim_hub",
+          "UQ_dim_hub_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "hub_id"
+        ],
+        [
+          "dim_role",
+          "PK_dim_role",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "role_key"
+        ],
+        [
+          "dim_role",
+          "UQ_dim_role_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "role_code"
+        ],
+        [
+          "dim_service",
+          "PK_dim_service",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "service_key"
+        ],
+        [
+          "dim_service",
+          "UQ_dim_service_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "service_id"
+        ],
+        [
+          "dim_shift_status",
+          "PK_dim_shift_status",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "shift_status_key"
+        ],
+        [
+          "dim_shift_status",
+          "UQ_dim_shift_status_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "shift_status_code"
+        ],
+        [
+          "dim_shipment_status",
+          "PK_dim_shipment_status",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "shipment_status_key"
+        ],
+        [
+          "dim_shipment_status",
+          "UQ_dim_shipment_status_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "status_code"
+        ],
+        [
+          "dim_task_state",
+          "PK_dim_task_state",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "task_state_key"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "task_status"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          2,
+          false,
+          "delivery_outcome"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          3,
+          false,
+          "failure_reason"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          4,
+          false,
+          "return_reason"
+        ],
+        [
+          "dim_task_state",
+          "UQ_dim_task_state_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          5,
+          false,
+          "transfer_direction"
+        ],
+        [
+          "dim_task_type",
+          "PK_dim_task_type",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "task_type_key"
+        ],
+        [
+          "dim_task_type",
+          "UQ_dim_task_type_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "task_type_code"
+        ],
+        [
+          "dim_trip_type",
+          "PK_dim_trip_type",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "trip_type_key"
+        ],
+        [
+          "dim_trip_type",
+          "UQ_dim_trip_type_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "trip_type_code"
+        ],
+        [
+          "dim_visit_type",
+          "PK_dim_visit_type",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "visit_type_key"
+        ],
+        [
+          "dim_visit_type",
+          "UQ_dim_visit_type_business",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "visit_type_code"
+        ],
+        [
+          "fact_courier_trip",
+          "PK_fact_courier_trip",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "trip_key"
+        ],
+        [
+          "fact_courier_trip",
+          "UQ_fact_courier_trip",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "trip_id"
+        ],
+        [
+          "fact_employee_shift",
+          "PK_fact_employee_shift",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "employee_shift_key"
+        ],
+        [
+          "fact_employee_shift",
+          "UQ_fact_employee_shift",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "shift_id"
+        ],
+        [
+          "fact_hub_daily",
+          "PK_fact_hub_daily",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "hub_daily_key"
+        ],
+        [
+          "fact_hub_daily",
+          "UQ_fact_hub_daily",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "hub_key"
+        ],
+        [
+          "fact_hub_daily",
+          "UQ_fact_hub_daily",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          2,
+          false,
+          "date_key"
+        ],
+        [
+          "fact_hub_visit",
+          "PK_fact_hub_visit",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "hub_visit_key"
+        ],
+        [
+          "fact_hub_visit",
+          "UQ_fact_hub_visit",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "visit_id"
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "PK_fact_shipment_lifecycle",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "shipment_key"
+        ],
+        [
+          "fact_shipment_lifecycle",
+          "UQ_fact_shipment_lifecycle",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "shipment_id"
+        ],
+        [
+          "fact_task",
+          "PK_fact_task",
+          "CLUSTERED",
+          true,
+          true,
+          false,
+          false,
+          false,
+          1,
+          false,
+          "task_key"
+        ],
+        [
+          "fact_task",
+          "UQ_fact_task",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          1,
+          false,
+          "task_type_key"
+        ],
+        [
+          "fact_task",
+          "UQ_fact_task",
+          "NONCLUSTERED",
+          true,
+          false,
+          true,
+          false,
+          false,
+          2,
+          false,
+          "source_task_id"
+        ]
+      ]
+    }
+  },
+  "capacity_after": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 4480.0,
+    "data_used_mib": 4186.4375,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 161.51004028320312,
+    "log_allocated_mib": 3263.9921875,
+    "log_used_mib": 297.5966796875,
+    "log_used_percent": 9.11756706237793
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "pandas": "3.1.1",
+    "pyodbc": "5.3.0",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "psycopg": "3.3.9"
+  },
+  "odbc_drivers": [
+    "SQL Server",
+    "ODBC Driver 17 for SQL Server",
+    "SQL Server Native Client RDA 11.0",
+    "ODBC Driver 18 for SQL Server",
+    "Microsoft Access Driver (*.mdb, *.accdb)",
+    "Microsoft Excel Driver (*.xls, *.xlsx, *.xlsm, *.xlsb)",
+    "Microsoft Access Text Driver (*.txt, *.csv)",
+    "Microsoft Access dBASE Driver (*.dbf, *.ndx, *.mdx)"
+  ],
+  "note": "ODBC drivers are reported, not a live database connectivity check"
+}

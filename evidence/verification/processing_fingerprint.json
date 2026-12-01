@@ -1,0 +1,189 @@
+{
+  "status": "PASS",
+  "source_working_tree_fingerprint": "54ae85a672cc0c7ff712c53e78100d1184b20e65f55dbc89eb057e17d5b41a02",
+  "submission_fingerprint": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+  "accepted_processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+  "excluded_flat_files": [
+    {
+      "path": "dbt/v3_1/_sources.yml",
+      "sha256": "0a89949cabaa081f32bd3ed6cbc57e44b45d4ae91a0dc7523eb8a8d3c4bbbf92",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/guard.sql",
+      "sha256": "6a38a097198efa10589585c4eab6c7dc40b2590f3500f312013f2180cf2cc2a3",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_date.sql",
+      "sha256": "6fbfc82bd534f1cfec1fe5f5c3b57b86916a5a17f21aa8bdfee80fdfbe3da527",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_hub.sql",
+      "sha256": "38cd88185bbf91230fb26dc0e7977862fc19c83a2c0771981e155593789efbb5",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_role.sql",
+      "sha256": "607aa4687a10e581a96d5109213a0cc94ee44b35232ae692811cf3bf78ae7b3b",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_service.sql",
+      "sha256": "f96d7c49920e1c7071ea90f0f631049161b557feb9a80948d0000547d3edc1d3",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_shift_status.sql",
+      "sha256": "8d12e6ec31189534a21873dbc91bfb84b065c14dbe74b8199f0ce91651227cc2",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_shipment_status.sql",
+      "sha256": "ca1c8213c4dfdf20825002f198f5c01befa3552b7011a3c5ddf71a1242807410",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_task_state.sql",
+      "sha256": "7cadafb9a63aaa365203005e9d87128aa6dbc3edfdf14db568247b13b336d3a0",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_task_type.sql",
+      "sha256": "752cd976f6866f88aaf7ddbcfaba7f0d8af7cc0b34beb0dea4b2f73e8d8b247b",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_trip_type.sql",
+      "sha256": "2ae36ee4792a929f76b0d0397f6814d9b22dfff110cb71fb75d2423836ed8b43",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/p_dim_visit_type.sql",
+      "sha256": "fa0aec6a0de2c18b08b7054ddf3279e33f0be64fb76cac1f03f8c2dddec8e2e7",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_binding.sql",
+      "sha256": "75a094328c0bf9f19319bcfab7af54a9f54915424d29e0b6d243539f0e206458",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_area_grain.sql",
+      "sha256": "8501eece146eff4a65b963706e339e4887466a6d2b9f0fb968b200d350fe303c",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_area_reserved.sql",
+      "sha256": "945d15899785273155ed681c19a849b9f300933f36e8be26b573706d31be9ccc",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_date_grain.sql",
+      "sha256": "3674eba54f3485ea0bbba2a4f95abc6e03a7e5419221aca2aab2faf8648307f0",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_employee_grain.sql",
+      "sha256": "3808d71cfc2a5010a493d8736412efd7aa10f2d00501145807d6df3a59e1eed7",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_employee_reserved.sql",
+      "sha256": "e41ba8cbdff96202717dcfe52a1b45069bf171ef89843536349458b838d87564",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_hub_grain.sql",
+      "sha256": "ac9898de0bd2dc27277e9317403b35e8e420c1cc45d931119d181f730923869b",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_hub_reserved.sql",
+      "sha256": "ab42b9065199cf5358eff4ab8f0d495c198f6046c1c1c3fd5c7bcc5b259abcc4",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_role_grain.sql",
+      "sha256": "b26a8960875fa70ccfeaaf474a19fa9e4c1164d33f0b38357e65a4169bbd23f4",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_role_reserved.sql",
+      "sha256": "f2c16836dd9b7a21e02f1514b80e5eea01c88103e1819655dbd3ffc44ba35747",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_service_grain.sql",
+      "sha256": "9b613b124b558d7c0b973996f94ad126b372ef0e839be7fbc8b3c59a07bc48af",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_service_reserved.sql",
+      "sha256": "e81d42496a68bdc246380b561e3836c8621a34ece9be151e7485bfd1d7604a71",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_shift_status_grain.sql",
+      "sha256": "c252be36b4d60d534b4b49adf9f825bcc87a5172ab64bb6842494c95b536757a",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_shift_status_reserved.sql",
+      "sha256": "ce6d2b8830c4b5443b513f53ad2b2d167fb31b8e464439e8696cf70e1b1497e1",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_shipment_status_grain.sql",
+      "sha256": "5c3b724360272f0c0fb62b95d7bad1580aad2f40edd5b9ab33560d97533c5a3a",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_shipment_status_reserved.sql",
+      "sha256": "164a360b1cf7abc4386c3491253ff875e6402f1dc8fdc57620f50dea7b1cf146",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_task_state_grain.sql",
+      "sha256": "9f17b2b85d051d18459e51cdfbd11f49059605ef5801b628921be1fdd402ca25",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_task_state_reserved.sql",
+      "sha256": "8000d328021bd8c41613f9b11e48a5df97a3387139d5eef1ccb5913eb4d37c3d",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_task_type_grain.sql",
+      "sha256": "d74c6c624d1a83904e94fc441a7567c87738737d0615336910f8333b9c98ae51",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_task_type_reserved.sql",
+      "sha256": "e24c8b32a7a6c55187c8f401420f8a120eafea34444d89ef3b24eb79d856ff90",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_trip_type_grain.sql",
+      "sha256": "8ff912373fc6e3143a02fbf7a3f7d1b53e2a425c40633abadacfd975d8be13f6",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_trip_type_reserved.sql",
+      "sha256": "b964b95a95d08128a7c6fbb4a82bd04b5f63b30478366e0d06b06f0a33ec8f4f",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_visit_type_grain.sql",
+      "sha256": "c79e281d8c6f76998c7b99bb69584360250a65d5192cd6c37c9082302cf38eb3",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    },
+    {
+      "path": "dbt/v3_1/t10_dim_visit_type_reserved.sql",
+      "sha256": "aa3bdd35ffcbc7c4b850e6c72192e232afb121a45b0e4087517e4c4b800a1fae",
+      "reason": "Unused flat T10 patch file; outside active dbt paths; excluded to restore accepted T09 processing fingerprint"
+    }
+  ],
+  "dependency_check": "Active dbt model/test/macro paths and both parse manifests do not reference these flat files"
+}

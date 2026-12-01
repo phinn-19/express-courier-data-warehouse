@@ -1,0 +1,273 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "plan_Environment",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_GenerateData",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_Raw",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_Transform",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_Dimensions",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_Facts",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_Marts",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_Validate",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_Index",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "plan_All",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [],
+      "error": null
+    },
+    {
+      "name": "setup_plan",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "name": "blocked_unconfirmed_Raw",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_CHANGE_CONFIRMATION_REQUIRED: -Database <name> -ConfirmDatabaseChange <same exact name>. No SQL has run."
+    },
+    {
+      "name": "blocked_confirmed_Raw",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_WRITER_BLOCKED: accepted Python/dbt/SQL guards bind the original production DB; no validated isolated rebuild exists. See PIPELINE_RUNBOOK.md. No SQL has run."
+    },
+    {
+      "name": "blocked_unconfirmed_Transform",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_CHANGE_CONFIRMATION_REQUIRED: -Database <name> -ConfirmDatabaseChange <same exact name>. No SQL has run."
+    },
+    {
+      "name": "blocked_confirmed_Transform",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_WRITER_BLOCKED: accepted Python/dbt/SQL guards bind the original production DB; no validated isolated rebuild exists. See PIPELINE_RUNBOOK.md. No SQL has run."
+    },
+    {
+      "name": "blocked_unconfirmed_Dimensions",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_CHANGE_CONFIRMATION_REQUIRED: -Database <name> -ConfirmDatabaseChange <same exact name>. No SQL has run."
+    },
+    {
+      "name": "blocked_confirmed_Dimensions",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_WRITER_BLOCKED: accepted Python/dbt/SQL guards bind the original production DB; no validated isolated rebuild exists. See PIPELINE_RUNBOOK.md. No SQL has run."
+    },
+    {
+      "name": "blocked_unconfirmed_Facts",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_CHANGE_CONFIRMATION_REQUIRED: -Database <name> -ConfirmDatabaseChange <same exact name>. No SQL has run."
+    },
+    {
+      "name": "blocked_confirmed_Facts",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_WRITER_BLOCKED: accepted Python/dbt/SQL guards bind the original production DB; no validated isolated rebuild exists. See PIPELINE_RUNBOOK.md. No SQL has run."
+    },
+    {
+      "name": "blocked_unconfirmed_Marts",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_CHANGE_CONFIRMATION_REQUIRED: -Database <name> -ConfirmDatabaseChange <same exact name>. No SQL has run."
+    },
+    {
+      "name": "blocked_confirmed_Marts",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_WRITER_BLOCKED: accepted Python/dbt/SQL guards bind the original production DB; no validated isolated rebuild exists. See PIPELINE_RUNBOOK.md. No SQL has run."
+    },
+    {
+      "name": "blocked_unconfirmed_All",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_CHANGE_CONFIRMATION_REQUIRED: -Database <name> -ConfirmDatabaseChange <same exact name>. No SQL has run."
+    },
+    {
+      "name": "blocked_confirmed_All",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "DATABASE_WRITER_BLOCKED: accepted Python/dbt/SQL guards bind the original production DB; no validated isolated rebuild exists. See PIPELINE_RUNBOOK.md. No SQL has run."
+    },
+    {
+      "name": "missing_input",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "manifest_exit_code": 1,
+      "steps": [],
+      "error": "Official archive is missing"
+    },
+    {
+      "name": "raw_source",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [
+        {
+          "name": "raw-source-check",
+          "started_at": "2026-12-01T00:45:12.1994785+07:00",
+          "finished_at": "2026-12-01T00:46:18.9987867+07:00",
+          "duration_seconds": 66.7993082,
+          "exit_code": 0,
+          "log": "raw-source-check.log"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "index_evidence",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "manifest_exit_code": 0,
+      "steps": [
+        {
+          "name": "accepted-index-evidence",
+          "started_at": "2026-12-01T00:46:19.8344907+07:00",
+          "finished_at": "2026-12-01T00:46:20.2766152+07:00",
+          "duration_seconds": 0.4421245,
+          "exit_code": 0,
+          "log": "accepted-index-evidence.log"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "native_child_failure_full_log",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "steps": [
+        {
+          "name": "raw-source-check",
+          "started_at": "2026-12-01T00:54:23.6305458+07:00",
+          "finished_at": "2026-12-01T00:54:24.0097039+07:00",
+          "duration_seconds": 0.3791581,
+          "exit_code": 1,
+          "log": "raw-source-check.log"
+        }
+      ],
+      "scope": "Bad archive child fails, captures complete stderr and native exit, stops pipeline",
+      "rechecked_after_native_exit_scope_fix": true
+    }
+  ],
+  "native_success_rechecked": "Index -Execute returned 0 and recorded child exit 0"
+}

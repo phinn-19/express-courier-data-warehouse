@@ -1,0 +1,450 @@
+{
+  "task": "T07",
+  "status": "DONE",
+  "date_local": "2026-11-30",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "scope": "Environment only; T08-T12 not started; no CSV load or business objects",
+  "design": "Approved v3.1: 8 questions, 6 Facts, 12 Dimensions, 4 logical Marts, 9 views",
+  "repository_backup": {
+    "backup_dir": "D:\\ExpressCourierDW_Backups\\T07_20261130_135350",
+    "archive": "D:\\ExpressCourierDW_Backups\\T07_20261130_135350\\repository_full.zip",
+    "archive_bytes": 1892771476,
+    "file_count": 26785,
+    "source_bytes": 1885552148,
+    "restore_dir": "D:\\ExpressCourierDW_Backups\\T07_20261130_135350\\restore_verified",
+    "all_restored_hashes_match": true,
+    "git_status_matches": true,
+    "bundle_verified": true,
+    "head": "ea4276e440d91450c276ae4ff42e771493ec3fcb",
+    "branch": "feature/hub-scd2"
+  },
+  "sql_backups": [
+    {
+      "source": "ExpressCourierDW",
+      "backup_file": "D:\\ExpressCourierDW_SQL\\Backup\\ExpressCourierDW_T07_20261130_135350.bak",
+      "backup_bytes": 822778368,
+      "sha256": "580114991e14ab4478372e63383fdf976ec52a9297a54b049b8407ba9ad8404d",
+      "verifyonly": "PASS",
+      "restore_database": "T07_Recovery_Core_20261130_135350",
+      "restored_files": [
+        "D:\\ExpressCourierDW_SQL\\Data\\T07_Recovery_Core_20261130_135350.mdf",
+        "D:\\ExpressCourierDW_SQL\\Data\\T07_Recovery_Core_20261130_135350_log.ldf"
+      ],
+      "checkdb": "PASS",
+      "restored_metadata_matches": true,
+      "read_only": true,
+      "backup_history": [
+        {
+          "database_name": "ExpressCourierDW",
+          "is_copy_only": true,
+          "has_backup_checksums": true,
+          "backup_finish_date": "2026-11-30 13:58:19",
+          "backup_size": "822769664"
+        }
+      ]
+    },
+    {
+      "source": "ExpressCourierDW_Demo",
+      "backup_file": "D:\\ExpressCourierDW_SQL\\Backup\\ExpressCourierDW_Demo_T07_20261130_135350.bak",
+      "backup_bytes": 847878656,
+      "sha256": "a88ef5550d95765624efb74f77a96adeb402a351b494bc7fd9d42424b18c7192",
+      "verifyonly": "PASS",
+      "restore_database": "T07_Recovery_Demo_20261130_135350",
+      "restored_files": [
+        "D:\\ExpressCourierDW_SQL\\Data\\T07_Recovery_Demo_20261130_135350.mdf",
+        "D:\\ExpressCourierDW_SQL\\Data\\T07_Recovery_Demo_20261130_135350_log.ldf"
+      ],
+      "checkdb": "PASS",
+      "restored_metadata_matches": true,
+      "read_only": true,
+      "backup_history": [
+        {
+          "database_name": "ExpressCourierDW_Demo",
+          "is_copy_only": true,
+          "has_backup_checksums": true,
+          "backup_finish_date": "2026-11-30 13:58:49",
+          "backup_size": "847869952"
+        }
+      ]
+    }
+  ],
+  "provision": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "schemas": [
+      {
+        "name": "audit"
+      },
+      {
+        "name": "dw"
+      },
+      {
+        "name": "mart_delivery"
+      },
+      {
+        "name": "mart_hub"
+      },
+      {
+        "name": "mart_staff"
+      },
+      {
+        "name": "mart_transfer"
+      },
+      {
+        "name": "quarantine"
+      },
+      {
+        "name": "raw"
+      },
+      {
+        "name": "stg"
+      },
+      {
+        "name": "transform"
+      }
+    ],
+    "files": [
+      {
+        "name": "ExpressCourierDW_V3_1",
+        "type_desc": "ROWS",
+        "physical_name": "D:\\ExpressCourierDW_SQL\\Data\\ExpressCourierDW_V3_1.mdf",
+        "size_mb": "128.000000",
+        "used_mb": "3.000000",
+        "max_size_mb": "10240.000000",
+        "growth_mb": "128.000000"
+      },
+      {
+        "name": "ExpressCourierDW_V3_1_log",
+        "type_desc": "LOG",
+        "physical_name": "D:\\ExpressCourierDW_SQL\\Data\\ExpressCourierDW_V3_1_log.ldf",
+        "size_mb": "64.000000",
+        "used_mb": "0.421875",
+        "max_size_mb": "4096.000000",
+        "growth_mb": "128.000000"
+      }
+    ],
+    "database_state": [
+      {
+        "name": "ExpressCourierDW_V3_1",
+        "state_desc": "ONLINE",
+        "recovery_model_desc": "SIMPLE",
+        "compatibility_level": 160
+      }
+    ],
+    "user_tables": 0,
+    "user_views": 0
+  },
+  "acceptance": {
+    "status": "PASS",
+    "checks": 107,
+    "path": "D:\\ExpressCourierDW\\logs\\t07\\acceptance_20261130_142048_397319\\acceptance.json",
+    "legacy_protected_file_count": 78,
+    "dbt_runs": {
+      "debug": {
+        "action": "debug",
+        "exit_code": 0,
+        "connection": {
+          "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+          "database": "ExpressCourierDW_V3_1",
+          "data_allocated_mib": 128.0,
+          "data_used_mib": 3.0,
+          "data_limit_mib": 10240,
+          "stop_used_mib": 9216,
+          "d_free_gib": 173.12628173828125
+        },
+        "command": [
+          "D:\\ExpressCourierDW\\.venv-dbt\\Scripts\\dbt.exe",
+          "--no-use-colors",
+          "--no-send-anonymous-usage-stats",
+          "debug",
+          "--project-dir",
+          "D:\\ExpressCourierDW\\dbt",
+          "--profiles-dir",
+          "D:\\ExpressCourierDW\\config\\v3_1",
+          "--target",
+          "v3_1"
+        ],
+        "evidence_dir": "D:\\ExpressCourierDW\\logs\\t07\\debug_20261130_142054_795903"
+      },
+      "parse": {
+        "action": "parse",
+        "exit_code": 0,
+        "connection": {
+          "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+          "database": "ExpressCourierDW_V3_1",
+          "data_allocated_mib": 128.0,
+          "data_used_mib": 3.0,
+          "data_limit_mib": 10240,
+          "stop_used_mib": 9216,
+          "d_free_gib": 173.12626266479492
+        },
+        "command": [
+          "D:\\ExpressCourierDW\\.venv-dbt\\Scripts\\dbt.exe",
+          "--no-use-colors",
+          "--no-send-anonymous-usage-stats",
+          "parse",
+          "--project-dir",
+          "D:\\ExpressCourierDW\\dbt",
+          "--profiles-dir",
+          "D:\\ExpressCourierDW\\config\\v3_1",
+          "--target",
+          "v3_1"
+        ],
+        "evidence_dir": "D:\\ExpressCourierDW\\logs\\t07\\parse_20261130_142107_449343",
+        "business_node_count": 0,
+        "source_count": 0,
+        "project_macros": [
+          "generate_schema_name",
+          "v31_write_guard",
+          "v31_check_connection"
+        ],
+        "legacy_isolated": true
+      },
+      "guard": {
+        "action": "guard",
+        "exit_code": 0,
+        "connection": {
+          "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+          "database": "ExpressCourierDW_V3_1",
+          "data_allocated_mib": 128.0,
+          "data_used_mib": 3.0,
+          "data_limit_mib": 10240,
+          "stop_used_mib": 9216,
+          "d_free_gib": 173.1247673034668
+        },
+        "command": [
+          "D:\\ExpressCourierDW\\.venv-dbt\\Scripts\\dbt.exe",
+          "--no-use-colors",
+          "--no-send-anonymous-usage-stats",
+          "run-operation",
+          "v31_check_connection",
+          "--project-dir",
+          "D:\\ExpressCourierDW\\dbt",
+          "--profiles-dir",
+          "D:\\ExpressCourierDW\\config\\v3_1",
+          "--target",
+          "v3_1"
+        ],
+        "evidence_dir": "D:\\ExpressCourierDW\\logs\\t07\\guard_20261130_142122_625625",
+        "business_node_count": 0,
+        "source_count": 0,
+        "project_macros": [
+          "generate_schema_name",
+          "v31_write_guard",
+          "v31_check_connection"
+        ],
+        "legacy_isolated": true
+      }
+    }
+  },
+  "final_state": {
+    "source_metadata_unchanged": true,
+    "databases": [
+      {
+        "name": "ExpressCourierDW",
+        "state_desc": "ONLINE",
+        "recovery_model_desc": "SIMPLE",
+        "is_read_only": false,
+        "compatibility_level": 160
+      },
+      {
+        "name": "ExpressCourierDW_Demo",
+        "state_desc": "ONLINE",
+        "recovery_model_desc": "SIMPLE",
+        "is_read_only": false,
+        "compatibility_level": 160
+      },
+      {
+        "name": "ExpressCourierDW_V3_1",
+        "state_desc": "ONLINE",
+        "recovery_model_desc": "SIMPLE",
+        "is_read_only": false,
+        "compatibility_level": 160
+      },
+      {
+        "name": "T07_Recovery_Core_20261130_135350",
+        "state_desc": "ONLINE",
+        "recovery_model_desc": "SIMPLE",
+        "is_read_only": true,
+        "compatibility_level": 160
+      },
+      {
+        "name": "T07_Recovery_Demo_20261130_135350",
+        "state_desc": "ONLINE",
+        "recovery_model_desc": "SIMPLE",
+        "is_read_only": true,
+        "compatibility_level": 160
+      }
+    ],
+    "files": [
+      {
+        "name": "ExpressCourierDW_V3_1",
+        "type_desc": "ROWS",
+        "physical_name": "D:\\ExpressCourierDW_SQL\\Data\\ExpressCourierDW_V3_1.mdf",
+        "allocated_mib": "128.000000",
+        "used_mib": "3.000000",
+        "max_mib": "10240.000000",
+        "growth_mib": "128.000000"
+      },
+      {
+        "name": "ExpressCourierDW_V3_1_log",
+        "type_desc": "LOG",
+        "physical_name": "D:\\ExpressCourierDW_SQL\\Data\\ExpressCourierDW_V3_1_log.ldf",
+        "allocated_mib": "64.000000",
+        "used_mib": "0.523437",
+        "max_mib": "4096.000000",
+        "growth_mib": "128.000000"
+      }
+    ],
+    "schemas": [
+      {
+        "name": "audit"
+      },
+      {
+        "name": "dw"
+      },
+      {
+        "name": "mart_delivery"
+      },
+      {
+        "name": "mart_hub"
+      },
+      {
+        "name": "mart_staff"
+      },
+      {
+        "name": "mart_transfer"
+      },
+      {
+        "name": "quarantine"
+      },
+      {
+        "name": "raw"
+      },
+      {
+        "name": "stg"
+      },
+      {
+        "name": "transform"
+      }
+    ],
+    "tables": 0,
+    "views": 0,
+    "free_space_gib": {
+      "C:/": 21.99,
+      "D:/": 173.121
+    },
+    "approved_design_files": {
+      "ExpressCourierDW_v3_1_T03_REQUIREMENTS.md": {
+        "sha256": "c8dc0fc239dd1b238f9a56865547380bd2f258031bfcb39b0a1aa8f53b5f5de7",
+        "unchanged_from_zip": true
+      },
+      "ExpressCourierDW_v3_1_T04_FINAL_SPEC.md": {
+        "sha256": "e92430af283049b47ed63688d985ba31f242586d1d14ea55fee20159284efc7c",
+        "unchanged_from_zip": true
+      },
+      "ExpressCourierDW_v3_1_T05_DESIGN_REVISED.md": {
+        "sha256": "af787b92f306450fd815b87900c2528fa8fb86526ba398a40cf57d7730462130",
+        "unchanged_from_zip": true
+      },
+      "ExpressCourierDW_v3_1_T06_MART_CONTRACT.md": {
+        "sha256": "5bf052765280d701b091d91cb93c65964357ada007ae72ed1312e60f7517e8c0",
+        "unchanged_from_zip": true
+      }
+    }
+  },
+  "git": {
+    "branch": "feature/v3-1-t07",
+    "head": "ea4276e440d91450c276ae4ff42e771493ec3fcb",
+    "committed": false,
+    "pushed": false,
+    "staged_changes": false
+  },
+  "capacity_observed": {
+    "total_csv_bytes": 236354195,
+    "nvarchar_payload_bytes": 428482112,
+    "raw_heap_estimate_bytes": 579980720
+  },
+  "capacity_planning_gib": {
+    "raw": [
+      0.6,
+      1.0
+    ],
+    "staging": [
+      0.35,
+      0.75
+    ],
+    "transform": [
+      0.4,
+      0.9
+    ],
+    "dw": [
+      0.35,
+      0.8
+    ],
+    "indexes": [
+      0.35,
+      0.9
+    ],
+    "audit_quarantine": [
+      0.05,
+      0.2
+    ],
+    "temporary_headroom": [
+      1.0,
+      2.0
+    ]
+  },
+  "limitations": [
+    "No full pipeline size measurement before T08-T12",
+    "Guard protects v3.1 entry points; Windows sysadmin can run other SQL manually",
+    "TCP/remote access not verified; local shared-memory connection verified",
+    "Restore-test DBs retained read-only; no cleanup performed"
+  ],
+  "first_acceptance_attempt": {
+    "path": "D:\\ExpressCourierDW\\logs\\t07\\acceptance_20261130_141805_325984\\acceptance.json",
+    "status": "FAIL",
+    "reason": "Guard correctly refused Core during compilation; test initially expected exit 1 instead of observed compilation exit 2. Strict expectation corrected; guard unchanged."
+  },
+  "files_created_versionable": [
+    "config/v3_1/profiles.example.yml",
+    "dbt/v3_1/analyses/.gitkeep",
+    "dbt/v3_1/docs/.gitkeep",
+    "dbt/v3_1/functions/.gitkeep",
+    "dbt/v3_1/macros/generate_schema_name.sql",
+    "dbt/v3_1/macros/guard.sql",
+    "dbt/v3_1/models/.gitkeep",
+    "dbt/v3_1/seeds/.gitkeep",
+    "dbt/v3_1/snapshots/.gitkeep",
+    "dbt/v3_1/tests/.gitkeep",
+    "docs/v3_1/ExpressCourierDW_v3_1_CONTEXT_UPDATED.md",
+    "docs/v3_1/ExpressCourierDW_v3_1_T03_REQUIREMENTS.md",
+    "docs/v3_1/ExpressCourierDW_v3_1_T04_FINAL_SPEC.md",
+    "docs/v3_1/ExpressCourierDW_v3_1_T05_DESIGN_REVISED.md",
+    "docs/v3_1/ExpressCourierDW_v3_1_T06_MART_CONTRACT.md",
+    "docs/v3_1/ExpressCourierDW_v3_1_TASKS_UPDATED.md",
+    "docs/v3_1/README.md",
+    "docs/v3_1/T07_ENVIRONMENT_REPORT.md",
+    "docs/v3_1/T07_EVIDENCE_SUMMARY.json",
+    "requirements-v31-dbt.txt",
+    "requirements-v31-loader.txt",
+    "scripts/v31/create_database.py",
+    "scripts/v31/environment.py",
+    "scripts/v31/run_dbt.py",
+    "scripts/v31/verify_t07.py"
+  ],
+  "files_modified_since_T07_baseline": [
+    ".gitignore",
+    "dbt/dbt_project.yml"
+  ],
+  "files_created_local_ignored": [
+    "config/v3_1/profiles.yml",
+    "logs/t07/ (dbt logs, manifests, acceptance and capacity/final-state evidence)"
+  ],
+  "files_created_external": [
+    "D:\\ExpressCourierDW_Backups\\T07_20261130_135350\\ (full backup, recovery verification, SQL journals and source ZIP copies)",
+    "D:\\ExpressCourierDW_SQL\\Backup\\ExpressCourierDW_T07_20261130_135350.bak",
+    "D:\\ExpressCourierDW_SQL\\Backup\\ExpressCourierDW_Demo_T07_20261130_135350.bak",
+    "D:\\ExpressCourierDW_SQL\\Data\\ (new v3.1 and two restore-test database files)"
+  ]
+}

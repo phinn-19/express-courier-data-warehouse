@@ -1,0 +1,98 @@
+[
+  {
+    "file": "cities.csv",
+    "status": "PASS",
+    "injected": 0,
+    "rows": 2
+  },
+  {
+    "file": "hubs.csv",
+    "status": "PASS",
+    "injected": 0,
+    "rows": 4
+  },
+  {
+    "file": "areas.csv",
+    "status": "PASS",
+    "injected": 3,
+    "rows": 12
+  },
+  {
+    "file": "services.csv",
+    "status": "PASS",
+    "injected": 1,
+    "rows": 3
+  },
+  {
+    "file": "employees.csv",
+    "status": "PASS",
+    "injected": 5,
+    "rows": 56
+  },
+  {
+    "file": "employee_shifts.csv",
+    "status": "PASS",
+    "injected": 220,
+    "rows": 36257
+  },
+  {
+    "file": "hub_daily_capacity.csv",
+    "status": "PASS",
+    "injected": 0,
+    "rows": 2924
+  },
+  {
+    "file": "shipments.csv",
+    "status": "PASS",
+    "injected": 1200,
+    "rows": 183614
+  },
+  {
+    "file": "courier_trips.csv",
+    "status": "PASS",
+    "injected": 430,
+    "rows": 119374
+  },
+  {
+    "file": "trip_stops.csv",
+    "status": "PASS",
+    "injected": 420,
+    "rows": 243401
+  },
+  {
+    "file": "pickup_tasks.csv",
+    "status": "PASS",
+    "injected": 620,
+    "rows": 183594
+  },
+  {
+    "file": "hub_events.csv",
+    "status": "PASS",
+    "injected": 2800,
+    "rows": 1002328
+  },
+  {
+    "file": "sort_tasks.csv",
+    "status": "PASS",
+    "injected": 480,
+    "rows": 238313
+  },
+  {
+    "file": "transfer_tasks.csv",
+    "status": "PASS",
+    "injected": 280,
+    "rows": 56079
+  },
+  {
+    "file": "delivery_tasks.csv",
+    "status": "PASS",
+    "injected": 760,
+    "rows": 203177
+  },
+  {
+    "file": "return_tasks.csv",
+    "status": "PASS",
+    "injected": 80,
+    "rows": 3781
+  }
+]

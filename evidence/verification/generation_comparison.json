@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "comparison": {
+    "raw": {
+      "cities.csv": true,
+      "hubs.csv": true,
+      "areas.csv": true,
+      "services.csv": true,
+      "employees.csv": true,
+      "employee_shifts.csv": true,
+      "hub_daily_capacity.csv": true,
+      "shipments.csv": true,
+      "courier_trips.csv": true,
+      "trip_stops.csv": true,
+      "pickup_tasks.csv": true,
+      "hub_events.csv": true,
+      "sort_tasks.csv": true,
+      "transfer_tasks.csv": true,
+      "delivery_tasks.csv": true,
+      "return_tasks.csv": true
+    },
+    "reference_clean": {
+      "cities.csv": true,
+      "hubs.csv": true,
+      "areas.csv": true,
+      "services.csv": true,
+      "employees.csv": true,
+      "employee_shifts.csv": true,
+      "hub_daily_capacity.csv": true,
+      "shipments.csv": true,
+      "courier_trips.csv": true,
+      "trip_stops.csv": true,
+      "pickup_tasks.csv": true,
+      "hub_events.csv": true,
+      "sort_tasks.csv": true,
+      "transfer_tasks.csv": true,
+      "delivery_tasks.csv": true,
+      "return_tasks.csv": true
+    }
+  },
+  "note": "Generated output never replaces the canonical official archive"
+}

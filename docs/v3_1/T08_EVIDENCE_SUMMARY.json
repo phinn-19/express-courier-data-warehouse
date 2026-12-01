@@ -1,0 +1,2226 @@
+{
+  "task": "T08",
+  "status": "DONE",
+  "date_local": "2026-11-30",
+  "timezone": "Asia/Saigon",
+  "scope": "Raw only; no T09 or business models",
+  "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+  "database": "ExpressCourierDW_V3_1",
+  "git": {
+    "branch": "feature/v3-1-t07",
+    "head": "ea4276e440d91450c276ae4ff42e771493ec3fcb",
+    "status": "M .gitignore\n M README.md\n M dbt/dbt_project.yml\n M dbt/models/marts/_hub_gold.yml\n M dbt/models/marts/fact_hub_event.sql\n?? config/dbt_demo/\n?? config/v3_1/\n?? dbt/macros/require_hub_scd2_demo.sql\n?? dbt/models/marts/_hub_history.yml\n?? dbt/models/marts/dim_hub_history.sql\n?? dbt/seeds/\n?? dbt/tests/assert_hub_scd2_boundaries.sql\n?? dbt/tests/assert_hub_scd2_event_mapping.sql\n?? dbt/tests/assert_hub_scd2_first_coverage.sql\n?? dbt/tests/assert_hub_scd2_hub_type_reconciliation.sql\n?? dbt/tests/assert_hub_scd2_intervals.sql\n?? dbt/tests/assert_hub_scd2_source_contract.sql\n?? dbt/tests/assert_hub_scd2_version_rules.sql\n?? dbt/v3_1/\n?? dbt_build_multicity.txt\n?? docs/DATA_DICTIONARY.md\n?? docs/ETL_ELT_PIPELINE_DIAGRAM.md\n?? docs/HUB_DEMO_BASELINE_REPORT.md\n?? docs/HUB_DEMO_BASELINE_RUNBOOK.md\n?? docs/HUB_SCD2_DESIGN.md\n?? docs/HUB_SCD2_DRIVE_D_PREFLIGHT.md\n?? docs/HUB_SCD2_IMPLEMENTATION_REPORT.md\n?? docs/HUB_SCD2_RUNBOOK.md\n?? docs/MASTER_BLUEPRINT.md\n?? docs/POWER_BI_SCD2_IMPACT.md\n?? docs/SCD_STRATEGY_MATRIX.md\n?? docs/v3_1/\n?? requirements-v31-dbt.txt\n?? requirements-v31-loader.txt\n?? research/\n?? scripts/Run-HubSCD2Demo.ps1\n?? scripts/export_powerbi_multicity.py\n?? scripts/hub_demo_evidence.py\n?? scripts/hub_scd2_evidence.py\n?? scripts/run_hub_scd2_demo.py\n?? scripts/v31/\n?? sql/10_Create_Hub_SimRaw_DEMO.sql\n?? sql/HUB_EXPORT_PICKUP_REFERENCE_DEMO.sql\n?? sql/HUB_SCD2_VERIFY_DEMO.sql\n?? sql/PLAN_CLONE_EXPRESSCOURIERDW_DEMO.sql\n?? sql/v3_1/"
+  },
+  "official_active_snapshot": {
+    "dataset_key": "ExpressCourierDW_v3_1_dirty_source",
+    "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C",
+    "activated_by_batch_id": "552CECCF-5EF4-4093-8FF5-8CAD61F6CAF0",
+    "activated_at_utc": "2026-11-30 08:11:03.963000",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "status": "READY",
+    "expected_rows": 2272919,
+    "loaded_rows": 2272919,
+    "verified_files": 16
+  },
+  "row_counts": {
+    "cities": {
+      "manifest": 2,
+      "active": 2,
+      "physical": 20
+    },
+    "hubs": {
+      "manifest": 4,
+      "active": 4,
+      "physical": 22
+    },
+    "areas": {
+      "manifest": 12,
+      "active": 12,
+      "physical": 30
+    },
+    "services": {
+      "manifest": 3,
+      "active": 3,
+      "physical": 21
+    },
+    "employees": {
+      "manifest": 56,
+      "active": 56,
+      "physical": 74
+    },
+    "employee_shifts": {
+      "manifest": 36257,
+      "active": 36257,
+      "physical": 36275
+    },
+    "hub_daily_capacity": {
+      "manifest": 2924,
+      "active": 2924,
+      "physical": 2942
+    },
+    "shipments": {
+      "manifest": 183614,
+      "active": 183614,
+      "physical": 183641
+    },
+    "courier_trips": {
+      "manifest": 119374,
+      "active": 119374,
+      "physical": 119392
+    },
+    "trip_stops": {
+      "manifest": 243401,
+      "active": 243401,
+      "physical": 243419
+    },
+    "pickup_tasks": {
+      "manifest": 183594,
+      "active": 183594,
+      "physical": 183612
+    },
+    "hub_events": {
+      "manifest": 1002328,
+      "active": 1002328,
+      "physical": 1002346
+    },
+    "sort_tasks": {
+      "manifest": 238313,
+      "active": 238313,
+      "physical": 238331
+    },
+    "transfer_tasks": {
+      "manifest": 56079,
+      "active": 56079,
+      "physical": 56097
+    },
+    "delivery_tasks": {
+      "manifest": 203177,
+      "active": 203177,
+      "physical": 203195
+    },
+    "return_tasks": {
+      "manifest": 3781,
+      "active": 3781,
+      "physical": 3799
+    }
+  },
+  "official_total_rows": 2272919,
+  "fixture_physical_rows_separate_channels": 297,
+  "initial_load": {
+    "batch_id": "10e21230-0846-4de9-8797-a94b0f3164ab",
+    "dataset_key": "ExpressCourierDW_v3_1_dirty_source",
+    "status": "SUCCESS",
+    "source_ref": "C:\\Users\\Admin\\Downloads\\ExpressCourierDW_v3_1_data.zip!ExpressCourierDW_v3_1_data/data/raw/",
+    "fixture": false,
+    "rows_attempted": 2272919,
+    "evidence_dir": "D:\\ExpressCourierDW\\logs\\t08\\batches\\10e21230-0846-4de9-8797-a94b0f3164ab",
+    "started_at_utc": "2026-11-30T07:59:14.460208+00:00",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "manifest_sha256": "bda83c1d7c270e9d05525e56d4d7f8aeafba88f68adbc8eb2a8818b37ea90d44",
+    "expected_rows": 2272919,
+    "capacity_before": {
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 7.3125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11223983764648,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 4.376953125,
+      "log_used_percent": 6.839824199676514
+    },
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "reused_snapshot": false,
+    "previous_active_snapshot": null,
+    "elapsed_seconds": 426.2490925000002,
+    "rows_inserted": 2272919,
+    "active_snapshot": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "capacity_after": {
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 896.0,
+      "data_used_mib": 820.375,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 170.4871940612793,
+      "log_allocated_mib": 1983.9921875,
+      "log_used_mib": 1327.900390625,
+      "log_used_percent": 66.93072509765625
+    }
+  },
+  "replay": {
+    "batch_id": "552ceccf-5ef4-4093-8ff5-8cad61f6caf0",
+    "dataset_key": "ExpressCourierDW_v3_1_dirty_source",
+    "status": "REUSED",
+    "source_ref": "C:\\Users\\Admin\\Downloads\\ExpressCourierDW_v3_1_data.zip!ExpressCourierDW_v3_1_data/data/raw/",
+    "fixture": false,
+    "rows_attempted": 0,
+    "evidence_dir": "D:\\ExpressCourierDW\\logs\\t08\\batches\\552ceccf-5ef4-4093-8ff5-8cad61f6caf0",
+    "started_at_utc": "2026-11-30T08:07:22.228321+00:00",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "manifest_sha256": "bda83c1d7c270e9d05525e56d4d7f8aeafba88f68adbc8eb2a8818b37ea90d44",
+    "expected_rows": 2272919,
+    "capacity_before": {
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 896.0,
+      "data_used_mib": 821.5,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 170.48657989501953,
+      "log_allocated_mib": 1983.9921875,
+      "log_used_mib": 115.9453125,
+      "log_used_percent": 5.844040870666504
+    },
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "reused_snapshot": true,
+    "previous_active_snapshot": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "elapsed_seconds": 221.74291169999924,
+    "rows_inserted": 0,
+    "active_snapshot": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "capacity_after": {
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 896.0,
+      "data_used_mib": 821.5,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 170.48655700683594,
+      "log_allocated_mib": 1983.9921875,
+      "log_used_mib": 115.9697265625,
+      "log_used_percent": 5.845271110534668
+    }
+  },
+  "file_audit": [
+    {
+      "file_name": "cities.csv",
+      "expected_sha256": "f18cde86e866a0324a05d785152757416fc94cc49f743720ef3293641dda5d49",
+      "actual_sha256": "f18cde86e866a0324a05d785152757416fc94cc49f743720ef3293641dda5d49",
+      "expected_rows": 2,
+      "source_rows": 2,
+      "loaded_rows": 2,
+      "verified_rows": 2,
+      "status": "COMMITTED",
+      "source_content_sha256": "288ae50c9b8fb35e3791c5d793171b693e8a59a3d63d54bef6f332188b32b504",
+      "stored_content_sha256": "288ae50c9b8fb35e3791c5d793171b693e8a59a3d63d54bef6f332188b32b504",
+      "source_bytes": 57,
+      "header_json": "[\"city_id\", \"city_name\"]",
+      "max_utf16_units_json": "{\"city_id\": 3, \"city_name\": 15}",
+      "load_seconds": "0.0126",
+      "verify_seconds": "0.0054",
+      "started_at_utc": "2026-11-30 07:59:15.304000",
+      "finished_at_utc": "2026-11-30 08:06:19.783000"
+    },
+    {
+      "file_name": "hubs.csv",
+      "expected_sha256": "77f8103e7a992d3b4ad56ec14150b4c3cbb0cd29f8437c4163b24dadcf62b11f",
+      "actual_sha256": "77f8103e7a992d3b4ad56ec14150b4c3cbb0cd29f8437c4163b24dadcf62b11f",
+      "expected_rows": 4,
+      "source_rows": 4,
+      "loaded_rows": 4,
+      "verified_rows": 4,
+      "status": "COMMITTED",
+      "source_content_sha256": "0a11a0bcda86e34a17bd607fe4176ad7130e9cacf06091b937279eb6fa6c6dd3",
+      "stored_content_sha256": "0a11a0bcda86e34a17bd607fe4176ad7130e9cacf06091b937279eb6fa6c6dd3",
+      "source_bytes": 111,
+      "header_json": "[\"hub_id\", \"hub_name\", \"city_id\"]",
+      "max_utf16_units_json": "{\"hub_id\": 5, \"hub_name\": 9, \"city_id\": 3}",
+      "load_seconds": "0.0467",
+      "verify_seconds": "0.0097",
+      "started_at_utc": "2026-11-30 07:59:15.333000",
+      "finished_at_utc": "2026-11-30 08:06:19.786000"
+    },
+    {
+      "file_name": "areas.csv",
+      "expected_sha256": "fd5ea6f9f88124167a30dd7c4b1bb592f71a772d7b94e453dfbc43e797c99db8",
+      "actual_sha256": "fd5ea6f9f88124167a30dd7c4b1bb592f71a772d7b94e453dfbc43e797c99db8",
+      "expected_rows": 12,
+      "source_rows": 12,
+      "loaded_rows": 12,
+      "verified_rows": 12,
+      "status": "COMMITTED",
+      "source_content_sha256": "b8d36303c23aaa21dd13779632636a7f74eabcd68dd5fc910cda3cf0cf19ef0e",
+      "stored_content_sha256": "b8d36303c23aaa21dd13779632636a7f74eabcd68dd5fc910cda3cf0cf19ef0e",
+      "source_bytes": 414,
+      "header_json": "[\"area_id\", \"area_name\", \"city_id\", \"hub_id\"]",
+      "max_utf16_units_json": "{\"area_id\": 8, \"area_name\": 14, \"city_id\": 3, \"hub_id\": 5}",
+      "load_seconds": "0.0168",
+      "verify_seconds": "0.0091",
+      "started_at_utc": "2026-11-30 07:59:15.354000",
+      "finished_at_utc": "2026-11-30 08:06:19.789000"
+    },
+    {
+      "file_name": "services.csv",
+      "expected_sha256": "6752ac857342e1e813b4387542a0037e86715cc5ef66d2b3295c036698f791fe",
+      "actual_sha256": "6752ac857342e1e813b4387542a0037e86715cc5ef66d2b3295c036698f791fe",
+      "expected_rows": 3,
+      "source_rows": 3,
+      "loaded_rows": 3,
+      "verified_rows": 3,
+      "status": "COMMITTED",
+      "source_content_sha256": "64ae89312b2f2e91ec2522e69df6416a5e74f698bd9c10c1a3735fa082a17843",
+      "stored_content_sha256": "64ae89312b2f2e91ec2522e69df6416a5e74f698bd9c10c1a3735fa082a17843",
+      "source_bytes": 131,
+      "header_json": "[\"service_id\", \"service_name\", \"sla_hours\", \"pickup_target_hours\"]",
+      "max_utf16_units_json": "{\"service_id\": 4, \"service_name\": 14, \"sla_hours\": 2, \"pickup_target_hours\": 2}",
+      "load_seconds": "0.0118",
+      "verify_seconds": "0.0072",
+      "started_at_utc": "2026-11-30 07:59:15.379000",
+      "finished_at_utc": "2026-11-30 08:06:19.791000"
+    },
+    {
+      "file_name": "employees.csv",
+      "expected_sha256": "ca742d82cc7a860d6ebf15cc5726461e08e0b3b843c971261a0e8fec42726fac",
+      "actual_sha256": "ca742d82cc7a860d6ebf15cc5726461e08e0b3b843c971261a0e8fec42726fac",
+      "expected_rows": 56,
+      "source_rows": 56,
+      "loaded_rows": 56,
+      "verified_rows": 56,
+      "status": "COMMITTED",
+      "source_content_sha256": "3940afb6ce16033195224b52e41cbb5f5a0b0dfe8637c3d9273c87bac9883d42",
+      "stored_content_sha256": "3940afb6ce16033195224b52e41cbb5f5a0b0dfe8637c3d9273c87bac9883d42",
+      "source_bytes": 2526,
+      "header_json": "[\"employee_id\", \"hub_id\", \"role\", \"contract_type\", \"hire_date\"]",
+      "max_utf16_units_json": "{\"employee_id\": 9, \"hub_id\": 5, \"role\": 11, \"contract_type\": 9, \"hire_date\": 10}",
+      "load_seconds": "0.0200",
+      "verify_seconds": "0.0099",
+      "started_at_utc": "2026-11-30 07:59:15.397000",
+      "finished_at_utc": "2026-11-30 08:06:19.794000"
+    },
+    {
+      "file_name": "employee_shifts.csv",
+      "expected_sha256": "0fbdc76ead65ce5e4b20f1a82e9b409c61f13fa31781f0734f8208ea12712eaf",
+      "actual_sha256": "0fbdc76ead65ce5e4b20f1a82e9b409c61f13fa31781f0734f8208ea12712eaf",
+      "expected_rows": 36257,
+      "source_rows": 36257,
+      "loaded_rows": 36257,
+      "verified_rows": 36257,
+      "status": "COMMITTED",
+      "source_content_sha256": "70c64dbc3534f1f55f8bc15f6204adce48df297c5ba2996903b43600ae358724",
+      "stored_content_sha256": "70c64dbc3534f1f55f8bc15f6204adce48df297c5ba2996903b43600ae358724",
+      "source_bytes": 4414681,
+      "header_json": "[\"shift_id\", \"employee_id\", \"hub_id\", \"role\", \"work_date\", \"shift_status\", \"planned_start_at\", \"planned_end_at\", \"actual_start_at\", \"actual_end_at\", \"standard_tasks_per_hour\"]",
+      "max_utf16_units_json": "{\"shift_id\": 10, \"employee_id\": 9, \"hub_id\": 5, \"role\": 8, \"work_date\": 10, \"shift_status\": 6, \"planned_start_at\": 19, \"planned_end_at\": 19, \"actual_start_at\": 19, \"actual_end_at\": 19, \"standard_tasks_per_hour\": 2}",
+      "load_seconds": "3.7794",
+      "verify_seconds": "1.8494",
+      "started_at_utc": "2026-11-30 07:59:15.418000",
+      "finished_at_utc": "2026-11-30 08:06:19.797000"
+    },
+    {
+      "file_name": "hub_daily_capacity.csv",
+      "expected_sha256": "561e4b07aacbf19fae184a01ad14aa72eeddddc037e83c8d3620e3c18019fefe",
+      "actual_sha256": "561e4b07aacbf19fae184a01ad14aa72eeddddc037e83c8d3620e3c18019fefe",
+      "expected_rows": 2924,
+      "source_rows": 2924,
+      "loaded_rows": 2924,
+      "verified_rows": 2924,
+      "status": "COMMITTED",
+      "source_content_sha256": "4ff2f7409fea9bdd74212629de6546ae0c7c41f5215fcf7cbf226b0b2b043150",
+      "stored_content_sha256": "4ff2f7409fea9bdd74212629de6546ae0c7c41f5215fcf7cbf226b0b2b043150",
+      "source_bytes": 58517,
+      "header_json": "[\"hub_id\", \"work_date\", \"max_sort_parcels\"]",
+      "max_utf16_units_json": "{\"hub_id\": 5, \"work_date\": 10, \"max_sort_parcels\": 3}",
+      "load_seconds": "0.2445",
+      "verify_seconds": "0.0789",
+      "started_at_utc": "2026-11-30 07:59:16.843000",
+      "finished_at_utc": "2026-11-30 08:06:19.799000"
+    },
+    {
+      "file_name": "shipments.csv",
+      "expected_sha256": "b7186fd64c28769a5a5874acafad567f1b5c469c4f435c38484e28744e59f259",
+      "actual_sha256": "b7186fd64c28769a5a5874acafad567f1b5c469c4f435c38484e28744e59f259",
+      "expected_rows": 183614,
+      "source_rows": 183614,
+      "loaded_rows": 183614,
+      "verified_rows": 183614,
+      "status": "COMMITTED",
+      "source_content_sha256": "39cb377890b2e0670b195ab043dd7f6f8eb24dec35b2d4a6a7193c10bddd5ecf",
+      "stored_content_sha256": "39cb377890b2e0670b195ab043dd7f6f8eb24dec35b2d4a6a7193c10bddd5ecf",
+      "source_bytes": 22485241,
+      "header_json": "[\"shipment_id\", \"created_at\", \"sender_area_id\", \"receiver_area_id\", \"sender_stop_code\", \"receiver_stop_code\", \"origin_hub_id\", \"destination_hub_id\", \"service_id\", \"promised_delivery_at\", \"weight_kg\", \"shipping_fee_vnd\", \"cod_amount_vnd\"]",
+      "max_utf16_units_json": "{\"shipment_id\": 10, \"created_at\": 19, \"sender_area_id\": 11, \"receiver_area_id\": 8, \"sender_stop_code\": 11, \"receiver_stop_code\": 11, \"origin_hub_id\": 5, \"destination_hub_id\": 5, \"service_id\": 15, \"promised_delivery_at\": 19, \"weight_kg\": 5, \"shipping_fee_vnd\": 6, \"cod_amount_vnd\": 7}",
+      "load_seconds": "22.3489",
+      "verify_seconds": "9.9781",
+      "started_at_utc": "2026-11-30 07:59:16.938000",
+      "finished_at_utc": "2026-11-30 08:06:19.801000"
+    },
+    {
+      "file_name": "courier_trips.csv",
+      "expected_sha256": "62f97781947b40143e326b521f950f329abb24962e8c9b9003ef3aec2dcaaeb6",
+      "actual_sha256": "62f97781947b40143e326b521f950f329abb24962e8c9b9003ef3aec2dcaaeb6",
+      "expected_rows": 119374,
+      "source_rows": 119374,
+      "loaded_rows": 119374,
+      "verified_rows": 119374,
+      "status": "COMMITTED",
+      "source_content_sha256": "fc1e204f601ca2ca2cc0a583a66db3940f20f8b1f1ffe119fe3e5a2750803078",
+      "stored_content_sha256": "fc1e204f601ca2ca2cc0a583a66db3940f20f8b1f1ffe119fe3e5a2750803078",
+      "source_bytes": 11685384,
+      "header_json": "[\"trip_id\", \"trip_type\", \"base_hub_id\", \"employee_id\", \"shift_id\", \"area_id\", \"destination_hub_id\", \"parcel_limit\", \"start_at\", \"end_at\"]",
+      "max_utf16_units_json": "{\"trip_id\": 10, \"trip_type\": 11, \"base_hub_id\": 5, \"employee_id\": 9, \"shift_id\": 10, \"area_id\": 8, \"destination_hub_id\": 5, \"parcel_limit\": 2, \"start_at\": 19, \"end_at\": 19}",
+      "load_seconds": "10.5060",
+      "verify_seconds": "5.5944",
+      "started_at_utc": "2026-11-30 07:59:23.950000",
+      "finished_at_utc": "2026-11-30 08:06:19.804000"
+    },
+    {
+      "file_name": "trip_stops.csv",
+      "expected_sha256": "821f25d48d9004268fafe9c57937b6d3a687f8e52d23b834109f8d99a6c33e5d",
+      "actual_sha256": "821f25d48d9004268fafe9c57937b6d3a687f8e52d23b834109f8d99a6c33e5d",
+      "expected_rows": 243401,
+      "source_rows": 243401,
+      "loaded_rows": 243401,
+      "verified_rows": 243401,
+      "status": "COMMITTED",
+      "source_content_sha256": "92358c019f2aa756e85d924c922f1ca36e3b1d9521be939e7ff55b3ef502545a",
+      "stored_content_sha256": "92358c019f2aa756e85d924c922f1ca36e3b1d9521be939e7ff55b3ef502545a",
+      "source_bytes": 21778945,
+      "header_json": "[\"stop_id\", \"trip_id\", \"stop_sequence\", \"location_type\", \"area_id\", \"stop_code\", \"hub_id\", \"arrived_at\", \"departed_at\"]",
+      "max_utf16_units_json": "{\"stop_id\": 10, \"trip_id\": 10, \"stop_sequence\": 1, \"location_type\": 4, \"area_id\": 8, \"stop_code\": 14, \"hub_id\": 5, \"arrived_at\": 19, \"departed_at\": 19}",
+      "load_seconds": "22.3945",
+      "verify_seconds": "14.2656",
+      "started_at_utc": "2026-11-30 07:59:27.896000",
+      "finished_at_utc": "2026-11-30 08:06:19.807000"
+    },
+    {
+      "file_name": "pickup_tasks.csv",
+      "expected_sha256": "c285f2d35251814074e0b41760120edb08ff26d80ee9d19294d397cb7e03a00e",
+      "actual_sha256": "c285f2d35251814074e0b41760120edb08ff26d80ee9d19294d397cb7e03a00e",
+      "expected_rows": 183594,
+      "source_rows": 183594,
+      "loaded_rows": 183594,
+      "verified_rows": 183594,
+      "status": "COMMITTED",
+      "source_content_sha256": "0de51c80774423f6063057d33f6e4cb09d3d8957aff33866ba116f83a13b981e",
+      "stored_content_sha256": "0de51c80774423f6063057d33f6e4cb09d3d8957aff33866ba116f83a13b981e",
+      "source_bytes": 21942904,
+      "header_json": "[\"pickup_task_id\", \"shipment_id\", \"hub_id\", \"requested_at\", \"trip_id\", \"stop_id\", \"service_start_at\", \"picked_at\", \"task_status\"]",
+      "max_utf16_units_json": "{\"pickup_task_id\": 10, \"shipment_id\": 10, \"hub_id\": 5, \"requested_at\": 19, \"trip_id\": 10, \"stop_id\": 10, \"service_start_at\": 19, \"picked_at\": 19, \"task_status\": 9}",
+      "load_seconds": "18.5022",
+      "verify_seconds": "9.2866",
+      "started_at_utc": "2026-11-30 07:59:35.051000",
+      "finished_at_utc": "2026-11-30 08:06:19.811000"
+    },
+    {
+      "file_name": "hub_events.csv",
+      "expected_sha256": "1601930042486c0f29a310b6467f0db77703acc6ee9364d0e443087e8df2c800",
+      "actual_sha256": "1601930042486c0f29a310b6467f0db77703acc6ee9364d0e443087e8df2c800",
+      "expected_rows": 1002328,
+      "source_rows": 1002328,
+      "loaded_rows": 1002328,
+      "verified_rows": 1002328,
+      "status": "COMMITTED",
+      "source_content_sha256": "6f708b13e1f778a39d2db7170d265bd95efe4e457b3d863e3ccc343032fbff55",
+      "stored_content_sha256": "6f708b13e1f778a39d2db7170d265bd95efe4e457b3d863e3ccc343032fbff55",
+      "source_bytes": 78941378,
+      "header_json": "[\"event_id\", \"shipment_id\", \"visit_id\", \"hub_id\", \"event_type\", \"event_at\", \"visit_type\", \"sort_task_id\"]",
+      "max_utf16_units_json": "{\"event_id\": 10, \"shipment_id\": 10, \"visit_id\": 9, \"hub_id\": 5, \"event_type\": 13, \"event_at\": 19, \"visit_type\": 16, \"sort_task_id\": 10}",
+      "load_seconds": "92.0526",
+      "verify_seconds": "43.6694",
+      "started_at_utc": "2026-11-30 07:59:41.411000",
+      "finished_at_utc": "2026-11-30 08:06:19.832000"
+    },
+    {
+      "file_name": "sort_tasks.csv",
+      "expected_sha256": "03d7a5eeb8333c5076062961d72435aef43f51109dbfaa9874835f05528e328f",
+      "actual_sha256": "03d7a5eeb8333c5076062961d72435aef43f51109dbfaa9874835f05528e328f",
+      "expected_rows": 238313,
+      "source_rows": 238313,
+      "loaded_rows": 238313,
+      "verified_rows": 238313,
+      "status": "COMMITTED",
+      "source_content_sha256": "8a7eddd39efcad78d68a262ef6c80745a839c9328306c28d7616fb96b8d27377",
+      "stored_content_sha256": "8a7eddd39efcad78d68a262ef6c80745a839c9328306c28d7616fb96b8d27377",
+      "source_bytes": 30575949,
+      "header_json": "[\"sort_task_id\", \"shipment_id\", \"visit_id\", \"hub_id\", \"requested_at\", \"employee_id\", \"shift_id\", \"start_at\", \"end_at\", \"task_status\"]",
+      "max_utf16_units_json": "{\"sort_task_id\": 10, \"shipment_id\": 10, \"visit_id\": 9, \"hub_id\": 5, \"requested_at\": 19, \"employee_id\": 9, \"shift_id\": 10, \"start_at\": 19, \"end_at\": 19, \"task_status\": 9}",
+      "load_seconds": "23.1814",
+      "verify_seconds": "13.9356",
+      "started_at_utc": "2026-11-30 08:00:14.870000",
+      "finished_at_utc": "2026-11-30 08:06:19.847000"
+    },
+    {
+      "file_name": "transfer_tasks.csv",
+      "expected_sha256": "d7980d36b8bdd97434a7f2bd5431a0d45e8ea36613d884dff030c03bd41f5288",
+      "actual_sha256": "d7980d36b8bdd97434a7f2bd5431a0d45e8ea36613d884dff030c03bd41f5288",
+      "expected_rows": 56079,
+      "source_rows": 56079,
+      "loaded_rows": 56079,
+      "verified_rows": 56079,
+      "status": "COMMITTED",
+      "source_content_sha256": "7da068258c701bd5a01a87a4f9a26b042a0f7cc75e06ecf0ff5c7ef7478a1d90",
+      "stored_content_sha256": "7da068258c701bd5a01a87a4f9a26b042a0f7cc75e06ecf0ff5c7ef7478a1d90",
+      "source_bytes": 9706182,
+      "header_json": "[\"transfer_task_id\", \"shipment_id\", \"from_visit_id\", \"to_visit_id\", \"from_hub_id\", \"to_hub_id\", \"direction\", \"requested_at\", \"ready_at\", \"trip_id\", \"stop_id\", \"departed_at\", \"arrived_at\", \"task_status\"]",
+      "max_utf16_units_json": "{\"transfer_task_id\": 10, \"shipment_id\": 10, \"from_visit_id\": 9, \"to_visit_id\": 9, \"from_hub_id\": 5, \"to_hub_id\": 5, \"direction\": 10, \"requested_at\": 19, \"ready_at\": 19, \"trip_id\": 10, \"stop_id\": 10, \"departed_at\": 19, \"arrived_at\": 19, \"task_status\": 9}",
+      "load_seconds": "6.5049",
+      "verify_seconds": "3.3704",
+      "started_at_utc": "2026-11-30 08:00:23.679000",
+      "finished_at_utc": "2026-11-30 08:06:19.858000"
+    },
+    {
+      "file_name": "delivery_tasks.csv",
+      "expected_sha256": "bcaf296b4654c57b9abfa44d690d15ad51e1d63063830fd438b7cfd20b2209fb",
+      "actual_sha256": "bcaf296b4654c57b9abfa44d690d15ad51e1d63063830fd438b7cfd20b2209fb",
+      "expected_rows": 203177,
+      "source_rows": 203177,
+      "loaded_rows": 203177,
+      "verified_rows": 203177,
+      "status": "COMMITTED",
+      "source_content_sha256": "d8d9716a06e55d85208a9ed57c77b1505acf2ab1e9609c3557d2c2ef5adafade",
+      "stored_content_sha256": "d8d9716a06e55d85208a9ed57c77b1505acf2ab1e9609c3557d2c2ef5adafade",
+      "source_bytes": 34162259,
+      "header_json": "[\"delivery_task_id\", \"shipment_id\", \"visit_id\", \"hub_id\", \"attempt_no\", \"requested_at\", \"ready_at\", \"trip_id\", \"stop_id\", \"service_start_at\", \"outcome_at\", \"task_status\", \"outcome\", \"failure_reason\", \"cod_collected_vnd\"]",
+      "max_utf16_units_json": "{\"delivery_task_id\": 10, \"shipment_id\": 10, \"visit_id\": 9, \"hub_id\": 5, \"attempt_no\": 1, \"requested_at\": 19, \"ready_at\": 19, \"trip_id\": 10, \"stop_id\": 10, \"service_start_at\": 19, \"outcome_at\": 19, \"task_status\": 9, \"outcome\": 9, \"failure_reason\": 11, \"cod_collected_vnd\": 7}",
+      "load_seconds": "24.5712",
+      "verify_seconds": "12.7385",
+      "started_at_utc": "2026-11-30 08:00:26.129000",
+      "finished_at_utc": "2026-11-30 08:06:19.867000"
+    },
+    {
+      "file_name": "return_tasks.csv",
+      "expected_sha256": "da07ecde09c7cd37d5d41e8b8ee38665d353cffc2e24c6308380e9449eef1b68",
+      "actual_sha256": "da07ecde09c7cd37d5d41e8b8ee38665d353cffc2e24c6308380e9449eef1b68",
+      "expected_rows": 3781,
+      "source_rows": 3781,
+      "loaded_rows": 3781,
+      "verified_rows": 3781,
+      "status": "COMMITTED",
+      "source_content_sha256": "1981a31df11287a54ecd3ac33448609abe105c72da8ab5d34a001d53eebdd42b",
+      "stored_content_sha256": "1981a31df11287a54ecd3ac33448609abe105c72da8ab5d34a001d53eebdd42b",
+      "source_bytes": 599516,
+      "header_json": "[\"return_task_id\", \"shipment_id\", \"visit_id\", \"hub_id\", \"requested_at\", \"ready_at\", \"trip_id\", \"stop_id\", \"service_start_at\", \"returned_at\", \"task_status\", \"return_reason\"]",
+      "max_utf16_units_json": "{\"return_task_id\": 10, \"shipment_id\": 10, \"visit_id\": 9, \"hub_id\": 5, \"requested_at\": 19, \"ready_at\": 19, \"trip_id\": 10, \"stop_id\": 10, \"service_start_at\": 19, \"returned_at\": 19, \"task_status\": 9, \"return_reason\": 12}",
+      "load_seconds": "0.3535",
+      "verify_seconds": "0.1862",
+      "started_at_utc": "2026-11-30 08:00:37.204000",
+      "finished_at_utc": "2026-11-30 08:06:19.871000"
+    }
+  ],
+  "table_storage": [
+    {
+      "table_name": "areas",
+      "physical_rows": 30,
+      "reserved_mib": "0.140625",
+      "used_mib": "0.031250",
+      "row_data_mib": "0.007812",
+      "index_and_overhead_mib": "0.023437"
+    },
+    {
+      "table_name": "cities",
+      "physical_rows": 20,
+      "reserved_mib": "0.140625",
+      "used_mib": "0.031250",
+      "row_data_mib": "0.007812",
+      "index_and_overhead_mib": "0.023437"
+    },
+    {
+      "table_name": "courier_trips",
+      "physical_rows": 119392,
+      "reserved_mib": "41.453125",
+      "used_mib": "41.273437",
+      "row_data_mib": "36.648437",
+      "index_and_overhead_mib": "4.625000"
+    },
+    {
+      "table_name": "delivery_tasks",
+      "physical_rows": 203195,
+      "reserved_mib": "101.203125",
+      "used_mib": "101.046875",
+      "row_data_mib": "93.054687",
+      "index_and_overhead_mib": "7.992187"
+    },
+    {
+      "table_name": "employee_shifts",
+      "physical_rows": 36275,
+      "reserved_mib": "14.390625",
+      "used_mib": "14.320312",
+      "row_data_mib": "12.882812",
+      "index_and_overhead_mib": "1.437500"
+    },
+    {
+      "table_name": "employees",
+      "physical_rows": 74,
+      "reserved_mib": "0.140625",
+      "used_mib": "0.046875",
+      "row_data_mib": "0.015625",
+      "index_and_overhead_mib": "0.031250"
+    },
+    {
+      "table_name": "hub_daily_capacity",
+      "physical_rows": 2942,
+      "reserved_mib": "0.703125",
+      "used_mib": "0.601562",
+      "row_data_mib": "0.445312",
+      "index_and_overhead_mib": "0.156250"
+    },
+    {
+      "table_name": "hub_events",
+      "physical_rows": 1002346,
+      "reserved_mib": "304.453125",
+      "used_mib": "304.289062",
+      "row_data_mib": "265.921875",
+      "index_and_overhead_mib": "38.367187"
+    },
+    {
+      "table_name": "hubs",
+      "physical_rows": 22,
+      "reserved_mib": "0.140625",
+      "used_mib": "0.031250",
+      "row_data_mib": "0.007812",
+      "index_and_overhead_mib": "0.023437"
+    },
+    {
+      "table_name": "pickup_tasks",
+      "physical_rows": 183612,
+      "reserved_mib": "72.390625",
+      "used_mib": "72.320312",
+      "row_data_mib": "65.187500",
+      "index_and_overhead_mib": "7.132812"
+    },
+    {
+      "table_name": "return_tasks",
+      "physical_rows": 3799,
+      "reserved_mib": "1.953125",
+      "used_mib": "1.835937",
+      "row_data_mib": "1.648437",
+      "index_and_overhead_mib": "0.187500"
+    },
+    {
+      "table_name": "services",
+      "physical_rows": 21,
+      "reserved_mib": "0.140625",
+      "used_mib": "0.031250",
+      "row_data_mib": "0.007812",
+      "index_and_overhead_mib": "0.023437"
+    },
+    {
+      "table_name": "shipments",
+      "physical_rows": 183641,
+      "reserved_mib": "72.453125",
+      "used_mib": "72.375000",
+      "row_data_mib": "65.234375",
+      "index_and_overhead_mib": "7.140625"
+    },
+    {
+      "table_name": "sort_tasks",
+      "physical_rows": 238331,
+      "reserved_mib": "98.015625",
+      "used_mib": "97.812500",
+      "row_data_mib": "88.546875",
+      "index_and_overhead_mib": "9.265625"
+    },
+    {
+      "table_name": "transfer_tasks",
+      "physical_rows": 56097,
+      "reserved_mib": "28.203125",
+      "used_mib": "28.023437",
+      "row_data_mib": "25.781250",
+      "index_and_overhead_mib": "2.242187"
+    },
+    {
+      "table_name": "trip_stops",
+      "physical_rows": 243419,
+      "reserved_mib": "79.703125",
+      "used_mib": "79.539062",
+      "row_data_mib": "70.171875",
+      "index_and_overhead_mib": "9.367187"
+    }
+  ],
+  "database_capacity": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 896.0,
+    "data_used_mib": 821.9375,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 170.4862060546875,
+    "log_allocated_mib": 1983.9921875,
+    "log_used_mib": 116.6826171875,
+    "log_used_percent": 5.881203651428223
+  },
+  "database_files": [
+    {
+      "name": "ExpressCourierDW_V3_1",
+      "type_desc": "ROWS",
+      "physical_name": "D:\\ExpressCourierDW_SQL\\Data\\ExpressCourierDW_V3_1.mdf",
+      "allocated_mib": "896.000000",
+      "max_mib": "10240.000000",
+      "used_mib": "821.937500"
+    },
+    {
+      "name": "ExpressCourierDW_V3_1_log",
+      "type_desc": "LOG",
+      "physical_name": "D:\\ExpressCourierDW_SQL\\Data\\ExpressCourierDW_V3_1_log.ldf",
+      "allocated_mib": "1984.000000",
+      "max_mib": "4096.000000",
+      "used_mib": "116.679687"
+    }
+  ],
+  "initial_load_capacity_samples": [
+    {
+      "file": "cities.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 7.3125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11223983764648,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 4.39990234375,
+      "log_used_percent": 6.8756866455078125
+    },
+    {
+      "file": "hubs.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 7.3125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11222457885742,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 4.40234375,
+      "log_used_percent": 6.879501819610596
+    },
+    {
+      "file": "areas.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 7.3125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11222457885742,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 4.412109375,
+      "log_used_percent": 6.8947625160217285
+    },
+    {
+      "file": "services.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 7.3125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11222457885742,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 4.41796875,
+      "log_used_percent": 6.903918743133545
+    },
+    {
+      "file": "employees.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 7.3125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11222457885742,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 4.4658203125,
+      "log_used_percent": 6.978696346282959
+    },
+    {
+      "file": "employee_shifts.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 21.625,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11222076416016,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 36.861328125,
+      "log_used_percent": 57.60285568237305
+    },
+    {
+      "file": "hub_daily_capacity.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 22.1875,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 173.11222076416016,
+      "log_allocated_mib": 63.9921875,
+      "log_used_mib": 38.677734375,
+      "log_used_percent": 60.44133758544922
+    },
+    {
+      "file": "shipments.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 128.0,
+      "data_used_mib": 94.4375,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 172.86222076416016,
+      "log_allocated_mib": 319.9921875,
+      "log_used_mib": 203.49853515625,
+      "log_used_percent": 63.594844818115234
+    },
+    {
+      "file": "courier_trips.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 256.0,
+      "data_used_mib": 135.8125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 172.73722076416016,
+      "log_allocated_mib": 319.9921875,
+      "log_used_mib": 302.4560546875,
+      "log_used_percent": 94.51982116699219
+    },
+    {
+      "file": "trip_stops.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 256.0,
+      "data_used_mib": 215.3125,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 172.48722076416016,
+      "log_allocated_mib": 575.9921875,
+      "log_used_mib": 498.6005859375,
+      "log_used_percent": 86.56377410888672
+    },
+    {
+      "file": "pickup_tasks.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 384.0,
+      "data_used_mib": 287.625,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 172.2372055053711,
+      "log_allocated_mib": 703.9921875,
+      "log_used_mib": 662.03466796875,
+      "log_used_percent": 94.0400619506836
+    },
+    {
+      "file": "hub_events.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 640.0,
+      "data_used_mib": 591.9375,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 171.23719787597656,
+      "log_allocated_mib": 1471.9921875,
+      "log_used_mib": 1414.8974609375,
+      "log_used_percent": 96.12126159667969
+    },
+    {
+      "file": "sort_tasks.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 768.0,
+      "data_used_mib": 689.6875,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 170.86219787597656,
+      "log_allocated_mib": 1727.9921875,
+      "log_used_mib": 1631.978515625,
+      "log_used_percent": 94.4436264038086
+    },
+    {
+      "file": "transfer_tasks.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 768.0,
+      "data_used_mib": 717.6875,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 170.86219787597656,
+      "log_allocated_mib": 1727.9921875,
+      "log_used_mib": 1690.10888671875,
+      "log_used_percent": 97.80767059326172
+    },
+    {
+      "file": "delivery_tasks.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 896.0,
+      "data_used_mib": 818.625,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 170.4871940612793,
+      "log_allocated_mib": 1983.9921875,
+      "log_used_mib": 1898.15966796875,
+      "log_used_percent": 95.67374420166016
+    },
+    {
+      "file": "return_tasks.csv",
+      "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+      "database": "ExpressCourierDW_V3_1",
+      "data_allocated_mib": 896.0,
+      "data_used_mib": 820.375,
+      "data_limit_mib": 10240,
+      "stop_used_mib": 9216,
+      "d_free_gib": 170.4871940612793,
+      "log_allocated_mib": 1983.9921875,
+      "log_used_mib": 1901.9345703125,
+      "log_used_percent": 95.864013671875
+    }
+  ],
+  "total_data_and_log_files_allocated_mib": 2880.0,
+  "log_file_allocated_mib": 1984.0,
+  "highest_sampled_log_used_mib": 1901.9345703125,
+  "duplicates_by_table": {
+    "cities": 0,
+    "hubs": 0,
+    "areas": 0,
+    "services": 0,
+    "employees": 0,
+    "employee_shifts": 0,
+    "hub_daily_capacity": 0,
+    "shipments": 180,
+    "courier_trips": 80,
+    "trip_stops": 120,
+    "pickup_tasks": 160,
+    "hub_events": 1800,
+    "sort_tasks": 200,
+    "transfer_tasks": 100,
+    "delivery_tasks": 200,
+    "return_tasks": 30
+  },
+  "dirty_signals": {
+    "negative_weights": 200,
+    "zero_weights": 100,
+    "invalid_created_at": 40,
+    "invalid_service": 80
+  },
+  "dirty_samples": {
+    "invalid_weight": [
+      {
+        "_source_record_number": 449,
+        "shipment_id": "SH00000449",
+        "weight_kg": "0"
+      },
+      {
+        "_source_record_number": 476,
+        "shipment_id": "SH00000476",
+        "weight_kg": "-2.05"
+      },
+      {
+        "_source_record_number": 977,
+        "shipment_id": "SH00000977",
+        "weight_kg": "-1.93"
+      }
+    ],
+    "invalid_timestamp": [
+      {
+        "_source_record_number": 1356,
+        "shipment_id": "SH00001356",
+        "created_at": "2025-13-40 25:61:00"
+      },
+      {
+        "_source_record_number": 1582,
+        "shipment_id": "SH00001582",
+        "created_at": "2025-13-40 25:61:00"
+      },
+      {
+        "_source_record_number": 8434,
+        "shipment_id": "SH00008434",
+        "created_at": "2025-13-40 25:61:00"
+      }
+    ],
+    "invalid_code": [
+      {
+        "_source_record_number": 8559,
+        "shipment_id": "SH00008559",
+        "service_id": "UNKNOWN_SERVICE"
+      },
+      {
+        "_source_record_number": 9009,
+        "shipment_id": "SH00009009",
+        "service_id": "UNKNOWN_SERVICE"
+      },
+      {
+        "_source_record_number": 11168,
+        "shipment_id": "SH00011168",
+        "service_id": "UNKNOWN_SERVICE"
+      }
+    ],
+    "whitespace": [
+      {
+        "_source_record_number": 3914,
+        "event_id": "EV00003914",
+        "event_type": "  OUT ",
+        "utf16_bytes": 12
+      },
+      {
+        "_source_record_number": 7023,
+        "event_id": "EV00007023",
+        "event_type": "  SORT_END ",
+        "utf16_bytes": 22
+      },
+      {
+        "_source_record_number": 8246,
+        "event_id": "EV00008246",
+        "event_type": "  OUT ",
+        "utf16_bytes": 12
+      }
+    ],
+    "case": [
+      {
+        "_source_record_number": 2995,
+        "pickup_task_id": "PU00003113",
+        "task_status": "completed"
+      },
+      {
+        "_source_record_number": 4123,
+        "pickup_task_id": "PU00003994",
+        "task_status": "completed"
+      },
+      {
+        "_source_record_number": 5909,
+        "pickup_task_id": "PU00005845",
+        "task_status": "completed"
+      }
+    ],
+    "alternate_time_format": [
+      {
+        "_source_record_number": 723,
+        "event_id": "EV00000723",
+        "event_at": "02/01/2024 08:36:00"
+      },
+      {
+        "_source_record_number": 1012,
+        "event_id": "EV00001012",
+        "event_at": "02/01/2024 10:04:00"
+      },
+      {
+        "_source_record_number": 1276,
+        "event_id": "EV00001276",
+        "event_at": "02/01/2024 11:28:00"
+      }
+    ],
+    "empty": [
+      {
+        "_source_record_number": 2,
+        "delivery_task_id": "DE00000002",
+        "failure_reason": "",
+        "utf16_bytes": 0
+      },
+      {
+        "_source_record_number": 3,
+        "delivery_task_id": "DE00000003",
+        "failure_reason": "",
+        "utf16_bytes": 0
+      },
+      {
+        "_source_record_number": 4,
+        "delivery_task_id": "DE00000004",
+        "failure_reason": "",
+        "utf16_bytes": 0
+      }
+    ]
+  },
+  "publications": [
+    {
+      "publication_id": 13,
+      "dataset_key": "ExpressCourierDW_v3_1_dirty_source",
+      "previous_snapshot_id": null,
+      "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C",
+      "batch_id": "10E21230-0846-4DE9-8797-A94B0F3164AB",
+      "action": "LOAD",
+      "published_at_utc": "2026-11-30 08:06:19.908000"
+    },
+    {
+      "publication_id": 20,
+      "dataset_key": "ExpressCourierDW_v3_1_dirty_source",
+      "previous_snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C",
+      "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C",
+      "batch_id": "552CECCF-5EF4-4093-8FF5-8CAD61F6CAF0",
+      "action": "REUSE_CURRENT",
+      "published_at_utc": "2026-11-30 08:11:03.963000"
+    }
+  ],
+  "official_batch_audit": [
+    {
+      "batch_id": "10E21230-0846-4DE9-8797-A94B0F3164AB",
+      "dataset_key": "ExpressCourierDW_v3_1_dirty_source",
+      "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+      "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C",
+      "source_ref": "C:\\Users\\Admin\\Downloads\\ExpressCourierDW_v3_1_data.zip!ExpressCourierDW_v3_1_data/data/raw/",
+      "status": "SUCCESS",
+      "started_at_utc": "2026-11-30 07:59:15.285000",
+      "finished_at_utc": "2026-11-30 08:06:19.887000",
+      "rows_read": 2272919,
+      "rows_inserted": 2272919,
+      "rows_attempted": 2272919,
+      "elapsed_seconds": "425.4115",
+      "error_message": null,
+      "loader_version": "v3.1-t08-1"
+    },
+    {
+      "batch_id": "552CECCF-5EF4-4093-8FF5-8CAD61F6CAF0",
+      "dataset_key": "ExpressCourierDW_v3_1_dirty_source",
+      "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+      "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C",
+      "source_ref": "C:\\Users\\Admin\\Downloads\\ExpressCourierDW_v3_1_data.zip!ExpressCourierDW_v3_1_data/data/raw/",
+      "status": "REUSED",
+      "started_at_utc": "2026-11-30 08:07:22.983000",
+      "finished_at_utc": "2026-11-30 08:11:03.952000",
+      "rows_read": 2272919,
+      "rows_inserted": 0,
+      "rows_attempted": 0,
+      "elapsed_seconds": "221.7197",
+      "error_message": null,
+      "loader_version": "v3.1-t08-1"
+    }
+  ],
+  "official_checks": [
+    {
+      "name": "fixture_29_checks_pass",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "official_initial_load_committed",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "official_replay_reuses_A_without_insert",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "physical_counts_and_identities_unchanged_by_replay",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "cities": {
+            "row_count": 20,
+            "max_identity": 28
+          },
+          "hubs": {
+            "row_count": 22,
+            "max_identity": 30
+          },
+          "areas": {
+            "row_count": 30,
+            "max_identity": 38
+          },
+          "services": {
+            "row_count": 21,
+            "max_identity": 23
+          },
+          "employees": {
+            "row_count": 74,
+            "max_identity": 76
+          },
+          "employee_shifts": {
+            "row_count": 36275,
+            "max_identity": 36277
+          },
+          "hub_daily_capacity": {
+            "row_count": 2942,
+            "max_identity": 2944
+          },
+          "shipments": {
+            "row_count": 183641,
+            "max_identity": 183644
+          },
+          "courier_trips": {
+            "row_count": 119392,
+            "max_identity": 119394
+          },
+          "trip_stops": {
+            "row_count": 243419,
+            "max_identity": 243421
+          },
+          "pickup_tasks": {
+            "row_count": 183612,
+            "max_identity": 183614
+          },
+          "hub_events": {
+            "row_count": 1002346,
+            "max_identity": 1002348
+          },
+          "sort_tasks": {
+            "row_count": 238331,
+            "max_identity": 238333
+          },
+          "transfer_tasks": {
+            "row_count": 56097,
+            "max_identity": 56099
+          },
+          "delivery_tasks": {
+            "row_count": 203195,
+            "max_identity": 203197
+          },
+          "return_tasks": {
+            "row_count": 3799,
+            "max_identity": 3801
+          }
+        },
+        "after": {
+          "cities": {
+            "row_count": 20,
+            "max_identity": 28
+          },
+          "hubs": {
+            "row_count": 22,
+            "max_identity": 30
+          },
+          "areas": {
+            "row_count": 30,
+            "max_identity": 38
+          },
+          "services": {
+            "row_count": 21,
+            "max_identity": 23
+          },
+          "employees": {
+            "row_count": 74,
+            "max_identity": 76
+          },
+          "employee_shifts": {
+            "row_count": 36275,
+            "max_identity": 36277
+          },
+          "hub_daily_capacity": {
+            "row_count": 2942,
+            "max_identity": 2944
+          },
+          "shipments": {
+            "row_count": 183641,
+            "max_identity": 183644
+          },
+          "courier_trips": {
+            "row_count": 119392,
+            "max_identity": 119394
+          },
+          "trip_stops": {
+            "row_count": 243419,
+            "max_identity": 243421
+          },
+          "pickup_tasks": {
+            "row_count": 183612,
+            "max_identity": 183614
+          },
+          "hub_events": {
+            "row_count": 1002346,
+            "max_identity": 1002348
+          },
+          "sort_tasks": {
+            "row_count": 238331,
+            "max_identity": 238333
+          },
+          "transfer_tasks": {
+            "row_count": 56097,
+            "max_identity": 56099
+          },
+          "delivery_tasks": {
+            "row_count": 203195,
+            "max_identity": 203197
+          },
+          "return_tasks": {
+            "row_count": 3799,
+            "max_identity": 3801
+          }
+        }
+      }
+    },
+    {
+      "name": "unicode_business_schema_matches_contract",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest_count_cities",
+      "status": "PASS",
+      "detail": {
+        "manifest": 2,
+        "active": 2,
+        "physical": 20
+      }
+    },
+    {
+      "name": "manifest_count_hubs",
+      "status": "PASS",
+      "detail": {
+        "manifest": 4,
+        "active": 4,
+        "physical": 22
+      }
+    },
+    {
+      "name": "manifest_count_areas",
+      "status": "PASS",
+      "detail": {
+        "manifest": 12,
+        "active": 12,
+        "physical": 30
+      }
+    },
+    {
+      "name": "manifest_count_services",
+      "status": "PASS",
+      "detail": {
+        "manifest": 3,
+        "active": 3,
+        "physical": 21
+      }
+    },
+    {
+      "name": "manifest_count_employees",
+      "status": "PASS",
+      "detail": {
+        "manifest": 56,
+        "active": 56,
+        "physical": 74
+      }
+    },
+    {
+      "name": "manifest_count_employee_shifts",
+      "status": "PASS",
+      "detail": {
+        "manifest": 36257,
+        "active": 36257,
+        "physical": 36275
+      }
+    },
+    {
+      "name": "manifest_count_hub_daily_capacity",
+      "status": "PASS",
+      "detail": {
+        "manifest": 2924,
+        "active": 2924,
+        "physical": 2942
+      }
+    },
+    {
+      "name": "manifest_count_shipments",
+      "status": "PASS",
+      "detail": {
+        "manifest": 183614,
+        "active": 183614,
+        "physical": 183641
+      }
+    },
+    {
+      "name": "manifest_count_courier_trips",
+      "status": "PASS",
+      "detail": {
+        "manifest": 119374,
+        "active": 119374,
+        "physical": 119392
+      }
+    },
+    {
+      "name": "manifest_count_trip_stops",
+      "status": "PASS",
+      "detail": {
+        "manifest": 243401,
+        "active": 243401,
+        "physical": 243419
+      }
+    },
+    {
+      "name": "manifest_count_pickup_tasks",
+      "status": "PASS",
+      "detail": {
+        "manifest": 183594,
+        "active": 183594,
+        "physical": 183612
+      }
+    },
+    {
+      "name": "manifest_count_hub_events",
+      "status": "PASS",
+      "detail": {
+        "manifest": 1002328,
+        "active": 1002328,
+        "physical": 1002346
+      }
+    },
+    {
+      "name": "manifest_count_sort_tasks",
+      "status": "PASS",
+      "detail": {
+        "manifest": 238313,
+        "active": 238313,
+        "physical": 238331
+      }
+    },
+    {
+      "name": "manifest_count_transfer_tasks",
+      "status": "PASS",
+      "detail": {
+        "manifest": 56079,
+        "active": 56079,
+        "physical": 56097
+      }
+    },
+    {
+      "name": "manifest_count_delivery_tasks",
+      "status": "PASS",
+      "detail": {
+        "manifest": 203177,
+        "active": 203177,
+        "physical": 203195
+      }
+    },
+    {
+      "name": "manifest_count_return_tasks",
+      "status": "PASS",
+      "detail": {
+        "manifest": 3781,
+        "active": 3781,
+        "physical": 3799
+      }
+    },
+    {
+      "name": "official_total_2272919",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "initial_all_fields_and_technical_metadata_equal_source",
+      "status": "PASS",
+      "detail": {
+        "cities.csv": {
+          "rows": 2,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "288ae50c9b8fb35e3791c5d793171b693e8a59a3d63d54bef6f332188b32b504"
+        },
+        "hubs.csv": {
+          "rows": 4,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "0a11a0bcda86e34a17bd607fe4176ad7130e9cacf06091b937279eb6fa6c6dd3"
+        },
+        "areas.csv": {
+          "rows": 12,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "b8d36303c23aaa21dd13779632636a7f74eabcd68dd5fc910cda3cf0cf19ef0e"
+        },
+        "services.csv": {
+          "rows": 3,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "64ae89312b2f2e91ec2522e69df6416a5e74f698bd9c10c1a3735fa082a17843"
+        },
+        "employees.csv": {
+          "rows": 56,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "3940afb6ce16033195224b52e41cbb5f5a0b0dfe8637c3d9273c87bac9883d42"
+        },
+        "employee_shifts.csv": {
+          "rows": 36257,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "70c64dbc3534f1f55f8bc15f6204adce48df297c5ba2996903b43600ae358724"
+        },
+        "hub_daily_capacity.csv": {
+          "rows": 2924,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "4ff2f7409fea9bdd74212629de6546ae0c7c41f5215fcf7cbf226b0b2b043150"
+        },
+        "shipments.csv": {
+          "rows": 183614,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "39cb377890b2e0670b195ab043dd7f6f8eb24dec35b2d4a6a7193c10bddd5ecf"
+        },
+        "courier_trips.csv": {
+          "rows": 119374,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "fc1e204f601ca2ca2cc0a583a66db3940f20f8b1f1ffe119fe3e5a2750803078"
+        },
+        "trip_stops.csv": {
+          "rows": 243401,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "92358c019f2aa756e85d924c922f1ca36e3b1d9521be939e7ff55b3ef502545a"
+        },
+        "pickup_tasks.csv": {
+          "rows": 183594,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "0de51c80774423f6063057d33f6e4cb09d3d8957aff33866ba116f83a13b981e"
+        },
+        "hub_events.csv": {
+          "rows": 1002328,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "6f708b13e1f778a39d2db7170d265bd95efe4e457b3d863e3ccc343032fbff55"
+        },
+        "sort_tasks.csv": {
+          "rows": 238313,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "8a7eddd39efcad78d68a262ef6c80745a839c9328306c28d7616fb96b8d27377"
+        },
+        "transfer_tasks.csv": {
+          "rows": 56079,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "7da068258c701bd5a01a87a4f9a26b042a0f7cc75e06ecf0ff5c7ef7478a1d90"
+        },
+        "delivery_tasks.csv": {
+          "rows": 203177,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "d8d9716a06e55d85208a9ed57c77b1505acf2ab1e9609c3557d2c2ef5adafade"
+        },
+        "return_tasks.csv": {
+          "rows": 3781,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "1981a31df11287a54ecd3ac33448609abe105c72da8ab5d34a001d53eebdd42b"
+        }
+      }
+    },
+    {
+      "name": "replay_all_fields_and_technical_metadata_equal_source",
+      "status": "PASS",
+      "detail": {
+        "cities.csv": {
+          "rows": 2,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "288ae50c9b8fb35e3791c5d793171b693e8a59a3d63d54bef6f332188b32b504"
+        },
+        "hubs.csv": {
+          "rows": 4,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "0a11a0bcda86e34a17bd607fe4176ad7130e9cacf06091b937279eb6fa6c6dd3"
+        },
+        "areas.csv": {
+          "rows": 12,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "b8d36303c23aaa21dd13779632636a7f74eabcd68dd5fc910cda3cf0cf19ef0e"
+        },
+        "services.csv": {
+          "rows": 3,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "64ae89312b2f2e91ec2522e69df6416a5e74f698bd9c10c1a3735fa082a17843"
+        },
+        "employees.csv": {
+          "rows": 56,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "3940afb6ce16033195224b52e41cbb5f5a0b0dfe8637c3d9273c87bac9883d42"
+        },
+        "employee_shifts.csv": {
+          "rows": 36257,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "70c64dbc3534f1f55f8bc15f6204adce48df297c5ba2996903b43600ae358724"
+        },
+        "hub_daily_capacity.csv": {
+          "rows": 2924,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "4ff2f7409fea9bdd74212629de6546ae0c7c41f5215fcf7cbf226b0b2b043150"
+        },
+        "shipments.csv": {
+          "rows": 183614,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "39cb377890b2e0670b195ab043dd7f6f8eb24dec35b2d4a6a7193c10bddd5ecf"
+        },
+        "courier_trips.csv": {
+          "rows": 119374,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "fc1e204f601ca2ca2cc0a583a66db3940f20f8b1f1ffe119fe3e5a2750803078"
+        },
+        "trip_stops.csv": {
+          "rows": 243401,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "92358c019f2aa756e85d924c922f1ca36e3b1d9521be939e7ff55b3ef502545a"
+        },
+        "pickup_tasks.csv": {
+          "rows": 183594,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "0de51c80774423f6063057d33f6e4cb09d3d8957aff33866ba116f83a13b981e"
+        },
+        "hub_events.csv": {
+          "rows": 1002328,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "6f708b13e1f778a39d2db7170d265bd95efe4e457b3d863e3ccc343032fbff55"
+        },
+        "sort_tasks.csv": {
+          "rows": 238313,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "8a7eddd39efcad78d68a262ef6c80745a839c9328306c28d7616fb96b8d27377"
+        },
+        "transfer_tasks.csv": {
+          "rows": 56079,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "7da068258c701bd5a01a87a4f9a26b042a0f7cc75e06ecf0ff5c7ef7478a1d90"
+        },
+        "delivery_tasks.csv": {
+          "rows": 203177,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "d8d9716a06e55d85208a9ed57c77b1505acf2ab1e9609c3557d2c2ef5adafade"
+        },
+        "return_tasks.csv": {
+          "rows": 3781,
+          "exact_fields_equal": true,
+          "stored_content_sha256": "1981a31df11287a54ecd3ac33448609abe105c72da8ab5d34a001d53eebdd42b"
+        }
+      }
+    },
+    {
+      "name": "SQL_audit_16_committed_exact_hashes_counts",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "exact_duplicate_rows_retained",
+      "status": "PASS",
+      "detail": {
+        "cities": 0,
+        "hubs": 0,
+        "areas": 0,
+        "services": 0,
+        "employees": 0,
+        "employee_shifts": 0,
+        "hub_daily_capacity": 0,
+        "shipments": 180,
+        "courier_trips": 80,
+        "trip_stops": 120,
+        "pickup_tasks": 160,
+        "hub_events": 1800,
+        "sort_tasks": 200,
+        "transfer_tasks": 100,
+        "delivery_tasks": 200,
+        "return_tasks": 30
+      }
+    },
+    {
+      "name": "negative_and_zero_weights_retained",
+      "status": "PASS",
+      "detail": {
+        "negative_weights": 200,
+        "zero_weights": 100,
+        "invalid_created_at": 40,
+        "invalid_service": 80
+      }
+    },
+    {
+      "name": "invalid_timestamp_strings_retained",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "invalid_service_codes_retained",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "whitespace_case_time_format_empty_retained",
+      "status": "PASS",
+      "detail": {
+        "invalid_weight": [
+          {
+            "_source_record_number": 449,
+            "shipment_id": "SH00000449",
+            "weight_kg": "0"
+          },
+          {
+            "_source_record_number": 476,
+            "shipment_id": "SH00000476",
+            "weight_kg": "-2.05"
+          },
+          {
+            "_source_record_number": 977,
+            "shipment_id": "SH00000977",
+            "weight_kg": "-1.93"
+          }
+        ],
+        "invalid_timestamp": [
+          {
+            "_source_record_number": 1356,
+            "shipment_id": "SH00001356",
+            "created_at": "2025-13-40 25:61:00"
+          },
+          {
+            "_source_record_number": 1582,
+            "shipment_id": "SH00001582",
+            "created_at": "2025-13-40 25:61:00"
+          },
+          {
+            "_source_record_number": 8434,
+            "shipment_id": "SH00008434",
+            "created_at": "2025-13-40 25:61:00"
+          }
+        ],
+        "invalid_code": [
+          {
+            "_source_record_number": 8559,
+            "shipment_id": "SH00008559",
+            "service_id": "UNKNOWN_SERVICE"
+          },
+          {
+            "_source_record_number": 9009,
+            "shipment_id": "SH00009009",
+            "service_id": "UNKNOWN_SERVICE"
+          },
+          {
+            "_source_record_number": 11168,
+            "shipment_id": "SH00011168",
+            "service_id": "UNKNOWN_SERVICE"
+          }
+        ],
+        "whitespace": [
+          {
+            "_source_record_number": 3914,
+            "event_id": "EV00003914",
+            "event_type": "  OUT ",
+            "utf16_bytes": 12
+          },
+          {
+            "_source_record_number": 7023,
+            "event_id": "EV00007023",
+            "event_type": "  SORT_END ",
+            "utf16_bytes": 22
+          },
+          {
+            "_source_record_number": 8246,
+            "event_id": "EV00008246",
+            "event_type": "  OUT ",
+            "utf16_bytes": 12
+          }
+        ],
+        "case": [
+          {
+            "_source_record_number": 2995,
+            "pickup_task_id": "PU00003113",
+            "task_status": "completed"
+          },
+          {
+            "_source_record_number": 4123,
+            "pickup_task_id": "PU00003994",
+            "task_status": "completed"
+          },
+          {
+            "_source_record_number": 5909,
+            "pickup_task_id": "PU00005845",
+            "task_status": "completed"
+          }
+        ],
+        "alternate_time_format": [
+          {
+            "_source_record_number": 723,
+            "event_id": "EV00000723",
+            "event_at": "02/01/2024 08:36:00"
+          },
+          {
+            "_source_record_number": 1012,
+            "event_id": "EV00001012",
+            "event_at": "02/01/2024 10:04:00"
+          },
+          {
+            "_source_record_number": 1276,
+            "event_id": "EV00001276",
+            "event_at": "02/01/2024 11:28:00"
+          }
+        ],
+        "empty": [
+          {
+            "_source_record_number": 2,
+            "delivery_task_id": "DE00000002",
+            "failure_reason": "",
+            "utf16_bytes": 0
+          },
+          {
+            "_source_record_number": 3,
+            "delivery_task_id": "DE00000003",
+            "failure_reason": "",
+            "utf16_bytes": 0
+          },
+          {
+            "_source_record_number": 4,
+            "delivery_task_id": "DE00000004",
+            "failure_reason": "",
+            "utf16_bytes": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "data_below_10_GiB_and_guard_threshold",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "final_active_is_official_complete_snapshot",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no_running_batches_remain",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "16_raw_tables",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no_raw_business_FK",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unique_constraints_only_on_technical_keys",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "T09_and_later_objects_absent",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "restricted_reader_reads_only_official_snapshot",
+      "status": "PASS",
+      "detail": {
+        "cities": 2,
+        "hubs": 4,
+        "areas": 12,
+        "services": 3,
+        "employees": 56,
+        "employee_shifts": 36257,
+        "hub_daily_capacity": 2924,
+        "shipments": 183614,
+        "courier_trips": 119374,
+        "trip_stops": 243401,
+        "pickup_tasks": 183594,
+        "hub_events": 1002328,
+        "sort_tasks": 238313,
+        "transfer_tasks": 56079,
+        "delivery_tasks": 203177,
+        "return_tasks": 3781
+      }
+    },
+    {
+      "name": "ExpressCourierDW_tables_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_columns_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_keys_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_fks_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_SQL_guard_throws_51031",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_Demo_tables_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_Demo_columns_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_Demo_keys_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_Demo_fks_unchanged_from_T07",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ExpressCourierDW_Demo_SQL_guard_throws_51031",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "official_input_archives_unchanged_from_T07_backup",
+      "status": "PASS",
+      "detail": {
+        "data": "943ba6d3714cbedcf7af12056462723fb0db3c5b67ef2e4e950f9be51ef0ae4b",
+        "design": "da1cf1c37e6c41fc6e4f05b7f82534e1c2bfecd0b218d05f67c93c94225a1124"
+      }
+    },
+    {
+      "name": "approved_T03_T06_files_byte_identical",
+      "status": "PASS",
+      "detail": {
+        "ExpressCourierDW_v3_1_T03_REQUIREMENTS.md": true,
+        "ExpressCourierDW_v3_1_T04_FINAL_SPEC.md": true,
+        "ExpressCourierDW_v3_1_T05_DESIGN_REVISED.md": true,
+        "ExpressCourierDW_v3_1_T06_MART_CONTRACT.md": true
+      }
+    },
+    {
+      "name": "SQL_write_guard_rejects_legacy_in_actual_connections",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "fixture_checks": [
+    {
+      "name": "fixture_A_33_rows",
+      "status": "PASS",
+      "detail": 33
+    },
+    {
+      "name": "official_channel_untouched_by_fixture",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "16_raw_tables_and_16_read_views",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no_raw_foreign_keys",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fixture_idempotent_same_snapshot_no_insert",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unpinned_reader_fails_closed",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "reader_pinned_to_A",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "reader_cannot_read_unfiltered_history",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "B_has_new_checksum_and_snapshot",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "B_is_active",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "reader_never_mixes_versions_across_16_queries",
+      "status": "PASS",
+      "detail": {
+        "cities": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "hubs": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "areas": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "services": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "employees": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "employee_shifts": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "hub_daily_capacity": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "shipments": {
+          "rows": 3,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "courier_trips": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "trip_stops": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "pickup_tasks": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "hub_events": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "sort_tasks": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "transfer_tasks": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "delivery_tasks": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        },
+        "return_tasks": {
+          "rows": 2,
+          "snapshot": "3d5237df-1a13-4143-8895-314665c0177f"
+        }
+      }
+    },
+    {
+      "name": "new_reader_binds_B",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "A_B_A_reactivates_original_A",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "A_rows_not_duplicated",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "publication_history_A_A_B_A",
+      "status": "PASS",
+      "detail": [
+        [
+          "3D5237DF-1A13-4143-8895-314665C0177F",
+          "LOAD"
+        ],
+        [
+          "3D5237DF-1A13-4143-8895-314665C0177F",
+          "REUSE_CURRENT"
+        ],
+        [
+          "472CD6C5-FBA6-472F-B9AD-15C09C7A841A",
+          "LOAD"
+        ],
+        [
+          "3D5237DF-1A13-4143-8895-314665C0177F",
+          "REACTIVATE"
+        ]
+      ]
+    },
+    {
+      "name": "bad_header_audited_and_active_A_preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bad_checksum_audited_and_active_A_preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no_bom_audited_and_active_A_preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "too_wide_audited_and_active_A_preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "mid_load_error_persisted_after_rollback",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "all_16_tables_rolled_back_and_active_unchanged",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "rolled_back_file_audit_survives",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "retry_failed_version_reuses_empty_snapshot",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "late_source_mutation_rolls_back_all_verified_files",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "second_writer_refused",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "guard_blocks_ExpressCourierDW",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "guard_blocks_ExpressCourierDW_Demo",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fixture_final_active_A",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "T09_T11_schemas_still_empty",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "fixture_dataset_key": "T08_TEST_257ff1510eef47dcbb4087e05fe4c243",
+  "fixture_official_snapshot_before": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+  "fixture_audit_counts": [
+    {
+      "dataset_key": "T08_TEST_257ff1510eef47dcbb4087e05fe4c243",
+      "status": "FAILED",
+      "batches": 6
+    },
+    {
+      "dataset_key": "T08_TEST_257ff1510eef47dcbb4087e05fe4c243",
+      "status": "REUSED",
+      "batches": 3
+    },
+    {
+      "dataset_key": "T08_TEST_257ff1510eef47dcbb4087e05fe4c243",
+      "status": "SUCCESS",
+      "batches": 3
+    },
+    {
+      "dataset_key": "T08_TEST_52f727deaea74168bff8ae85cd1da12d",
+      "status": "FAILED",
+      "batches": 6
+    },
+    {
+      "dataset_key": "T08_TEST_52f727deaea74168bff8ae85cd1da12d",
+      "status": "REUSED",
+      "batches": 3
+    },
+    {
+      "dataset_key": "T08_TEST_52f727deaea74168bff8ae85cd1da12d",
+      "status": "SUCCESS",
+      "batches": 3
+    },
+    {
+      "dataset_key": "T08_TEST_e3e1daefc09a410684657b087399a3cd",
+      "status": "FAILED",
+      "batches": 5
+    },
+    {
+      "dataset_key": "T08_TEST_e3e1daefc09a410684657b087399a3cd",
+      "status": "REUSED",
+      "batches": 3
+    },
+    {
+      "dataset_key": "T08_TEST_e3e1daefc09a410684657b087399a3cd",
+      "status": "SUCCESS",
+      "batches": 3
+    }
+  ],
+  "input_archive_sha256": {
+    "data": "943ba6d3714cbedcf7af12056462723fb0db3c5b67ef2e4e950f9be51ef0ae4b",
+    "design": "da1cf1c37e6c41fc6e4f05b7f82534e1c2bfecd0b218d05f67c93c94225a1124"
+  },
+  "acceptance": {
+    "official_passed": 51,
+    "fixture_passed": 29,
+    "failed_final": 0,
+    "distinct_final_checks": 80
+  },
+  "first_acceptance_attempt": {
+    "path": "D:\\ExpressCourierDW\\logs\\t08\\20261130_144158\\official_acceptance_first_attempt.json",
+    "status": "FAIL",
+    "process_exit_code": 1,
+    "reason": "Lowercase sample query searched hub_events.event_type; actual lowercase domain samples are in pickup_tasks.task_status. Test query corrected; loader and loaded data unchanged.",
+    "replay_pre_state_evidence_retained": true
+  },
+  "evidence_root": "D:\\ExpressCourierDW\\logs\\t08\\20261130_144158",
+  "official_acceptance": "D:\\ExpressCourierDW\\logs\\t08\\20261130_144158\\official_acceptance.json",
+  "fixture_acceptance": "D:\\ExpressCourierDW\\logs\\t08\\20261130_144158\\fixture_tests_published\\fixture_acceptance.json",
+  "files_created_versionable": [
+    "config/v3_1/raw_contract.json",
+    "scripts/v31/raw_source.py",
+    "scripts/v31/raw_schema.py",
+    "scripts/v31/raw_loader.py",
+    "scripts/v31/verify_t08.py",
+    "scripts/v31/accept_t08.py",
+    "sql/v3_1/T08_Raw.sql",
+    "docs/v3_1/T08_RAW_LOAD_REPORT.md",
+    "docs/v3_1/T08_EVIDENCE_SUMMARY.json"
+  ],
+  "files_modified_since_T08_baseline": [
+    "docs/v3_1/ExpressCourierDW_v3_1_CONTEXT_UPDATED.md",
+    "docs/v3_1/ExpressCourierDW_v3_1_TASKS_UPDATED.md"
+  ],
+  "files_created_local_ignored": [
+    "logs/t08/"
+  ],
+  "code_sha256": {
+    "config/v3_1/raw_contract.json": "6206aad5931269149c7c5dd78cfa7eadc4c029400b5e97224ead0d2cceacbd43",
+    "scripts/v31/raw_source.py": "840d259ad9150304677a5550e99905c7288e727821c32ccb90dcac2d61f9dfdd",
+    "scripts/v31/raw_schema.py": "2580754f00592959aefdf64d60274756ae95e12f343bd3228c775efec61c8814",
+    "scripts/v31/raw_loader.py": "97169ef838589bfbbb29c5770ba7f03f2b991745a22a302e3526ecd6626e3411",
+    "scripts/v31/verify_t08.py": "d0dabb18e108393b094eed0f2132847259324ea615c4374f329fe275f6b12a2c",
+    "scripts/v31/accept_t08.py": "67c3c4d48468a51205a9d3153c59776ba9f00afceefc22e9fc26a5d30538fb11",
+    "sql/v3_1/T08_Raw.sql": "c7ef7f16886c8957efe53ca58f81fcbd7faced5f661dc0c6f5ca288bf8e076a3"
+  },
+  "limitations": [
+    "Only Raw capacity measured; future Staging/DW/Marts remain unimplemented.",
+    "Retained fixture/history snapshots use separate dataset channels; physical totals include history.",
+    "Reader unit must use one pinned physical connection and the technical read views.",
+    "Windows sysadmin can bypass application guards manually.",
+    "Log peak is the highest end-of-file sample, not continuous telemetry.",
+    "No automated snapshot deletion, shrinking, or schema widening."
+  ],
+  "baseline_preservation": {
+    "status": "PASS",
+    "checked_existing_files": 146,
+    "unchanged_existing_files": 144,
+    "modified": [
+      "docs/v3_1/ExpressCourierDW_v3_1_CONTEXT_UPDATED.md",
+      "docs/v3_1/ExpressCourierDW_v3_1_TASKS_UPDATED.md"
+    ],
+    "created": [
+      "config/v3_1/raw_contract.json",
+      "docs/v3_1/T08_EVIDENCE_SUMMARY.json",
+      "docs/v3_1/T08_RAW_LOAD_REPORT.md",
+      "scripts/v31/accept_t08.py",
+      "scripts/v31/raw_loader.py",
+      "scripts/v31/raw_schema.py",
+      "scripts/v31/raw_source.py",
+      "scripts/v31/verify_t08.py",
+      "sql/v3_1/T08_Raw.sql"
+    ],
+    "missing": [],
+    "AST": "PASS",
+    "generated_DDL_sync": "PASS",
+    "evidence_consistent": "PASS",
+    "handoff_status": "T08 DONE; T09 TODO"
+  }
+}

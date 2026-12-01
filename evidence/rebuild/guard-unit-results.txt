@@ -1,0 +1,15 @@
+test_actual_production_context_refused (test_rebuild_profile.IsolationTests.test_actual_production_context_refused) ... ok
+test_admin_or_protected_access_refused (test_rebuild_profile.IsolationTests.test_admin_or_protected_access_refused) ... ok
+test_config_cannot_retarget_to_production_or_system_db (test_rebuild_profile.IsolationTests.test_config_cannot_retarget_to_production_or_system_db) ... ok
+test_marker_trust_and_capacity_refused (test_rebuild_profile.IsolationTests.test_marker_trust_and_capacity_refused) ... ok
+test_no_alias_or_driver_downgrade (test_rebuild_profile.IsolationTests.test_no_alias_or_driver_downgrade) ... ok
+test_odbc_password_delimiter_escaped (test_rebuild_profile.IsolationTests.test_odbc_password_delimiter_escaped) ... ok
+test_password_is_required_without_connecting (test_rebuild_profile.IsolationTests.test_password_is_required_without_connecting) ... ok
+test_unknown_secret_field_refused (test_rebuild_profile.IsolationTests.test_unknown_secret_field_refused) ... ok
+test_verified_identity_still_only_selects (test_rebuild_profile.IsolationTests.test_verified_identity_still_only_selects) ... ok
+test_wrong_server_or_login_refused (test_rebuild_profile.IsolationTests.test_wrong_server_or_login_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.112s
+
+OK

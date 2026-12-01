@@ -1,0 +1,4996 @@
+{
+  "task": "T09",
+  "status": "DONE",
+  "date_local": "2026-11-30",
+  "timezone": "Asia/Saigon",
+  "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+  "database": "ExpressCourierDW_V3_1",
+  "branch": "feature/v3-1-t07",
+  "binding": {
+    "run_id": "b6cee5e9-0403-446f-8fa3-b11c1fdd70a3",
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2"
+  },
+  "design_unchanged": "8 questions / 6 Facts / 12 Dimensions / 4 Marts / 9 reporting views; none of T10+ built",
+  "source_count": 16,
+  "staging_model_count": 16,
+  "technical_model_count": 39,
+  "models": [
+    {
+      "name": "dq_impact",
+      "schema": "audit",
+      "path": "v3_1/models\\audit\\dq_impact.sql"
+    },
+    {
+      "name": "dq_issue",
+      "schema": "audit",
+      "path": "v3_1/models\\audit\\dq_issue.sql"
+    },
+    {
+      "name": "rejected_rows",
+      "schema": "quarantine",
+      "path": "v3_1/models\\audit\\rejected_rows.sql"
+    },
+    {
+      "name": "nrm_areas",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_areas.sql"
+    },
+    {
+      "name": "nrm_cities",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_cities.sql"
+    },
+    {
+      "name": "nrm_courier_trips",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_courier_trips.sql"
+    },
+    {
+      "name": "nrm_delivery_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_delivery_tasks.sql"
+    },
+    {
+      "name": "nrm_employees",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_employees.sql"
+    },
+    {
+      "name": "nrm_employee_shifts",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_employee_shifts.sql"
+    },
+    {
+      "name": "nrm_hubs",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_hubs.sql"
+    },
+    {
+      "name": "nrm_hub_daily_capacity",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_hub_daily_capacity.sql"
+    },
+    {
+      "name": "nrm_hub_events",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_hub_events.sql"
+    },
+    {
+      "name": "nrm_pickup_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_pickup_tasks.sql"
+    },
+    {
+      "name": "nrm_return_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_return_tasks.sql"
+    },
+    {
+      "name": "nrm_services",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_services.sql"
+    },
+    {
+      "name": "nrm_shipments",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_shipments.sql"
+    },
+    {
+      "name": "nrm_sort_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_sort_tasks.sql"
+    },
+    {
+      "name": "nrm_transfer_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_transfer_tasks.sql"
+    },
+    {
+      "name": "nrm_trip_stops",
+      "schema": "transform",
+      "path": "v3_1/models\\normalize\\nrm_trip_stops.sql"
+    },
+    {
+      "name": "dq_activity_context",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_activity_context.sql"
+    },
+    {
+      "name": "dq_areas",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_areas.sql"
+    },
+    {
+      "name": "dq_business",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_business.sql"
+    },
+    {
+      "name": "dq_cities",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_cities.sql"
+    },
+    {
+      "name": "dq_courier_trips",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_courier_trips.sql"
+    },
+    {
+      "name": "dq_delivery_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_delivery_tasks.sql"
+    },
+    {
+      "name": "dq_employees",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_employees.sql"
+    },
+    {
+      "name": "dq_employee_shifts",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_employee_shifts.sql"
+    },
+    {
+      "name": "dq_hubs",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_hubs.sql"
+    },
+    {
+      "name": "dq_hub_daily_capacity",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_hub_daily_capacity.sql"
+    },
+    {
+      "name": "dq_hub_events",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_hub_events.sql"
+    },
+    {
+      "name": "dq_pickup_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_pickup_tasks.sql"
+    },
+    {
+      "name": "dq_return_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_return_tasks.sql"
+    },
+    {
+      "name": "dq_services",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_services.sql"
+    },
+    {
+      "name": "dq_shipments",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_shipments.sql"
+    },
+    {
+      "name": "dq_sort_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_sort_tasks.sql"
+    },
+    {
+      "name": "dq_task_links",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_task_links.sql"
+    },
+    {
+      "name": "dq_transfer_tasks",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_transfer_tasks.sql"
+    },
+    {
+      "name": "dq_trip_stops",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_trip_stops.sql"
+    },
+    {
+      "name": "dq_visit_context",
+      "schema": "transform",
+      "path": "v3_1/models\\quality\\dq_visit_context.sql"
+    },
+    {
+      "name": "stg_areas",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_areas.sql"
+    },
+    {
+      "name": "stg_cities",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_cities.sql"
+    },
+    {
+      "name": "stg_courier_trips",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_courier_trips.sql"
+    },
+    {
+      "name": "stg_delivery_tasks",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_delivery_tasks.sql"
+    },
+    {
+      "name": "stg_employees",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_employees.sql"
+    },
+    {
+      "name": "stg_employee_shifts",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_employee_shifts.sql"
+    },
+    {
+      "name": "stg_hubs",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_hubs.sql"
+    },
+    {
+      "name": "stg_hub_daily_capacity",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_hub_daily_capacity.sql"
+    },
+    {
+      "name": "stg_hub_events",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_hub_events.sql"
+    },
+    {
+      "name": "stg_pickup_tasks",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_pickup_tasks.sql"
+    },
+    {
+      "name": "stg_return_tasks",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_return_tasks.sql"
+    },
+    {
+      "name": "stg_services",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_services.sql"
+    },
+    {
+      "name": "stg_shipments",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_shipments.sql"
+    },
+    {
+      "name": "stg_sort_tasks",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_sort_tasks.sql"
+    },
+    {
+      "name": "stg_transfer_tasks",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_transfer_tasks.sql"
+    },
+    {
+      "name": "stg_trip_stops",
+      "schema": "stg",
+      "path": "v3_1/models\\staging\\stg_trip_stops.sql"
+    }
+  ],
+  "row_totals": {
+    "raw": 2272919,
+    "retained": 2270049,
+    "duplicates_removed": 2870,
+    "quarantined": 0,
+    "retained_quality": {
+      "VALID": 2265161,
+      "NORMALIZED": 3389,
+      "RETAINED_INVALID": 1499
+    }
+  },
+  "row_counts": {
+    "cities": {
+      "raw": 2,
+      "retained": 2,
+      "duplicates_removed": 0,
+      "quarantined": 0,
+      "quality": {
+        "VALID": 2
+      }
+    },
+    "hubs": {
+      "raw": 4,
+      "retained": 4,
+      "duplicates_removed": 0,
+      "quarantined": 0,
+      "quality": {
+        "VALID": 4
+      }
+    },
+    "areas": {
+      "raw": 12,
+      "retained": 12,
+      "duplicates_removed": 0,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 3,
+        "VALID": 9
+      }
+    },
+    "services": {
+      "raw": 3,
+      "retained": 3,
+      "duplicates_removed": 0,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 1,
+        "VALID": 2
+      }
+    },
+    "employees": {
+      "raw": 56,
+      "retained": 56,
+      "duplicates_removed": 0,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 5,
+        "VALID": 51
+      }
+    },
+    "employee_shifts": {
+      "raw": 36257,
+      "retained": 36257,
+      "duplicates_removed": 0,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 180,
+        "VALID": 36037,
+        "RETAINED_INVALID": 40
+      }
+    },
+    "hub_daily_capacity": {
+      "raw": 2924,
+      "retained": 2924,
+      "duplicates_removed": 0,
+      "quarantined": 0,
+      "quality": {
+        "VALID": 2924
+      }
+    },
+    "shipments": {
+      "raw": 183614,
+      "retained": 183434,
+      "duplicates_removed": 180,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 500,
+        "VALID": 182414,
+        "RETAINED_INVALID": 520
+      }
+    },
+    "courier_trips": {
+      "raw": 119374,
+      "retained": 119294,
+      "duplicates_removed": 80,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 270,
+        "VALID": 118725,
+        "RETAINED_INVALID": 299
+      }
+    },
+    "trip_stops": {
+      "raw": 243401,
+      "retained": 243281,
+      "duplicates_removed": 120,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 300,
+        "VALID": 242981
+      }
+    },
+    "pickup_tasks": {
+      "raw": 183594,
+      "retained": 183434,
+      "duplicates_removed": 160,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 400,
+        "VALID": 182974,
+        "RETAINED_INVALID": 60
+      }
+    },
+    "hub_events": {
+      "raw": 1002328,
+      "retained": 1000528,
+      "duplicates_removed": 1800,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 900,
+        "VALID": 999515,
+        "RETAINED_INVALID": 113
+      }
+    },
+    "sort_tasks": {
+      "raw": 238313,
+      "retained": 238113,
+      "duplicates_removed": 200,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 160,
+        "VALID": 237706,
+        "RETAINED_INVALID": 247
+      }
+    },
+    "transfer_tasks": {
+      "raw": 56079,
+      "retained": 55979,
+      "duplicates_removed": 100,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 180,
+        "VALID": 55775,
+        "RETAINED_INVALID": 24
+      }
+    },
+    "delivery_tasks": {
+      "raw": 203177,
+      "retained": 202977,
+      "duplicates_removed": 200,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 440,
+        "VALID": 202342,
+        "RETAINED_INVALID": 195
+      }
+    },
+    "return_tasks": {
+      "raw": 3781,
+      "retained": 3751,
+      "duplicates_removed": 30,
+      "quarantined": 0,
+      "quality": {
+        "NORMALIZED": 50,
+        "VALID": 3700,
+        "RETAINED_INVALID": 1
+      }
+    }
+  },
+  "rules_by_table": {
+    "cities": "Mã viết hoa, tên Unicode giữ nguyên dấu; city_id duy nhất.",
+    "hubs": "Mã kho/thành phố chuẩn hóa; kiểm tra city_id.",
+    "areas": "Tên địa danh viết hoa đầu từng từ Unicode; kiểm tra city/hub và thành phố của kho phụ trách.",
+    "services": "Mã chuẩn hóa; SLA/giờ lấy là số nguyên dương; không suy SLA cho mã lạ.",
+    "employees": "Vai trò/hợp đồng đúng miền; hire_date ISO hoặc DD/MM; kiểm tra kho.",
+    "employee_shifts": "WORKED/OFF/ABSENT; NULL kế hoạch/thực tế theo trạng thái; employee/hub/role/ngày ca, thứ tự giờ và ngày vào làm.",
+    "hub_daily_capacity": "Khóa hub_id + work_date; công suất nguyên dương; chỉ giới hạn phân loại hoàn thành/ngày.",
+    "shipments": "Khu vực gửi/nhận, kho và thành phố; service Unknown thành NULL + ERROR; cân nặng <=0, ngày hỏng thành NULL, giữ vận đơn.",
+    "courier_trips": "Ca/người/kho/vai trò/thời gian; 10/12/40 kiện theo loại; tải nhiều kiện, kiện trùng và linkage không đầy đủ; không nhân giờ chuyến.",
+    "trip_stops": "AREA/HUB và NULL không áp dụng; thứ tự, thời gian, chuyến và cùng khu vực/kho đích.",
+    "pickup_tasks": "Khóa nhiệm vụ, shipment/trip/stop; tạo đơn <= phục vụ <= lấy xong; liên kết cụm gửi; thiếu shipment vẫn giữ yêu cầu có định danh.",
+    "hub_events": "event_id và grain visit + event_type; IN/SORT_START/SORT_END/OUT theo cùng lượt; đối chiếu chuyến; OUT sai thành NULL + UNKNOWN_PRESENCE.",
+    "sort_tasks": "Khóa nhiệm vụ/lượt; INITIAL/TRANSFER_IN; nhập kho <= start <= end, TRANSFER_IN ngày sau; ca và hard capacity; định mức nhân viên không là trần.",
+    "transfer_tasks": "FORWARD/RETURN; kho nguồn/đích cùng thành phố, hai visit đúng kiện/kho; requested <= ready <= depart <= arrive; đối chiếu chuyến/OUT/IN.",
+    "delivery_tasks": "Lần 1–3, giao lại sau FAILED và ngày sau; COMPLETED khác DELIVERED; PENDING và future-ready hợp lệ; lý do/COD, visit/trip/stop và OUT.",
+    "return_tasks": "Hoàn người gửi có returned_at; REFUSED/MAX_ATTEMPTS; kho gốc, visit/trip/stop và OUT; không tính như lần giao người nhận."
+  },
+  "issue_summary": [
+    {
+      "source_table": "areas",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 3,
+      "affected_records": 3
+    },
+    {
+      "source_table": "courier_trips",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 80,
+      "affected_records": 80
+    },
+    {
+      "source_table": "courier_trips",
+      "error_code": "MISSING_REQUIRED",
+      "action": "NULL_FIELD",
+      "issue_count": 80,
+      "affected_records": 80
+    },
+    {
+      "source_table": "courier_trips",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 270,
+      "affected_records": 270
+    },
+    {
+      "source_table": "courier_trips",
+      "error_code": "TRIP_LOAD_UNKNOWN",
+      "action": "FLAG_ONLY",
+      "issue_count": 9,
+      "affected_records": 9
+    },
+    {
+      "source_table": "courier_trips",
+      "error_code": "TRIP_PARCEL_IDENTITY_UNKNOWN",
+      "action": "FLAG_ONLY",
+      "issue_count": 60,
+      "affected_records": 60
+    },
+    {
+      "source_table": "courier_trips",
+      "error_code": "TRIP_SHIFT",
+      "action": "FLAG_ONLY",
+      "issue_count": 230,
+      "affected_records": 230
+    },
+    {
+      "source_table": "delivery_tasks",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 200,
+      "affected_records": 200
+    },
+    {
+      "source_table": "delivery_tasks",
+      "error_code": "MISSING_REQUIRED",
+      "action": "NULL_FIELD",
+      "issue_count": 120,
+      "affected_records": 120
+    },
+    {
+      "source_table": "delivery_tasks",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 440,
+      "affected_records": 440
+    },
+    {
+      "source_table": "delivery_tasks",
+      "error_code": "OUT_PRESENCE_UNKNOWN",
+      "action": "FLAG_ONLY",
+      "issue_count": 75,
+      "affected_records": 75
+    },
+    {
+      "source_table": "employee_shifts",
+      "error_code": "MISSING_REQUIRED",
+      "action": "NULL_FIELD",
+      "issue_count": 40,
+      "affected_records": 40
+    },
+    {
+      "source_table": "employee_shifts",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 180,
+      "affected_records": 180
+    },
+    {
+      "source_table": "employees",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 5,
+      "affected_records": 5
+    },
+    {
+      "source_table": "hub_events",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 1800,
+      "affected_records": 1800
+    },
+    {
+      "source_table": "hub_events",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 900,
+      "affected_records": 900
+    },
+    {
+      "source_table": "hub_events",
+      "error_code": "OUT_DEPARTURE_MISMATCH",
+      "action": "NULL_FIELD",
+      "issue_count": 100,
+      "affected_records": 100
+    },
+    {
+      "source_table": "hub_events",
+      "error_code": "OUTSIDE_OBSERVATION",
+      "action": "NULL_FIELD",
+      "issue_count": 10,
+      "affected_records": 10
+    },
+    {
+      "source_table": "hub_events",
+      "error_code": "REENTRY_EVIDENCE_UNKNOWN",
+      "action": "FLAG_ONLY",
+      "issue_count": 13,
+      "affected_records": 13
+    },
+    {
+      "source_table": "hub_events",
+      "error_code": "VISIT_CHRONOLOGY",
+      "action": "NULL_FIELD",
+      "issue_count": 100,
+      "affected_records": 100
+    },
+    {
+      "source_table": "pickup_tasks",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 160,
+      "affected_records": 160
+    },
+    {
+      "source_table": "pickup_tasks",
+      "error_code": "MISSING_REQUIRED",
+      "action": "NULL_FIELD",
+      "issue_count": 60,
+      "affected_records": 60
+    },
+    {
+      "source_table": "pickup_tasks",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 400,
+      "affected_records": 400
+    },
+    {
+      "source_table": "return_tasks",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 30,
+      "affected_records": 30
+    },
+    {
+      "source_table": "return_tasks",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 50,
+      "affected_records": 50
+    },
+    {
+      "source_table": "return_tasks",
+      "error_code": "OUT_PRESENCE_UNKNOWN",
+      "action": "FLAG_ONLY",
+      "issue_count": 1,
+      "affected_records": 1
+    },
+    {
+      "source_table": "services",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 1,
+      "affected_records": 1
+    },
+    {
+      "source_table": "shipments",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 180,
+      "affected_records": 180
+    },
+    {
+      "source_table": "shipments",
+      "error_code": "INVALID_TYPE",
+      "action": "NULL_FIELD",
+      "issue_count": 40,
+      "affected_records": 40
+    },
+    {
+      "source_table": "shipments",
+      "error_code": "MISSING_REQUIRED",
+      "action": "NULL_FIELD",
+      "issue_count": 100,
+      "affected_records": 100
+    },
+    {
+      "source_table": "shipments",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 500,
+      "affected_records": 500
+    },
+    {
+      "source_table": "shipments",
+      "error_code": "OUT_OF_DOMAIN",
+      "action": "NULL_FIELD",
+      "issue_count": 300,
+      "affected_records": 300
+    },
+    {
+      "source_table": "shipments",
+      "error_code": "UNRESOLVED_REFERENCE",
+      "action": "NULL_FIELD",
+      "issue_count": 80,
+      "affected_records": 80
+    },
+    {
+      "source_table": "sort_tasks",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 200,
+      "affected_records": 200
+    },
+    {
+      "source_table": "sort_tasks",
+      "error_code": "MISSING_REQUIRED",
+      "action": "NULL_FIELD",
+      "issue_count": 120,
+      "affected_records": 120
+    },
+    {
+      "source_table": "sort_tasks",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 160,
+      "affected_records": 160
+    },
+    {
+      "source_table": "sort_tasks",
+      "error_code": "SORT_SHIFT",
+      "action": "FLAG_ONLY",
+      "issue_count": 247,
+      "affected_records": 247
+    },
+    {
+      "source_table": "transfer_tasks",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 100,
+      "affected_records": 100
+    },
+    {
+      "source_table": "transfer_tasks",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 180,
+      "affected_records": 180
+    },
+    {
+      "source_table": "transfer_tasks",
+      "error_code": "OUT_PRESENCE_UNKNOWN",
+      "action": "FLAG_ONLY",
+      "issue_count": 24,
+      "affected_records": 24
+    },
+    {
+      "source_table": "trip_stops",
+      "error_code": "EXACT_DUPLICATE",
+      "action": "DROP_DUPLICATE",
+      "issue_count": 120,
+      "affected_records": 120
+    },
+    {
+      "source_table": "trip_stops",
+      "error_code": "NORMALIZED",
+      "action": "NORMALIZE",
+      "issue_count": 300,
+      "affected_records": 300
+    }
+  ],
+  "record_summary": [
+    {
+      "source_table": "areas",
+      "records_with_any_issue": 3,
+      "records_with_invalid_data": 0
+    },
+    {
+      "source_table": "courier_trips",
+      "records_with_any_issue": 649,
+      "records_with_invalid_data": 299
+    },
+    {
+      "source_table": "delivery_tasks",
+      "records_with_any_issue": 835,
+      "records_with_invalid_data": 195
+    },
+    {
+      "source_table": "employee_shifts",
+      "records_with_any_issue": 220,
+      "records_with_invalid_data": 40
+    },
+    {
+      "source_table": "employees",
+      "records_with_any_issue": 5,
+      "records_with_invalid_data": 0
+    },
+    {
+      "source_table": "hub_events",
+      "records_with_any_issue": 2813,
+      "records_with_invalid_data": 113
+    },
+    {
+      "source_table": "pickup_tasks",
+      "records_with_any_issue": 620,
+      "records_with_invalid_data": 60
+    },
+    {
+      "source_table": "return_tasks",
+      "records_with_any_issue": 81,
+      "records_with_invalid_data": 1
+    },
+    {
+      "source_table": "services",
+      "records_with_any_issue": 1,
+      "records_with_invalid_data": 0
+    },
+    {
+      "source_table": "shipments",
+      "records_with_any_issue": 1200,
+      "records_with_invalid_data": 520
+    },
+    {
+      "source_table": "sort_tasks",
+      "records_with_any_issue": 607,
+      "records_with_invalid_data": 247
+    },
+    {
+      "source_table": "transfer_tasks",
+      "records_with_any_issue": 304,
+      "records_with_invalid_data": 24
+    },
+    {
+      "source_table": "trip_stops",
+      "records_with_any_issue": 420,
+      "records_with_invalid_data": 0
+    }
+  ],
+  "samples": {
+    "shipments.weight_kg": [
+      {
+        "error_code": "OUT_OF_DOMAIN",
+        "before_value": "0",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 449
+      },
+      {
+        "error_code": "OUT_OF_DOMAIN",
+        "before_value": "-2.05",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 476
+      },
+      {
+        "error_code": "OUT_OF_DOMAIN",
+        "before_value": "-1.93",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 977
+      },
+      {
+        "error_code": "OUT_OF_DOMAIN",
+        "before_value": "-1.09",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 1038
+      }
+    ],
+    "shipments.created_at": [
+      {
+        "error_code": "INVALID_TYPE",
+        "before_value": "2025-13-40 25:61:00",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 1356
+      },
+      {
+        "error_code": "INVALID_TYPE",
+        "before_value": "2025-13-40 25:61:00",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 1582
+      },
+      {
+        "error_code": "INVALID_TYPE",
+        "before_value": "2025-13-40 25:61:00",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 8434
+      },
+      {
+        "error_code": "INVALID_TYPE",
+        "before_value": "2025-13-40 25:61:00",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 18084
+      }
+    ],
+    "shipments.service_id": [
+      {
+        "error_code": "UNRESOLVED_REFERENCE",
+        "before_value": "UNKNOWN_SERVICE",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 8559
+      },
+      {
+        "error_code": "UNRESOLVED_REFERENCE",
+        "before_value": "UNKNOWN_SERVICE",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 9009
+      },
+      {
+        "error_code": "UNRESOLVED_REFERENCE",
+        "before_value": "UNKNOWN_SERVICE",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 11168
+      },
+      {
+        "error_code": "UNRESOLVED_REFERENCE",
+        "before_value": "UNKNOWN_SERVICE",
+        "after_value": null,
+        "field_status": "ERROR",
+        "_quality_status": "RETAINED_INVALID",
+        "_source_record_number": 11642
+      }
+    ],
+    "hub_events.event_at": [
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "02/01/2024 08:36:00",
+        "after_value": "2024-01-02 08:36:00",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 723
+      },
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "02/01/2024 10:04:00",
+        "after_value": "2024-01-02 10:04:00",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 1012
+      },
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "02/01/2024 11:28:00",
+        "after_value": "2024-01-02 11:28:00",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 1276
+      },
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "03/01/2024 08:27:00",
+        "after_value": "2024-01-03 08:27:00",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 1752
+      }
+    ],
+    "employee_shifts.actual_end_at": [],
+    "pickup_tasks.task_status": [
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "completed",
+        "after_value": "COMPLETED",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 2995
+      },
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "completed",
+        "after_value": "COMPLETED",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 4123
+      },
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "completed",
+        "after_value": "COMPLETED",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 5909
+      },
+      {
+        "error_code": "NORMALIZED",
+        "before_value": "completed",
+        "after_value": "COMPLETED",
+        "field_status": "VALID",
+        "_quality_status": "NORMALIZED",
+        "_source_record_number": 6146
+      }
+    ]
+  },
+  "future_ready_2026": {
+    "delivery_tasks": 33,
+    "return_tasks": 9,
+    "transfer_tasks": 5
+  },
+  "visit_types": [
+    {
+      "visit_type": "INITIAL",
+      "visits": 183301
+    },
+    {
+      "visit_type": "RETRY",
+      "visits": 20741
+    },
+    {
+      "visit_type": "RETURN_AT_ORIGIN",
+      "visits": 3751
+    },
+    {
+      "visit_type": "RETURN_STAGING",
+      "visits": 1146
+    },
+    {
+      "visit_type": "TRANSFER_IN",
+      "visits": 54812
+    }
+  ],
+  "shift_states": [
+    {
+      "shift_status": "ABSENT",
+      "shifts": 1034
+    },
+    {
+      "shift_status": "OFF",
+      "shifts": 5183
+    },
+    {
+      "shift_status": "WORKED",
+      "shifts": 30040
+    }
+  ],
+  "dbt_tests": {
+    "passed": 58,
+    "total": 58,
+    "path": "D:\\ExpressCourierDW\\logs\\t09\\20261130_092321_b6cee5e9\\test"
+  },
+  "SQL_acceptance": {
+    "status": "PASS",
+    "passed": 80,
+    "total": 80,
+    "checks": [
+      {
+        "name": "dbt_run_and_test_executed",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "16_official_sources_only",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "16_staging_models_only",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "no_oracle_transform_dependencies",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "requested_branch_preserved",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "entire_dataset_archive_unchanged_since_T08",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "models_never_resolve_active_independently",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_cities",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_hubs",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_areas",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_services",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_employees",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_employee_shifts",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_hub_daily_capacity",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_shipments",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_courier_trips",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_trip_stops",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_pickup_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_hub_events",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_sort_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_transfer_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_delivery_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "compiled_source_is_UUID_filtered_return_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "no_transform_in_progress",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "pipeline_binding_recorded_and_successful",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "publication_is_validated_run",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "official_active_snapshot_unchanged",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_cities",
+        "status": "PASS",
+        "detail": {
+          "raw": 2,
+          "retained": 2,
+          "duplicates_removed": 0,
+          "quarantined": 0,
+          "quality": {
+            "VALID": 2
+          }
+        }
+      },
+      {
+        "name": "unique_identity_cities",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_hubs",
+        "status": "PASS",
+        "detail": {
+          "raw": 4,
+          "retained": 4,
+          "duplicates_removed": 0,
+          "quarantined": 0,
+          "quality": {
+            "VALID": 4
+          }
+        }
+      },
+      {
+        "name": "unique_identity_hubs",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_areas",
+        "status": "PASS",
+        "detail": {
+          "raw": 12,
+          "retained": 12,
+          "duplicates_removed": 0,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 3,
+            "VALID": 9
+          }
+        }
+      },
+      {
+        "name": "unique_identity_areas",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_services",
+        "status": "PASS",
+        "detail": {
+          "raw": 3,
+          "retained": 3,
+          "duplicates_removed": 0,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 1,
+            "VALID": 2
+          }
+        }
+      },
+      {
+        "name": "unique_identity_services",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_employees",
+        "status": "PASS",
+        "detail": {
+          "raw": 56,
+          "retained": 56,
+          "duplicates_removed": 0,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 5,
+            "VALID": 51
+          }
+        }
+      },
+      {
+        "name": "unique_identity_employees",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_employee_shifts",
+        "status": "PASS",
+        "detail": {
+          "raw": 36257,
+          "retained": 36257,
+          "duplicates_removed": 0,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 180,
+            "VALID": 36037,
+            "RETAINED_INVALID": 40
+          }
+        }
+      },
+      {
+        "name": "unique_identity_employee_shifts",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_hub_daily_capacity",
+        "status": "PASS",
+        "detail": {
+          "raw": 2924,
+          "retained": 2924,
+          "duplicates_removed": 0,
+          "quarantined": 0,
+          "quality": {
+            "VALID": 2924
+          }
+        }
+      },
+      {
+        "name": "unique_identity_hub_daily_capacity",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_shipments",
+        "status": "PASS",
+        "detail": {
+          "raw": 183614,
+          "retained": 183434,
+          "duplicates_removed": 180,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 500,
+            "VALID": 182414,
+            "RETAINED_INVALID": 520
+          }
+        }
+      },
+      {
+        "name": "unique_identity_shipments",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_courier_trips",
+        "status": "PASS",
+        "detail": {
+          "raw": 119374,
+          "retained": 119294,
+          "duplicates_removed": 80,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 270,
+            "VALID": 118725,
+            "RETAINED_INVALID": 299
+          }
+        }
+      },
+      {
+        "name": "unique_identity_courier_trips",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_trip_stops",
+        "status": "PASS",
+        "detail": {
+          "raw": 243401,
+          "retained": 243281,
+          "duplicates_removed": 120,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 300,
+            "VALID": 242981
+          }
+        }
+      },
+      {
+        "name": "unique_identity_trip_stops",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_pickup_tasks",
+        "status": "PASS",
+        "detail": {
+          "raw": 183594,
+          "retained": 183434,
+          "duplicates_removed": 160,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 400,
+            "VALID": 182974,
+            "RETAINED_INVALID": 60
+          }
+        }
+      },
+      {
+        "name": "unique_identity_pickup_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_hub_events",
+        "status": "PASS",
+        "detail": {
+          "raw": 1002328,
+          "retained": 1000528,
+          "duplicates_removed": 1800,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 900,
+            "VALID": 999515,
+            "RETAINED_INVALID": 113
+          }
+        }
+      },
+      {
+        "name": "unique_identity_hub_events",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_sort_tasks",
+        "status": "PASS",
+        "detail": {
+          "raw": 238313,
+          "retained": 238113,
+          "duplicates_removed": 200,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 160,
+            "VALID": 237706,
+            "RETAINED_INVALID": 247
+          }
+        }
+      },
+      {
+        "name": "unique_identity_sort_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_transfer_tasks",
+        "status": "PASS",
+        "detail": {
+          "raw": 56079,
+          "retained": 55979,
+          "duplicates_removed": 100,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 180,
+            "VALID": 55775,
+            "RETAINED_INVALID": 24
+          }
+        }
+      },
+      {
+        "name": "unique_identity_transfer_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_delivery_tasks",
+        "status": "PASS",
+        "detail": {
+          "raw": 203177,
+          "retained": 202977,
+          "duplicates_removed": 200,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 440,
+            "VALID": 202342,
+            "RETAINED_INVALID": 195
+          }
+        }
+      },
+      {
+        "name": "unique_identity_delivery_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "reconcile_return_tasks",
+        "status": "PASS",
+        "detail": {
+          "raw": 3781,
+          "retained": 3751,
+          "duplicates_removed": 30,
+          "quarantined": 0,
+          "quality": {
+            "NORMALIZED": 50,
+            "VALID": 3700,
+            "RETAINED_INVALID": 1
+          }
+        }
+      },
+      {
+        "name": "unique_identity_return_tasks",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "raw_official_2272919",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "exact_2870_duplicates_removed",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "audit_unique_per_version",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "one_final_disposition_per_record",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "all_invalid_issues_have_impact_scope",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "invalid_fields_have_explicit_error_status",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "all_negative_zero_weights_null_and_retained",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "bad_created_at_not_repaired",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "bad_OUT_chronology_detected",
+        "status": "PASS",
+        "detail": 100
+      },
+      {
+        "name": "bad_OUT_not_open_inventory",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "47_future_ready_preserved",
+        "status": "PASS",
+        "detail": {
+          "delivery_tasks": 33,
+          "return_tasks": 9,
+          "transfer_tasks": 5
+        }
+      },
+      {
+        "name": "all_five_visit_branches_preserved",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "WORKED_OFF_ABSENT_preserved",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "773_mixed_transfer_trips_preserved",
+        "status": "PASS",
+        "detail": 773
+      },
+      {
+        "name": "no_hard_capacity_duplicate_parcel_stop_route_or_employee_overlap",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "capacity_below_T07_guard_limit",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "raw_values_and_metadata_checksum_unchanged",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "legacy_catalog_columns_keys_FKs_rowcounts_unchanged",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "no_Fact_Dim_Mart_created",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "all_Raw_fields_and_metadata_still_equal_official_CSV",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "baseline_files_preserved",
+        "status": "PASS",
+        "detail": null
+      }
+    ]
+  },
+  "snapshot_contract": {
+    "status": "PASS",
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "connections_per_phase": 4,
+    "before": [
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      },
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      },
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      },
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      }
+    ],
+    "during_pointer_switch": [
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      },
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      },
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      },
+      {
+        "cities": {
+          "n": 2,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hubs": {
+          "n": 4,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "areas": {
+          "n": 12,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "services": {
+          "n": 3,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employees": {
+          "n": 56,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "employee_shifts": {
+          "n": 36257,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_daily_capacity": {
+          "n": 2924,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "shipments": {
+          "n": 183614,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "courier_trips": {
+          "n": 119374,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "trip_stops": {
+          "n": 243401,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "pickup_tasks": {
+          "n": 183594,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "hub_events": {
+          "n": 1002328,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "sort_tasks": {
+          "n": 238313,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "transfer_tasks": {
+          "n": 56079,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "delivery_tasks": {
+          "n": 203177,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        },
+        "return_tasks": {
+          "n": 3781,
+          "versions": 1,
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C"
+        }
+      }
+    ],
+    "fixture_rows_excluded": 297,
+    "pointer_switch": "actual UPDATE in guarded transaction; rolled back; concurrent readers do not access pointer",
+    "all_16_sources_nonzero_without_session_context": true,
+    "active_restored": true
+  },
+  "scenario_checks": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "TRIP_SHIFT_30_tasks_bad_shift_are_ineligible",
+        "status": "PASS",
+        "detail": 30
+      },
+      {
+        "name": "TRIP_SHIFT_valid_shift_rate_is_not_hard_limit",
+        "status": "PASS",
+        "detail": 0
+      },
+      {
+        "name": "TRIP_SHIFT_operations_on_OFF_shift_flagged",
+        "status": "PASS",
+        "detail": 30
+      },
+      {
+        "name": "SORT_SHIFT_30_tasks_bad_shift_are_ineligible",
+        "status": "PASS",
+        "detail": 30
+      },
+      {
+        "name": "SORT_SHIFT_valid_shift_rate_is_not_hard_limit",
+        "status": "PASS",
+        "detail": 0
+      },
+      {
+        "name": "SORT_SHIFT_operations_on_OFF_shift_flagged",
+        "status": "PASS",
+        "detail": 30
+      },
+      {
+        "name": "warehouse_capacity_is_hard_including_missing_capacity",
+        "status": "PASS",
+        "detail": []
+      },
+      {
+        "name": "trip_capacity_is_hard_per_trip",
+        "status": "PASS",
+        "detail": []
+      },
+      {
+        "name": "stop_area_and_transfer_destination_match_trip_scenario",
+        "status": "PASS",
+        "detail": []
+      },
+      {
+        "name": "explicit_date_parse_independent_of_mdy",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "explicit_date_parse_independent_of_dmy",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "explicit_date_parse_independent_of_ymd",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "unbound_run_UUID_refused_by_actual_model_pre_hook",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "actual_model_guard_refuses_ExpressCourierDW",
+        "status": "PASS",
+        "detail": null
+      },
+      {
+        "name": "actual_model_guard_refuses_ExpressCourierDW_Demo",
+        "status": "PASS",
+        "detail": null
+      }
+    ],
+    "scope": "Actual production predicates and hooks, isolated CTE fixture SELECTs; no Fact/KPI implementation or SQL data writes."
+  },
+  "replay": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "same_snapshot_and_dataset_version",
+        "status": "PASS"
+      },
+      {
+        "name": "same_processing_version",
+        "status": "PASS"
+      },
+      {
+        "name": "all_16_staging_counts_and_quality_content_checksums_identical",
+        "status": "PASS"
+      },
+      {
+        "name": "audit_issue_count_and_content_checksum_identical",
+        "status": "PASS"
+      },
+      {
+        "name": "impact_scope_count_and_content_checksum_identical",
+        "status": "PASS"
+      },
+      {
+        "name": "quarantine_count_and_content_checksum_identical",
+        "status": "PASS"
+      },
+      {
+        "name": "history_ledger_keys_not_duplicated",
+        "status": "PASS"
+      },
+      {
+        "name": "Raw_content_and_metadata_unchanged_by_replay",
+        "status": "PASS"
+      }
+    ],
+    "first_run_id": "eccb6a26-9c6d-4a4d-b9a2-18190ebab51c",
+    "second_run_id": "b6cee5e9-0403-446f-8fa3-b11c1fdd70a3",
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+    "before_evidence": "D:\\ExpressCourierDW\\logs\\t09\\replay_before_eccb6a26-9c6d-4a4d-b9a2-18190ebab51c.json",
+    "before": {
+      "cities": {
+        "n": 2,
+        "content_checksum": 626020132
+      },
+      "hubs": {
+        "n": 4,
+        "content_checksum": 367352005
+      },
+      "areas": {
+        "n": 12,
+        "content_checksum": 1848914495
+      },
+      "services": {
+        "n": 3,
+        "content_checksum": -1322748792
+      },
+      "employees": {
+        "n": 56,
+        "content_checksum": 1822607756
+      },
+      "employee_shifts": {
+        "n": 36257,
+        "content_checksum": -1469294271
+      },
+      "hub_daily_capacity": {
+        "n": 2924,
+        "content_checksum": 2124893128
+      },
+      "shipments": {
+        "n": 183434,
+        "content_checksum": -113109695
+      },
+      "courier_trips": {
+        "n": 119294,
+        "content_checksum": 231124949
+      },
+      "trip_stops": {
+        "n": 243281,
+        "content_checksum": -1964157345
+      },
+      "pickup_tasks": {
+        "n": 183434,
+        "content_checksum": 909349567
+      },
+      "hub_events": {
+        "n": 1000528,
+        "content_checksum": -981202733
+      },
+      "sort_tasks": {
+        "n": 238113,
+        "content_checksum": -1756011645
+      },
+      "transfer_tasks": {
+        "n": 55979,
+        "content_checksum": 791207820
+      },
+      "delivery_tasks": {
+        "n": 202977,
+        "content_checksum": 103281781
+      },
+      "return_tasks": {
+        "n": 3751,
+        "content_checksum": 1333892427
+      },
+      "audit": {
+        "n": 8068,
+        "content_checksum": 1446425092
+      },
+      "impact": {
+        "n": 1809,
+        "content_checksum": 250476505
+      },
+      "quarantine": {
+        "n": 0,
+        "content_checksum": null
+      },
+      "ledger": [
+        {
+          "processing_version": "583be9b34c8f410ec2343d64cabc2ff6d10d1f5a9bfeaa5b6ebbaa77eabefc8d",
+          "n": 8067
+        },
+        {
+          "processing_version": "cabdfe23ada83d506229bf8b1771906a11a9f6eccc12e113a4761ed13a173130",
+          "n": 8068
+        },
+        {
+          "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+          "n": 8068
+        }
+      ]
+    },
+    "after": {
+      "cities": {
+        "n": 2,
+        "content_checksum": 626020132
+      },
+      "hubs": {
+        "n": 4,
+        "content_checksum": 367352005
+      },
+      "areas": {
+        "n": 12,
+        "content_checksum": 1848914495
+      },
+      "services": {
+        "n": 3,
+        "content_checksum": -1322748792
+      },
+      "employees": {
+        "n": 56,
+        "content_checksum": 1822607756
+      },
+      "employee_shifts": {
+        "n": 36257,
+        "content_checksum": -1469294271
+      },
+      "hub_daily_capacity": {
+        "n": 2924,
+        "content_checksum": 2124893128
+      },
+      "shipments": {
+        "n": 183434,
+        "content_checksum": -113109695
+      },
+      "courier_trips": {
+        "n": 119294,
+        "content_checksum": 231124949
+      },
+      "trip_stops": {
+        "n": 243281,
+        "content_checksum": -1964157345
+      },
+      "pickup_tasks": {
+        "n": 183434,
+        "content_checksum": 909349567
+      },
+      "hub_events": {
+        "n": 1000528,
+        "content_checksum": -981202733
+      },
+      "sort_tasks": {
+        "n": 238113,
+        "content_checksum": -1756011645
+      },
+      "transfer_tasks": {
+        "n": 55979,
+        "content_checksum": 791207820
+      },
+      "delivery_tasks": {
+        "n": 202977,
+        "content_checksum": 103281781
+      },
+      "return_tasks": {
+        "n": 3751,
+        "content_checksum": 1333892427
+      },
+      "audit": {
+        "n": 8068,
+        "content_checksum": 1446425092
+      },
+      "impact": {
+        "n": 1809,
+        "content_checksum": 250476505
+      },
+      "quarantine": {
+        "n": 0,
+        "content_checksum": null
+      },
+      "ledger": [
+        {
+          "processing_version": "583be9b34c8f410ec2343d64cabc2ff6d10d1f5a9bfeaa5b6ebbaa77eabefc8d",
+          "n": 8067
+        },
+        {
+          "processing_version": "cabdfe23ada83d506229bf8b1771906a11a9f6eccc12e113a4761ed13a173130",
+          "n": 8068
+        },
+        {
+          "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+          "n": 8068
+        }
+      ]
+    },
+    "comparison_scope": "Counts and SQL BINARY_CHECKSUM aggregates of all business columns, lineage and quality metadata; excludes run_id and audit timestamps. Unique constraints/tests also checked. Not a cryptographic proof of Staging byte equality."
+  },
+  "post_transform_oracle_evaluation": {
+    "status": "PASS",
+    "purpose": "independent detection evaluation only; no SQL or dataset writes",
+    "evaluated_at_utc": "2026-11-30T09:36:27.310346+00:00",
+    "evaluated_build": "D:\\ExpressCourierDW\\logs\\t09\\20261130_092321_b6cee5e9",
+    "total_injected_entries": 7299,
+    "scores": {
+      "ALT_DATE": {
+        "detected": 100,
+        "undetected": 0
+      },
+      "ALT_TIMESTAMP": {
+        "detected": 2020,
+        "undetected": 0
+      },
+      "BAD_CHRONOLOGY": {
+        "detected": 100,
+        "undetected": 0
+      },
+      "BAD_TIMESTAMP": {
+        "detected": 40,
+        "undetected": 0
+      },
+      "CASE_VARIANT": {
+        "detected": 463,
+        "undetected": 0
+      },
+      "DUPLICATE": {
+        "detected": 2870,
+        "undetected": 0
+      },
+      "MISSING": {
+        "detected": 520,
+        "undetected": 0
+      },
+      "NEGATIVE_WEIGHT": {
+        "detected": 200,
+        "undetected": 0
+      },
+      "UNKNOWN_KEY": {
+        "detected": 80,
+        "undetected": 0
+      },
+      "WHITESPACE": {
+        "detected": 806,
+        "undetected": 0
+      },
+      "ZERO_WEIGHT": {
+        "detected": 100,
+        "undetected": 0
+      }
+    },
+    "undetected": [],
+    "examples": [
+      {
+        "table": "areas",
+        "source_record_number": 3,
+        "injected_type": "WHITESPACE",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "areas",
+        "source_record_number": 4,
+        "injected_type": "WHITESPACE",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "areas",
+        "source_record_number": 5,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "services",
+        "source_record_number": 1,
+        "injected_type": "WHITESPACE",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employees",
+        "source_record_number": 13,
+        "injected_type": "WHITESPACE",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employees",
+        "source_record_number": 11,
+        "injected_type": "WHITESPACE",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employees",
+        "source_record_number": 5,
+        "injected_type": "WHITESPACE",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employees",
+        "source_record_number": 7,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employees",
+        "source_record_number": 18,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employee_shifts",
+        "source_record_number": 9196,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employee_shifts",
+        "source_record_number": 21121,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employee_shifts",
+        "source_record_number": 2506,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employee_shifts",
+        "source_record_number": 29761,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employee_shifts",
+        "source_record_number": 11466,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      },
+      {
+        "table": "employee_shifts",
+        "source_record_number": 6338,
+        "injected_type": "CASE_VARIANT",
+        "audit_codes": [
+          "NORMALIZED"
+        ]
+      }
+    ],
+    "note": "Issue counts differ from injected-entry counts because records can have multiple errors and relational impacts.",
+    "independent_reference_comparison": {
+      "cities": {
+        "clean_rows": 2,
+        "staging_rows_compared": 2,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "hubs": {
+        "clean_rows": 4,
+        "staging_rows_compared": 4,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "areas": {
+        "clean_rows": 12,
+        "staging_rows_compared": 12,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "services": {
+        "clean_rows": 3,
+        "staging_rows_compared": 3,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "employees": {
+        "clean_rows": 56,
+        "staging_rows_compared": 56,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "employee_shifts": {
+        "clean_rows": 36257,
+        "staging_rows_compared": 36257,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 40,
+        "null_error_cells": 40,
+        "unexpected_changes": 0,
+        "examples": [
+          {
+            "source_record_number": 618,
+            "field": "employee_id",
+            "clean_reference_value": "E00000002",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 2986,
+            "field": "employee_id",
+            "clean_reference_value": "E00000048",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 3082,
+            "field": "employee_id",
+            "clean_reference_value": "E00000002",
+            "staging_value": "None",
+            "quality": "ERROR"
+          }
+        ]
+      },
+      "hub_daily_capacity": {
+        "clean_rows": 2924,
+        "staging_rows_compared": 2924,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "shipments": {
+        "clean_rows": 183434,
+        "staging_rows_compared": 183434,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 520,
+        "null_error_cells": 520,
+        "unexpected_changes": 0,
+        "examples": [
+          {
+            "source_record_number": 194,
+            "field": "receiver_area_id",
+            "clean_reference_value": "HCM02-A1",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 449,
+            "field": "weight_kg",
+            "clean_reference_value": "0.93",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 476,
+            "field": "weight_kg",
+            "clean_reference_value": "2.05",
+            "staging_value": "None",
+            "quality": "ERROR"
+          }
+        ]
+      },
+      "courier_trips": {
+        "clean_rows": 119294,
+        "staging_rows_compared": 119294,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 80,
+        "null_error_cells": 80,
+        "unexpected_changes": 0,
+        "examples": [
+          {
+            "source_record_number": 1487,
+            "field": "employee_id",
+            "clean_reference_value": "E00000022",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 5409,
+            "field": "employee_id",
+            "clean_reference_value": "E00000050",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 6766,
+            "field": "employee_id",
+            "clean_reference_value": "E00000015",
+            "staging_value": "None",
+            "quality": "ERROR"
+          }
+        ]
+      },
+      "trip_stops": {
+        "clean_rows": 243281,
+        "staging_rows_compared": 243281,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "pickup_tasks": {
+        "clean_rows": 183434,
+        "staging_rows_compared": 183434,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 60,
+        "null_error_cells": 60,
+        "unexpected_changes": 0,
+        "examples": [
+          {
+            "source_record_number": 2894,
+            "field": "shipment_id",
+            "clean_reference_value": "SH00002924",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 10276,
+            "field": "shipment_id",
+            "clean_reference_value": "SH00010195",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 12001,
+            "field": "shipment_id",
+            "clean_reference_value": "SH00011899",
+            "staging_value": "None",
+            "quality": "ERROR"
+          }
+        ]
+      },
+      "hub_events": {
+        "clean_rows": 1000528,
+        "staging_rows_compared": 1000528,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 100,
+        "null_error_cells": 100,
+        "unexpected_changes": 0,
+        "examples": [
+          {
+            "source_record_number": 6147,
+            "field": "event_at",
+            "clean_reference_value": "2024-01-06 11:31:00",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 17636,
+            "field": "event_at",
+            "clean_reference_value": "2024-01-16 14:40:00",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 17708,
+            "field": "event_at",
+            "clean_reference_value": "2024-01-16 08:51:00",
+            "staging_value": "None",
+            "quality": "ERROR"
+          }
+        ]
+      },
+      "sort_tasks": {
+        "clean_rows": 238113,
+        "staging_rows_compared": 238113,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 120,
+        "null_error_cells": 120,
+        "unexpected_changes": 0,
+        "examples": [
+          {
+            "source_record_number": 2786,
+            "field": "employee_id",
+            "clean_reference_value": "E00000047",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 3770,
+            "field": "employee_id",
+            "clean_reference_value": "E00000018",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 4061,
+            "field": "employee_id",
+            "clean_reference_value": "E00000018",
+            "staging_value": "None",
+            "quality": "ERROR"
+          }
+        ]
+      },
+      "transfer_tasks": {
+        "clean_rows": 55979,
+        "staging_rows_compared": 55979,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      },
+      "delivery_tasks": {
+        "clean_rows": 202977,
+        "staging_rows_compared": 202977,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 120,
+        "null_error_cells": 120,
+        "unexpected_changes": 0,
+        "examples": [
+          {
+            "source_record_number": 575,
+            "field": "trip_id",
+            "clean_reference_value": "TR00000579",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 3673,
+            "field": "trip_id",
+            "clean_reference_value": "TR00002639",
+            "staging_value": "None",
+            "quality": "ERROR"
+          },
+          {
+            "source_record_number": 7790,
+            "field": "trip_id",
+            "clean_reference_value": "TR00005264",
+            "staging_value": "None",
+            "quality": "ERROR"
+          }
+        ]
+      },
+      "return_tasks": {
+        "clean_rows": 3751,
+        "staging_rows_compared": 3751,
+        "missing_clean_ordinals": 0,
+        "differing_cells": 0,
+        "null_error_cells": 0,
+        "unexpected_changes": 0,
+        "examples": []
+      }
+    }
+  },
+  "static_verification": {
+    "status": "PASS",
+    "generated_files_identical": 114,
+    "files": [
+      "models/_sources.yml",
+      "models/normalize/nrm_cities.sql",
+      "models/quality/dq_cities.sql",
+      "models/staging/stg_cities.sql",
+      "models/normalize/nrm_hubs.sql",
+      "models/quality/dq_hubs.sql",
+      "models/staging/stg_hubs.sql",
+      "models/normalize/nrm_areas.sql",
+      "models/quality/dq_areas.sql",
+      "models/staging/stg_areas.sql",
+      "models/normalize/nrm_services.sql",
+      "models/quality/dq_services.sql",
+      "models/staging/stg_services.sql",
+      "models/normalize/nrm_employees.sql",
+      "models/quality/dq_employees.sql",
+      "models/staging/stg_employees.sql",
+      "models/normalize/nrm_employee_shifts.sql",
+      "models/quality/dq_employee_shifts.sql",
+      "models/staging/stg_employee_shifts.sql",
+      "models/normalize/nrm_hub_daily_capacity.sql",
+      "models/quality/dq_hub_daily_capacity.sql",
+      "models/staging/stg_hub_daily_capacity.sql",
+      "models/normalize/nrm_shipments.sql",
+      "models/quality/dq_shipments.sql",
+      "models/staging/stg_shipments.sql",
+      "models/normalize/nrm_courier_trips.sql",
+      "models/quality/dq_courier_trips.sql",
+      "models/staging/stg_courier_trips.sql",
+      "models/normalize/nrm_trip_stops.sql",
+      "models/quality/dq_trip_stops.sql",
+      "models/staging/stg_trip_stops.sql",
+      "models/normalize/nrm_pickup_tasks.sql",
+      "models/quality/dq_pickup_tasks.sql",
+      "models/staging/stg_pickup_tasks.sql",
+      "models/normalize/nrm_hub_events.sql",
+      "models/quality/dq_hub_events.sql",
+      "models/staging/stg_hub_events.sql",
+      "models/normalize/nrm_sort_tasks.sql",
+      "models/quality/dq_sort_tasks.sql",
+      "models/staging/stg_sort_tasks.sql",
+      "models/normalize/nrm_transfer_tasks.sql",
+      "models/quality/dq_transfer_tasks.sql",
+      "models/staging/stg_transfer_tasks.sql",
+      "models/normalize/nrm_delivery_tasks.sql",
+      "models/quality/dq_delivery_tasks.sql",
+      "models/staging/stg_delivery_tasks.sql",
+      "models/normalize/nrm_return_tasks.sql",
+      "models/quality/dq_return_tasks.sql",
+      "models/staging/stg_return_tasks.sql",
+      "models/quality/dq_visit_context.sql",
+      "models/quality/dq_task_links.sql",
+      "models/quality/dq_activity_context.sql",
+      "models/quality/dq_business.sql",
+      "models/audit/dq_issue.sql",
+      "models/audit/rejected_rows.sql",
+      "models/audit/dq_impact.sql",
+      "tests/t09_grain_cities.sql",
+      "tests/t09_reconcile_cities.sql",
+      "tests/t09_snapshot_cities.sql",
+      "tests/t09_grain_hubs.sql",
+      "tests/t09_reconcile_hubs.sql",
+      "tests/t09_snapshot_hubs.sql",
+      "tests/t09_grain_areas.sql",
+      "tests/t09_reconcile_areas.sql",
+      "tests/t09_snapshot_areas.sql",
+      "tests/t09_grain_services.sql",
+      "tests/t09_reconcile_services.sql",
+      "tests/t09_snapshot_services.sql",
+      "tests/t09_grain_employees.sql",
+      "tests/t09_reconcile_employees.sql",
+      "tests/t09_snapshot_employees.sql",
+      "tests/t09_grain_employee_shifts.sql",
+      "tests/t09_reconcile_employee_shifts.sql",
+      "tests/t09_snapshot_employee_shifts.sql",
+      "tests/t09_grain_hub_daily_capacity.sql",
+      "tests/t09_reconcile_hub_daily_capacity.sql",
+      "tests/t09_snapshot_hub_daily_capacity.sql",
+      "tests/t09_grain_shipments.sql",
+      "tests/t09_reconcile_shipments.sql",
+      "tests/t09_snapshot_shipments.sql",
+      "tests/t09_grain_courier_trips.sql",
+      "tests/t09_reconcile_courier_trips.sql",
+      "tests/t09_snapshot_courier_trips.sql",
+      "tests/t09_grain_trip_stops.sql",
+      "tests/t09_reconcile_trip_stops.sql",
+      "tests/t09_snapshot_trip_stops.sql",
+      "tests/t09_grain_pickup_tasks.sql",
+      "tests/t09_reconcile_pickup_tasks.sql",
+      "tests/t09_snapshot_pickup_tasks.sql",
+      "tests/t09_grain_hub_events.sql",
+      "tests/t09_reconcile_hub_events.sql",
+      "tests/t09_snapshot_hub_events.sql",
+      "tests/t09_grain_sort_tasks.sql",
+      "tests/t09_reconcile_sort_tasks.sql",
+      "tests/t09_snapshot_sort_tasks.sql",
+      "tests/t09_grain_transfer_tasks.sql",
+      "tests/t09_reconcile_transfer_tasks.sql",
+      "tests/t09_snapshot_transfer_tasks.sql",
+      "tests/t09_grain_delivery_tasks.sql",
+      "tests/t09_reconcile_delivery_tasks.sql",
+      "tests/t09_snapshot_delivery_tasks.sql",
+      "tests/t09_grain_return_tasks.sql",
+      "tests/t09_reconcile_return_tasks.sql",
+      "tests/t09_snapshot_return_tasks.sql",
+      "tests/t09_types.sql",
+      "tests/t09_audit_unique.sql",
+      "tests/t09_disposition_unique.sql",
+      "tests/t09_safe_fields.sql",
+      "tests/t09_null_semantics.sql",
+      "tests/t09_future_ready.sql",
+      "tests/t09_explicit_date_formats.sql",
+      "tests/t09_conflict_fixture.sql",
+      "tests/t09_area_name_unicode.sql",
+      "tests/t09_impact_scope.sql"
+    ],
+    "python_AST": "PASS"
+  },
+  "impact_compile_probe": {
+    "status": "PASS",
+    "output_columns": [
+      "source_table",
+      "_snapshot_id",
+      "_raw_row_id",
+      "error_code",
+      "field_name",
+      "affected_questions",
+      "scope_hub_id",
+      "shipment_id",
+      "visit_id",
+      "trip_id",
+      "shift_id",
+      "scope_from_local",
+      "scope_to_exclusive_local",
+      "business_state",
+      "impact_state",
+      "geographic_scope",
+      "processing_version",
+      "run_id"
+    ],
+    "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_091223_8b6f85b0",
+    "rows_returned": 0
+  },
+  "archive_sha256": "943ba6d3714cbedcf7af12056462723fb0db3c5b67ef2e4e950f9be51ef0ae4b",
+  "head": "ea4276e440d91450c276ae4ff42e771493ec3fcb",
+  "standalone_reconciliation_results": {
+    "status": "PASS",
+    "sql_sha256": "d7e34b84d196ec483a2d305a043e77e393aeae4b2b0b19591d13dc8325822fdc",
+    "result_sets": [
+      [
+        {
+          "source_table": "cities",
+          "raw_rows": 2,
+          "retained_rows": 2,
+          "duplicates_removed": 0,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "hubs",
+          "raw_rows": 4,
+          "retained_rows": 4,
+          "duplicates_removed": 0,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "areas",
+          "raw_rows": 12,
+          "retained_rows": 12,
+          "duplicates_removed": 0,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "services",
+          "raw_rows": 3,
+          "retained_rows": 3,
+          "duplicates_removed": 0,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "employees",
+          "raw_rows": 56,
+          "retained_rows": 56,
+          "duplicates_removed": 0,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "employee_shifts",
+          "raw_rows": 36257,
+          "retained_rows": 36257,
+          "duplicates_removed": 0,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "hub_daily_capacity",
+          "raw_rows": 2924,
+          "retained_rows": 2924,
+          "duplicates_removed": 0,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "shipments",
+          "raw_rows": 183614,
+          "retained_rows": 183434,
+          "duplicates_removed": 180,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "courier_trips",
+          "raw_rows": 119374,
+          "retained_rows": 119294,
+          "duplicates_removed": 80,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "trip_stops",
+          "raw_rows": 243401,
+          "retained_rows": 243281,
+          "duplicates_removed": 120,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "pickup_tasks",
+          "raw_rows": 183594,
+          "retained_rows": 183434,
+          "duplicates_removed": 160,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "hub_events",
+          "raw_rows": 1002328,
+          "retained_rows": 1000528,
+          "duplicates_removed": 1800,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "sort_tasks",
+          "raw_rows": 238313,
+          "retained_rows": 238113,
+          "duplicates_removed": 200,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "transfer_tasks",
+          "raw_rows": 56079,
+          "retained_rows": 55979,
+          "duplicates_removed": 100,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "delivery_tasks",
+          "raw_rows": 203177,
+          "retained_rows": 202977,
+          "duplicates_removed": 200,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        },
+        {
+          "source_table": "return_tasks",
+          "raw_rows": 3781,
+          "retained_rows": 3751,
+          "duplicates_removed": 30,
+          "quarantined_rows": 0,
+          "reconciliation_difference": 0
+        }
+      ],
+      [
+        {
+          "source_table": "areas",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 3,
+          "affected_records": 3
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 80,
+          "affected_records": 80
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "MISSING_REQUIRED",
+          "action": "NULL_FIELD",
+          "issue_count": 80,
+          "affected_records": 80
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 270,
+          "affected_records": 270
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_LOAD_UNKNOWN",
+          "action": "FLAG_ONLY",
+          "issue_count": 9,
+          "affected_records": 9
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_PARCEL_IDENTITY_UNKNOWN",
+          "action": "FLAG_ONLY",
+          "issue_count": 60,
+          "affected_records": 60
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_SHIFT",
+          "action": "FLAG_ONLY",
+          "issue_count": 230,
+          "affected_records": 230
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 200,
+          "affected_records": 200
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "action": "NULL_FIELD",
+          "issue_count": 120,
+          "affected_records": 120
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 440,
+          "affected_records": 440
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "action": "FLAG_ONLY",
+          "issue_count": 75,
+          "affected_records": 75
+        },
+        {
+          "source_table": "employee_shifts",
+          "error_code": "MISSING_REQUIRED",
+          "action": "NULL_FIELD",
+          "issue_count": 40,
+          "affected_records": 40
+        },
+        {
+          "source_table": "employee_shifts",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 180,
+          "affected_records": 180
+        },
+        {
+          "source_table": "employees",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 5,
+          "affected_records": 5
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 1800,
+          "affected_records": 1800
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 900,
+          "affected_records": 900
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUT_DEPARTURE_MISMATCH",
+          "action": "NULL_FIELD",
+          "issue_count": 100,
+          "affected_records": 100
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUTSIDE_OBSERVATION",
+          "action": "NULL_FIELD",
+          "issue_count": 10,
+          "affected_records": 10
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "REENTRY_EVIDENCE_UNKNOWN",
+          "action": "FLAG_ONLY",
+          "issue_count": 13,
+          "affected_records": 13
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "VISIT_CHRONOLOGY",
+          "action": "NULL_FIELD",
+          "issue_count": 100,
+          "affected_records": 100
+        },
+        {
+          "source_table": "pickup_tasks",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 160,
+          "affected_records": 160
+        },
+        {
+          "source_table": "pickup_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "action": "NULL_FIELD",
+          "issue_count": 60,
+          "affected_records": 60
+        },
+        {
+          "source_table": "pickup_tasks",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 400,
+          "affected_records": 400
+        },
+        {
+          "source_table": "return_tasks",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 30,
+          "affected_records": 30
+        },
+        {
+          "source_table": "return_tasks",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 50,
+          "affected_records": 50
+        },
+        {
+          "source_table": "return_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "action": "FLAG_ONLY",
+          "issue_count": 1,
+          "affected_records": 1
+        },
+        {
+          "source_table": "services",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 1,
+          "affected_records": 1
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 180,
+          "affected_records": 180
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "INVALID_TYPE",
+          "action": "NULL_FIELD",
+          "issue_count": 40,
+          "affected_records": 40
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "MISSING_REQUIRED",
+          "action": "NULL_FIELD",
+          "issue_count": 100,
+          "affected_records": 100
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 500,
+          "affected_records": 500
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "OUT_OF_DOMAIN",
+          "action": "NULL_FIELD",
+          "issue_count": 300,
+          "affected_records": 300
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "UNRESOLVED_REFERENCE",
+          "action": "NULL_FIELD",
+          "issue_count": 80,
+          "affected_records": 80
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 200,
+          "affected_records": 200
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "action": "NULL_FIELD",
+          "issue_count": 120,
+          "affected_records": 120
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 160,
+          "affected_records": 160
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "SORT_SHIFT",
+          "action": "FLAG_ONLY",
+          "issue_count": 247,
+          "affected_records": 247
+        },
+        {
+          "source_table": "transfer_tasks",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 100,
+          "affected_records": 100
+        },
+        {
+          "source_table": "transfer_tasks",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 180,
+          "affected_records": 180
+        },
+        {
+          "source_table": "transfer_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "action": "FLAG_ONLY",
+          "issue_count": 24,
+          "affected_records": 24
+        },
+        {
+          "source_table": "trip_stops",
+          "error_code": "EXACT_DUPLICATE",
+          "action": "DROP_DUPLICATE",
+          "issue_count": 120,
+          "affected_records": 120
+        },
+        {
+          "source_table": "trip_stops",
+          "error_code": "NORMALIZED",
+          "action": "NORMALIZE",
+          "issue_count": 300,
+          "affected_records": 300
+        }
+      ],
+      [
+        {
+          "run_id": "B6CEE5E9-0403-446F-8FA3-B11C1FDD70A3",
+          "snapshot_id": "D716C330-A16D-407B-BBBF-235A369A0A8C",
+          "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+          "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+          "status": "SUCCESS",
+          "started_at_utc": "2026-11-30 09:23:22.014000",
+          "finished_at_utc": "2026-11-30 09:32:05.648000",
+          "elapsed_seconds": "523.624",
+          "evidence_path": "D:\\ExpressCourierDW\\logs\\t09\\20261130_092321_b6cee5e9",
+          "error_message": null
+        }
+      ],
+      [
+        {
+          "source_table": "courier_trips",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 21
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 19
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 17
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 23
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_LOAD_UNKNOWN",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 3
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_LOAD_UNKNOWN",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 4
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_LOAD_UNKNOWN",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 1
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_LOAD_UNKNOWN",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 1
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_PARCEL_IDENTITY_UNKNOWN",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 11
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_PARCEL_IDENTITY_UNKNOWN",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 27
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_PARCEL_IDENTITY_UNKNOWN",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 9
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_PARCEL_IDENTITY_UNKNOWN",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 13
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_SHIFT",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 59
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_SHIFT",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 64
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_SHIFT",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 51
+        },
+        {
+          "source_table": "courier_trips",
+          "error_code": "TRIP_SHIFT",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 56
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 31
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 35
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 27
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 27
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 27
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 13
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 18
+        },
+        {
+          "source_table": "delivery_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 17
+        },
+        {
+          "source_table": "employee_shifts",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 9
+        },
+        {
+          "source_table": "employee_shifts",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 12
+        },
+        {
+          "source_table": "employee_shifts",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 10
+        },
+        {
+          "source_table": "employee_shifts",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 9
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUT_DEPARTURE_MISMATCH",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 33
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUT_DEPARTURE_MISMATCH",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 23
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUT_DEPARTURE_MISMATCH",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 23
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUT_DEPARTURE_MISMATCH",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 21
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUTSIDE_OBSERVATION",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 4
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUTSIDE_OBSERVATION",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 1
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUTSIDE_OBSERVATION",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 4
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "OUTSIDE_OBSERVATION",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 1
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "REENTRY_EVIDENCE_UNKNOWN",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 2
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "REENTRY_EVIDENCE_UNKNOWN",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 5
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "REENTRY_EVIDENCE_UNKNOWN",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 4
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "REENTRY_EVIDENCE_UNKNOWN",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 2
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "VISIT_CHRONOLOGY",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 33
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "VISIT_CHRONOLOGY",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 23
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "VISIT_CHRONOLOGY",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 23
+        },
+        {
+          "source_table": "hub_events",
+          "error_code": "VISIT_CHRONOLOGY",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 21
+        },
+        {
+          "source_table": "pickup_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 11
+        },
+        {
+          "source_table": "pickup_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 27
+        },
+        {
+          "source_table": "pickup_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 9
+        },
+        {
+          "source_table": "pickup_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 13
+        },
+        {
+          "source_table": "return_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 1
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "INVALID_TYPE",
+          "scope_hub_id": null,
+          "geographic_scope": "ALL_POSSIBLE_HUBS",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 40
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 24
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 34
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 17
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 25
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "OUT_OF_DOMAIN",
+          "scope_hub_id": null,
+          "geographic_scope": "ALL_POSSIBLE_HUBS",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 300
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "UNRESOLVED_REFERENCE",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 22
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "UNRESOLVED_REFERENCE",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 22
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "UNRESOLVED_REFERENCE",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 17
+        },
+        {
+          "source_table": "shipments",
+          "error_code": "UNRESOLVED_REFERENCE",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 19
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 29
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 38
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 28
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "MISSING_REQUIRED",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 25
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "SORT_SHIFT",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 29
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "SORT_SHIFT",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 165
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "SORT_SHIFT",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 28
+        },
+        {
+          "source_table": "sort_tasks",
+          "error_code": "SORT_SHIFT",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "METRIC_SPECIFIC_UNKNOWN",
+          "impact_rows": 25
+        },
+        {
+          "source_table": "transfer_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HCM01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 5
+        },
+        {
+          "source_table": "transfer_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HCM02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 10
+        },
+        {
+          "source_table": "transfer_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HN01",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 5
+        },
+        {
+          "source_table": "transfer_tasks",
+          "error_code": "OUT_PRESENCE_UNKNOWN",
+          "scope_hub_id": "HN02",
+          "geographic_scope": "KNOWN_HUB",
+          "impact_state": "UNKNOWN_PRESENCE",
+          "impact_rows": 4
+        }
+      ]
+    ]
+  },
+  "initial_oracle_evaluation_observation": {
+    "status": "PARTIAL",
+    "provenance": "Observed executed command console in this session; original latest-only evaluator JSON was overwritten. This is an observation record, not a byte-for-byte copy of the earlier JSON.",
+    "evaluated_build": "logs/t09/20261130_084823_2e91efe6",
+    "total_entries": 7299,
+    "detected": 4428,
+    "undetected_duplicate_entries": 2870,
+    "undetected_case_variant_entries": 1,
+    "findings": [
+      "Duplicate journal ordinal identifies the original row; actual appended duplicate had already been removed and audited. Evaluation corrected to match the raw payload hash group.",
+      "One area display name needed a generic Unicode word-initial capitalization rule. Full dbt rebuilt after adding it; no oracle value was used as a repair lookup."
+    ],
+    "subsequent_check": "Later independent evaluation reported PASS 7299/7299; full reference comparison follows final replay."
+  },
+  "raw_verification_setup_first_attempt": {
+    "status": "FAIL",
+    "evidence": "logs/t09/acceptance_raw_helper_first_attempt.json",
+    "reason": "Verifier FileInfo.content_sha was initially unset; initialized from the original T08 verified source_content_sha256 and reran full acceptance. No Transform/Raw repair was performed."
+  },
+  "irrecoverable_cells_compared_to_clean": 1040,
+  "unexpected_reference_changes": 0,
+  "raw_full_verification": {
+    "cities": {
+      "rows": 2,
+      "stored_content_sha256": "288ae50c9b8fb35e3791c5d793171b693e8a59a3d63d54bef6f332188b32b504",
+      "verify_seconds": 0.006222300000445102,
+      "exact_fields_equal": true
+    },
+    "hubs": {
+      "rows": 4,
+      "stored_content_sha256": "0a11a0bcda86e34a17bd607fe4176ad7130e9cacf06091b937279eb6fa6c6dd3",
+      "verify_seconds": 0.005575600000156555,
+      "exact_fields_equal": true
+    },
+    "areas": {
+      "rows": 12,
+      "stored_content_sha256": "b8d36303c23aaa21dd13779632636a7f74eabcd68dd5fc910cda3cf0cf19ef0e",
+      "verify_seconds": 0.005294300000969088,
+      "exact_fields_equal": true
+    },
+    "services": {
+      "rows": 3,
+      "stored_content_sha256": "64ae89312b2f2e91ec2522e69df6416a5e74f698bd9c10c1a3735fa082a17843",
+      "verify_seconds": 0.005021599999963655,
+      "exact_fields_equal": true
+    },
+    "employees": {
+      "rows": 56,
+      "stored_content_sha256": "3940afb6ce16033195224b52e41cbb5f5a0b0dfe8637c3d9273c87bac9883d42",
+      "verify_seconds": 0.0067644999999174615,
+      "exact_fields_equal": true
+    },
+    "employee_shifts": {
+      "rows": 36257,
+      "stored_content_sha256": "70c64dbc3534f1f55f8bc15f6204adce48df297c5ba2996903b43600ae358724",
+      "verify_seconds": 1.3682379999991099,
+      "exact_fields_equal": true
+    },
+    "hub_daily_capacity": {
+      "rows": 2924,
+      "stored_content_sha256": "4ff2f7409fea9bdd74212629de6546ae0c7c41f5215fcf7cbf226b0b2b043150",
+      "verify_seconds": 0.0685856000000058,
+      "exact_fields_equal": true
+    },
+    "shipments": {
+      "rows": 183614,
+      "stored_content_sha256": "39cb377890b2e0670b195ab043dd7f6f8eb24dec35b2d4a6a7193c10bddd5ecf",
+      "verify_seconds": 7.485516899998402,
+      "exact_fields_equal": true
+    },
+    "courier_trips": {
+      "rows": 119374,
+      "stored_content_sha256": "fc1e204f601ca2ca2cc0a583a66db3940f20f8b1f1ffe119fe3e5a2750803078",
+      "verify_seconds": 4.167203999999401,
+      "exact_fields_equal": true
+    },
+    "trip_stops": {
+      "rows": 243401,
+      "stored_content_sha256": "92358c019f2aa756e85d924c922f1ca36e3b1d9521be939e7ff55b3ef502545a",
+      "verify_seconds": 7.868785299999217,
+      "exact_fields_equal": true
+    },
+    "pickup_tasks": {
+      "rows": 183594,
+      "stored_content_sha256": "0de51c80774423f6063057d33f6e4cb09d3d8957aff33866ba116f83a13b981e",
+      "verify_seconds": 6.55246839999927,
+      "exact_fields_equal": true
+    },
+    "hub_events": {
+      "rows": 1002328,
+      "stored_content_sha256": "6f708b13e1f778a39d2db7170d265bd95efe4e457b3d863e3ccc343032fbff55",
+      "verify_seconds": 32.683455599999434,
+      "exact_fields_equal": true
+    },
+    "sort_tasks": {
+      "rows": 238313,
+      "stored_content_sha256": "8a7eddd39efcad78d68a262ef6c80745a839c9328306c28d7616fb96b8d27377",
+      "verify_seconds": 8.677771000000575,
+      "exact_fields_equal": true
+    },
+    "transfer_tasks": {
+      "rows": 56079,
+      "stored_content_sha256": "7da068258c701bd5a01a87a4f9a26b042a0f7cc75e06ecf0ff5c7ef7478a1d90",
+      "verify_seconds": 2.6106701999997313,
+      "exact_fields_equal": true
+    },
+    "delivery_tasks": {
+      "rows": 203177,
+      "stored_content_sha256": "d8d9716a06e55d85208a9ed57c77b1505acf2ab1e9609c3557d2c2ef5adafade",
+      "verify_seconds": 9.202971499998966,
+      "exact_fields_equal": true
+    },
+    "return_tasks": {
+      "rows": 3781,
+      "stored_content_sha256": "1981a31df11287a54ecd3ac33448609abe105c72da8ab5d34a001d53eebdd42b",
+      "verify_seconds": 0.16063079999912588,
+      "exact_fields_equal": true
+    }
+  },
+  "capacity_final": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 4352.0,
+    "data_used_mib": 3252.6875,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 167.03964233398438,
+    "log_allocated_mib": 1983.9921875,
+    "log_used_mib": 4.7646484375,
+    "log_used_percent": 0.24015459418296814,
+    "log_file_allocated_mib": 1984.0
+  },
+  "storage_by_schema": [
+    {
+      "schema_name": "audit",
+      "used_mib": "14.078125"
+    },
+    {
+      "schema_name": "quarantine",
+      "used_mib": "0.054687"
+    },
+    {
+      "schema_name": "raw",
+      "used_mib": "813.609375"
+    },
+    {
+      "schema_name": "stg",
+      "used_mib": "1031.750000"
+    },
+    {
+      "schema_name": "sys",
+      "used_mib": "17.539062"
+    },
+    {
+      "schema_name": "transform",
+      "used_mib": "1361.921875"
+    }
+  ],
+  "capacity_peak_observed": {
+    "data_used_mib": 4338.75,
+    "data_allocated_mib": 4352.0,
+    "log_used_mib": 192.2138671875,
+    "log_allocated_mib": 1983.9921875
+  },
+  "capacity_sampling": "nominal 2 seconds; highest observed samples, not an absolute instantaneous peak",
+  "attempts": [
+    {
+      "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_083637_b54852e3",
+      "run_id": "b54852e3-1f95-4c47-a3e8-5ee71b14eaff",
+      "status": "FAILED",
+      "processing_version": "a18734ba3b93c8857b0e44e3982661e7f5e9a6a75c304a6e6e53da98b95f2af6",
+      "elapsed_seconds": 24.206,
+      "actions": [
+        {
+          "action": "run",
+          "exit_code": 1,
+          "elapsed_seconds": 24.154,
+          "passed_resources": 1
+        }
+      ]
+    },
+    {
+      "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_083747_4371ddbc",
+      "run_id": "4371ddbc-2021-4691-92f3-0a967412a149",
+      "status": "FAILED",
+      "processing_version": "b402f9086389432ebef916ab22aa7b0734ee97e378dadf97f7b5dd4c4b7c515e",
+      "elapsed_seconds": 593.759,
+      "actions": [
+        {
+          "action": "run",
+          "exit_code": 0,
+          "elapsed_seconds": 555.422,
+          "passed_resources": 55
+        },
+        {
+          "action": "test",
+          "exit_code": 1,
+          "elapsed_seconds": 38.132,
+          "passed_resources": 56
+        }
+      ]
+    },
+    {
+      "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_084823_2e91efe6",
+      "run_id": "2e91efe6-51dd-43cf-b105-be6a9fba7fd8",
+      "status": "SUCCESS",
+      "processing_version": "583be9b34c8f410ec2343d64cabc2ff6d10d1f5a9bfeaa5b6ebbaa77eabefc8d",
+      "elapsed_seconds": 592.486,
+      "actions": [
+        {
+          "action": "run",
+          "exit_code": 0,
+          "elapsed_seconds": 558.008,
+          "passed_resources": 56
+        },
+        {
+          "action": "test",
+          "exit_code": 0,
+          "elapsed_seconds": 34.107,
+          "passed_resources": 57
+        }
+      ]
+    },
+    {
+      "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_090106_cf11b210",
+      "run_id": "cf11b210-535e-468c-8e97-7145f6246c35",
+      "status": "SUCCESS",
+      "processing_version": "cabdfe23ada83d506229bf8b1771906a11a9f6eccc12e113a4761ed13a173130",
+      "elapsed_seconds": 602.81,
+      "actions": [
+        {
+          "action": "run",
+          "exit_code": 0,
+          "elapsed_seconds": 559.503,
+          "passed_resources": 56
+        },
+        {
+          "action": "test",
+          "exit_code": 0,
+          "elapsed_seconds": 42.4,
+          "passed_resources": 58
+        }
+      ]
+    },
+    {
+      "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_091223_8b6f85b0",
+      "run_id": "8b6f85b0-2b9f-49f3-9eb9-ba4e67c751ec",
+      "status": "SUCCESS",
+      "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+      "elapsed_seconds": 28.205,
+      "actions": [
+        {
+          "action": "compile",
+          "exit_code": 0,
+          "elapsed_seconds": 28.101,
+          "passed_resources": 114
+        }
+      ]
+    },
+    {
+      "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_091308_eccb6a26",
+      "run_id": "eccb6a26-9c6d-4a4d-b9a2-18190ebab51c",
+      "status": "SUCCESS",
+      "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+      "elapsed_seconds": 542.539,
+      "actions": [
+        {
+          "action": "run",
+          "exit_code": 0,
+          "elapsed_seconds": 503.426,
+          "passed_resources": 56
+        },
+        {
+          "action": "test",
+          "exit_code": 0,
+          "elapsed_seconds": 38.091,
+          "passed_resources": 59
+        }
+      ]
+    },
+    {
+      "evidence": "D:\\ExpressCourierDW\\logs\\t09\\20261130_092321_b6cee5e9",
+      "run_id": "b6cee5e9-0403-446f-8fa3-b11c1fdd70a3",
+      "status": "SUCCESS",
+      "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+      "elapsed_seconds": 523.624,
+      "actions": [
+        {
+          "action": "run",
+          "exit_code": 0,
+          "elapsed_seconds": 482.925,
+          "passed_resources": 56
+        },
+        {
+          "action": "test",
+          "exit_code": 0,
+          "elapsed_seconds": 40.113,
+          "passed_resources": 59
+        }
+      ]
+    }
+  ],
+  "files_created": [
+    "dbt/v3_1/macros/snapshot.sql",
+    "dbt/v3_1/models/_sources.yml",
+    "dbt/v3_1/models/audit/dq_impact.sql",
+    "dbt/v3_1/models/audit/dq_issue.sql",
+    "dbt/v3_1/models/audit/rejected_rows.sql",
+    "dbt/v3_1/models/normalize/nrm_areas.sql",
+    "dbt/v3_1/models/normalize/nrm_cities.sql",
+    "dbt/v3_1/models/normalize/nrm_courier_trips.sql",
+    "dbt/v3_1/models/normalize/nrm_delivery_tasks.sql",
+    "dbt/v3_1/models/normalize/nrm_employee_shifts.sql",
+    "dbt/v3_1/models/normalize/nrm_employees.sql",
+    "dbt/v3_1/models/normalize/nrm_hub_daily_capacity.sql",
+    "dbt/v3_1/models/normalize/nrm_hub_events.sql",
+    "dbt/v3_1/models/normalize/nrm_hubs.sql",
+    "dbt/v3_1/models/normalize/nrm_pickup_tasks.sql",
+    "dbt/v3_1/models/normalize/nrm_return_tasks.sql",
+    "dbt/v3_1/models/normalize/nrm_services.sql",
+    "dbt/v3_1/models/normalize/nrm_shipments.sql",
+    "dbt/v3_1/models/normalize/nrm_sort_tasks.sql",
+    "dbt/v3_1/models/normalize/nrm_transfer_tasks.sql",
+    "dbt/v3_1/models/normalize/nrm_trip_stops.sql",
+    "dbt/v3_1/models/quality/dq_activity_context.sql",
+    "dbt/v3_1/models/quality/dq_areas.sql",
+    "dbt/v3_1/models/quality/dq_business.sql",
+    "dbt/v3_1/models/quality/dq_cities.sql",
+    "dbt/v3_1/models/quality/dq_courier_trips.sql",
+    "dbt/v3_1/models/quality/dq_delivery_tasks.sql",
+    "dbt/v3_1/models/quality/dq_employee_shifts.sql",
+    "dbt/v3_1/models/quality/dq_employees.sql",
+    "dbt/v3_1/models/quality/dq_hub_daily_capacity.sql",
+    "dbt/v3_1/models/quality/dq_hub_events.sql",
+    "dbt/v3_1/models/quality/dq_hubs.sql",
+    "dbt/v3_1/models/quality/dq_pickup_tasks.sql",
+    "dbt/v3_1/models/quality/dq_return_tasks.sql",
+    "dbt/v3_1/models/quality/dq_services.sql",
+    "dbt/v3_1/models/quality/dq_shipments.sql",
+    "dbt/v3_1/models/quality/dq_sort_tasks.sql",
+    "dbt/v3_1/models/quality/dq_task_links.sql",
+    "dbt/v3_1/models/quality/dq_transfer_tasks.sql",
+    "dbt/v3_1/models/quality/dq_trip_stops.sql",
+    "dbt/v3_1/models/quality/dq_visit_context.sql",
+    "dbt/v3_1/models/staging/stg_areas.sql",
+    "dbt/v3_1/models/staging/stg_cities.sql",
+    "dbt/v3_1/models/staging/stg_courier_trips.sql",
+    "dbt/v3_1/models/staging/stg_delivery_tasks.sql",
+    "dbt/v3_1/models/staging/stg_employee_shifts.sql",
+    "dbt/v3_1/models/staging/stg_employees.sql",
+    "dbt/v3_1/models/staging/stg_hub_daily_capacity.sql",
+    "dbt/v3_1/models/staging/stg_hub_events.sql",
+    "dbt/v3_1/models/staging/stg_hubs.sql",
+    "dbt/v3_1/models/staging/stg_pickup_tasks.sql",
+    "dbt/v3_1/models/staging/stg_return_tasks.sql",
+    "dbt/v3_1/models/staging/stg_services.sql",
+    "dbt/v3_1/models/staging/stg_shipments.sql",
+    "dbt/v3_1/models/staging/stg_sort_tasks.sql",
+    "dbt/v3_1/models/staging/stg_transfer_tasks.sql",
+    "dbt/v3_1/models/staging/stg_trip_stops.sql",
+    "dbt/v3_1/tests/t09_area_name_unicode.sql",
+    "dbt/v3_1/tests/t09_audit_unique.sql",
+    "dbt/v3_1/tests/t09_conflict_fixture.sql",
+    "dbt/v3_1/tests/t09_disposition_unique.sql",
+    "dbt/v3_1/tests/t09_explicit_date_formats.sql",
+    "dbt/v3_1/tests/t09_future_ready.sql",
+    "dbt/v3_1/tests/t09_grain_areas.sql",
+    "dbt/v3_1/tests/t09_grain_cities.sql",
+    "dbt/v3_1/tests/t09_grain_courier_trips.sql",
+    "dbt/v3_1/tests/t09_grain_delivery_tasks.sql",
+    "dbt/v3_1/tests/t09_grain_employee_shifts.sql",
+    "dbt/v3_1/tests/t09_grain_employees.sql",
+    "dbt/v3_1/tests/t09_grain_hub_daily_capacity.sql",
+    "dbt/v3_1/tests/t09_grain_hub_events.sql",
+    "dbt/v3_1/tests/t09_grain_hubs.sql",
+    "dbt/v3_1/tests/t09_grain_pickup_tasks.sql",
+    "dbt/v3_1/tests/t09_grain_return_tasks.sql",
+    "dbt/v3_1/tests/t09_grain_services.sql",
+    "dbt/v3_1/tests/t09_grain_shipments.sql",
+    "dbt/v3_1/tests/t09_grain_sort_tasks.sql",
+    "dbt/v3_1/tests/t09_grain_transfer_tasks.sql",
+    "dbt/v3_1/tests/t09_grain_trip_stops.sql",
+    "dbt/v3_1/tests/t09_impact_scope.sql",
+    "dbt/v3_1/tests/t09_null_semantics.sql",
+    "dbt/v3_1/tests/t09_reconcile_areas.sql",
+    "dbt/v3_1/tests/t09_reconcile_cities.sql",
+    "dbt/v3_1/tests/t09_reconcile_courier_trips.sql",
+    "dbt/v3_1/tests/t09_reconcile_delivery_tasks.sql",
+    "dbt/v3_1/tests/t09_reconcile_employee_shifts.sql",
+    "dbt/v3_1/tests/t09_reconcile_employees.sql",
+    "dbt/v3_1/tests/t09_reconcile_hub_daily_capacity.sql",
+    "dbt/v3_1/tests/t09_reconcile_hub_events.sql",
+    "dbt/v3_1/tests/t09_reconcile_hubs.sql",
+    "dbt/v3_1/tests/t09_reconcile_pickup_tasks.sql",
+    "dbt/v3_1/tests/t09_reconcile_return_tasks.sql",
+    "dbt/v3_1/tests/t09_reconcile_services.sql",
+    "dbt/v3_1/tests/t09_reconcile_shipments.sql",
+    "dbt/v3_1/tests/t09_reconcile_sort_tasks.sql",
+    "dbt/v3_1/tests/t09_reconcile_transfer_tasks.sql",
+    "dbt/v3_1/tests/t09_reconcile_trip_stops.sql",
+    "dbt/v3_1/tests/t09_safe_fields.sql",
+    "dbt/v3_1/tests/t09_snapshot_areas.sql",
+    "dbt/v3_1/tests/t09_snapshot_cities.sql",
+    "dbt/v3_1/tests/t09_snapshot_courier_trips.sql",
+    "dbt/v3_1/tests/t09_snapshot_delivery_tasks.sql",
+    "dbt/v3_1/tests/t09_snapshot_employee_shifts.sql",
+    "dbt/v3_1/tests/t09_snapshot_employees.sql",
+    "dbt/v3_1/tests/t09_snapshot_hub_daily_capacity.sql",
+    "dbt/v3_1/tests/t09_snapshot_hub_events.sql",
+    "dbt/v3_1/tests/t09_snapshot_hubs.sql",
+    "dbt/v3_1/tests/t09_snapshot_pickup_tasks.sql",
+    "dbt/v3_1/tests/t09_snapshot_return_tasks.sql",
+    "dbt/v3_1/tests/t09_snapshot_services.sql",
+    "dbt/v3_1/tests/t09_snapshot_shipments.sql",
+    "dbt/v3_1/tests/t09_snapshot_sort_tasks.sql",
+    "dbt/v3_1/tests/t09_snapshot_transfer_tasks.sql",
+    "dbt/v3_1/tests/t09_snapshot_trip_stops.sql",
+    "dbt/v3_1/tests/t09_types.sql",
+    "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+    "docs/v3_1/T09_STAGING_REPORT.md",
+    "scripts/v31/accept_t09.py",
+    "scripts/v31/evaluate_t09_oracle.py",
+    "scripts/v31/finalize_t09.py",
+    "scripts/v31/generate_staging.py",
+    "scripts/v31/generate_staging_business.py",
+    "scripts/v31/generate_staging_impact.py",
+    "scripts/v31/generate_staging_tests.py",
+    "scripts/v31/replay_t09.py",
+    "scripts/v31/run_staging.py",
+    "scripts/v31/staging_contract.py",
+    "scripts/v31/t09_reconcile_sql.py",
+    "scripts/v31/t09_snapshot.py",
+    "scripts/v31/t09_support.py",
+    "scripts/v31/update_t09_context.py",
+    "scripts/v31/verify_t09_scenarios.py",
+    "sql/v3_1/T09_Audit.sql",
+    "sql/v3_1/T09_Reconcile.sql"
+  ],
+  "files_modified": [
+    "docs/v3_1/ExpressCourierDW_v3_1_CONTEXT_UPDATED.md",
+    "docs/v3_1/ExpressCourierDW_v3_1_TASKS_UPDATED.md"
+  ],
+  "evidence_root": "D:\\ExpressCourierDW\\logs\\t09",
+  "reconciliation_sql": "sql/v3_1/T09_Reconcile.sql",
+  "limitations": [
+    "Phạm vi ảnh hưởng dùng ngày ca/cohort và IN còn tin cậy; thiếu mốc thì mở rộng cả kỳ, không rõ kho thì mở rộng các kho có thể liên quan. T10 phải áp cờ đúng Measure và không coi mất OUT là OPEN.",
+    "dbt rebuild Staging từng bảng. Reader phải yêu cầu publication SUCCESS và cùng _run_id ở đủ 16 bảng; không đọc kết quả dở dang hoặc đã thất bại.",
+    "Raw được so toàn bộ trường/metadata với CSV sau Transform. Bảo toàn legacy được kiểm tra bằng catalog/cột/khóa/FK/số dòng; chưa hash toàn bộ nội dung từng dòng legacy.",
+    "Ledger giữ khóa issue theo snapshot/processing version; bảng dbt hiện hành thay thế lượt trước. Không có dọn lịch sử tự động.",
+    "Sysadmin có thể tự bỏ qua guard ứng dụng; giữ nguyên Windows Authentication cục bộ có mã hóa từ T07.",
+    "Chỉ đo Raw/Staging/bảng kỹ thuật. Fact/Dimension/Mart/web và nghiệm thu KPI toàn pipeline thuộc T10 trở đi, chưa triển khai."
+  ],
+  "code_sha256": {
+    "dbt/v3_1/macros/snapshot.sql": "0d4c02226b690e07765f46fc631354f3940061789084bce2933688e8435734b5",
+    "dbt/v3_1/models/_sources.yml": "da638e6311b5d12952e2901a110640790e8930c74cb168340fdd2b8cb658c14c",
+    "dbt/v3_1/models/audit/dq_impact.sql": "13b411a4c56f344acc0521e83632e3bcd8bdc8ce65488c950c68ebe7581c51a5",
+    "dbt/v3_1/models/audit/dq_issue.sql": "971981d1fab929cd372071974df52e5aa9862dfa358020fa894b5cd97ca10221",
+    "dbt/v3_1/models/audit/rejected_rows.sql": "91bc7d7fc3bee29cce4856785fbc8e8a635de02d3bfaf5692df51628baaefcc2",
+    "dbt/v3_1/models/normalize/nrm_areas.sql": "7b8c3426e181d40fe69e7672b2df8c9947e2d6abe9b41b30caf275cce1647f2f",
+    "dbt/v3_1/models/normalize/nrm_cities.sql": "c62ffe7eda0a2692bf6baa59b77f83a21e3a0dcab4d1901a2fc6d07c38f46443",
+    "dbt/v3_1/models/normalize/nrm_courier_trips.sql": "bb742f33e3d9ed1c31f0316e87eb0f396d7e2da997deafccd96d53657b028fdb",
+    "dbt/v3_1/models/normalize/nrm_delivery_tasks.sql": "7f332d160bc051c6d47e9bf7b9f4f03dc245b3cc437141cdfade3fe0eb9067c2",
+    "dbt/v3_1/models/normalize/nrm_employee_shifts.sql": "952cc090bc308015efff435a4750d0ffbb4b92daa5b7b7c87a9d58867d2e1e8a",
+    "dbt/v3_1/models/normalize/nrm_employees.sql": "916fc2b2ebe05f0b9962fd39f97df42a95d0be004c587c36e0e03d02a4b5dbf9",
+    "dbt/v3_1/models/normalize/nrm_hub_daily_capacity.sql": "101ef5f1e3aa61ad6c147faa2d9c483bdbba4203a6c88591f9f9aead1344f3eb",
+    "dbt/v3_1/models/normalize/nrm_hub_events.sql": "d4468f1083cef5d4815deba93312e40e389ca7b15eb3a87f8d10a4d81afc9a49",
+    "dbt/v3_1/models/normalize/nrm_hubs.sql": "160ecbb5d01796c5efc74c0f2ddd0b666f94691a0d593e69ce2c7535ccc8ddb9",
+    "dbt/v3_1/models/normalize/nrm_pickup_tasks.sql": "87775ae182a60574ceea277bb8f75c79105093a7b2c66a37babc0c07d74617d4",
+    "dbt/v3_1/models/normalize/nrm_return_tasks.sql": "0eb2d19b40d02466c81b1c647372312ac49af9c8bdfe487b00947c6130830dd9",
+    "dbt/v3_1/models/normalize/nrm_services.sql": "b1b82a67b4e3ce0323dc1fc9626660ec5248b32d3d9773ce64b1a8b6c62f3d6d",
+    "dbt/v3_1/models/normalize/nrm_shipments.sql": "111351e7857e088cd93bb750be4fd175296b1300e71bb9f5f96a086f57d18f1d",
+    "dbt/v3_1/models/normalize/nrm_sort_tasks.sql": "82559b713707f793fc69f488caaeb743cce0e523418007b9da947a7d170f7a54",
+    "dbt/v3_1/models/normalize/nrm_transfer_tasks.sql": "3bfd1451fbb689c172a469210a6b3f49e0f261aa4cfd50c418c15deb1332ab4e",
+    "dbt/v3_1/models/normalize/nrm_trip_stops.sql": "6fc40f9d1ca634b0e9d67628e4afcc3ea10b48ea5c90da9a4f376e5f786fed6e",
+    "dbt/v3_1/models/quality/dq_activity_context.sql": "29f309091ddab4a9723cb43a968ad995b506e763cf102061395a562e91171ee1",
+    "dbt/v3_1/models/quality/dq_areas.sql": "92f13c28dfed2c50b1ef43992b36abaa81b10479953b7381770b8a75f1e1dd93",
+    "dbt/v3_1/models/quality/dq_business.sql": "d2fdda09a79b6ec8f1d5351822b941304fe6157ab1c29f4224c38f797ecf58e4",
+    "dbt/v3_1/models/quality/dq_cities.sql": "9e4a1f34dfe7916c8bb21124a20e051106f4734e6ab0712b3dd72b98e4208e37",
+    "dbt/v3_1/models/quality/dq_courier_trips.sql": "5933e14bb7b823523164fc2931ec550173a1bc4142419c062e17d6bb920b2c21",
+    "dbt/v3_1/models/quality/dq_delivery_tasks.sql": "1eb1c806d92159b22941ce511ddffdcc527877fdddbe2717dbf1b4986ceff0b2",
+    "dbt/v3_1/models/quality/dq_employee_shifts.sql": "dd831ecf782a8c5aabb016ee4a33580981c35de6adf62c29be7413a1912d8960",
+    "dbt/v3_1/models/quality/dq_employees.sql": "29f14d2127e10170eff5e432f07a468dc89e32aa6812ef0c968904d0cfa6e050",
+    "dbt/v3_1/models/quality/dq_hub_daily_capacity.sql": "1fcf0797014cad5c56c835f9cc2d2fca921eaf2fd5a8e497f6b7de081f1cd7bb",
+    "dbt/v3_1/models/quality/dq_hub_events.sql": "93fa286b1fb8a7232c37306816c51abf354b02cccd4a059822a8234155054dbe",
+    "dbt/v3_1/models/quality/dq_hubs.sql": "d5b8a0916b6311632351c80d6ec916056150d88770e2a52d0c89c081b2efa459",
+    "dbt/v3_1/models/quality/dq_pickup_tasks.sql": "8867c85f435de652f28225b4ec6a17d7407617af0f7a8153ba80edefe68e7daa",
+    "dbt/v3_1/models/quality/dq_return_tasks.sql": "53659025a493b3a8903623c782bec2d5361ef3ffb257a2792afc8a2d87daf580",
+    "dbt/v3_1/models/quality/dq_services.sql": "0ae0e87bee55889a85f29b94059437dd566441db296c72a5f9614ec350e6435c",
+    "dbt/v3_1/models/quality/dq_shipments.sql": "d591b464340d40d4ae71aeb3d4a804b1502ef3a619f844a46672c217ae5afeab",
+    "dbt/v3_1/models/quality/dq_sort_tasks.sql": "3a18a9bce696672c676fae2c7327c81c7846d3661f07ebcfaf21d07e639efcf8",
+    "dbt/v3_1/models/quality/dq_task_links.sql": "cfb2694623736d7207acc2e728190258ecb3826867900d06b0b43eddbe5e8517",
+    "dbt/v3_1/models/quality/dq_transfer_tasks.sql": "0e26ef04888947f4740ece48d69a93fb619274733607361eb33b56e2adc33dda",
+    "dbt/v3_1/models/quality/dq_trip_stops.sql": "6be3f1235cd7bad050e67a1978081696a121741bf0e3ea49c44d300d716373d0",
+    "dbt/v3_1/models/quality/dq_visit_context.sql": "0e99078a1adf06ad13bc382a55c76ea985a9042dea78c6b4bc37f8ea521e7c81",
+    "dbt/v3_1/models/staging/stg_areas.sql": "656b7f91357c8db213dddccb18ff88ca9e57eea9b4900145702d24ebaa922e01",
+    "dbt/v3_1/models/staging/stg_cities.sql": "36d1eda89b308b3a47436d48dc90726f89e4bac974e7f94527ca5c7fd7d88248",
+    "dbt/v3_1/models/staging/stg_courier_trips.sql": "d5e4ba3c5aa486e766da7eb948f0c20390243e777576b02f5f0851ba5966b6c6",
+    "dbt/v3_1/models/staging/stg_delivery_tasks.sql": "2998a0147b9a6d2c15491d01ea7eb72cde004ea18c89cb9ab917b54f846e86bf",
+    "dbt/v3_1/models/staging/stg_employee_shifts.sql": "a2eac796f24afebffeab3bfd270b857829b51f5253ab52c4d48724d8d88cccca",
+    "dbt/v3_1/models/staging/stg_employees.sql": "b3550a62b77039802bc8d9a203eb45f1780d39077c6c1e83fc311cc14b483d1c",
+    "dbt/v3_1/models/staging/stg_hub_daily_capacity.sql": "292ecd16aa9c6a009db70dc166b8bc64c3e495545905edffab3a138061c76117",
+    "dbt/v3_1/models/staging/stg_hub_events.sql": "5f6b88d87375408b1c98c389375ebcf9201f95ed304c33ff0792a149087aa6e5",
+    "dbt/v3_1/models/staging/stg_hubs.sql": "16e236019c9df31e7db2e8d8f6339564901966f23d0c8173970c34e73812493c",
+    "dbt/v3_1/models/staging/stg_pickup_tasks.sql": "af82ff0c60157a2d8a6bda3fa889bfd7414103102c62d9858996c779f28bb910",
+    "dbt/v3_1/models/staging/stg_return_tasks.sql": "6d73692761d1eb3500f69e2b4cdf375e30171167b24edfa98e9175fb217a7672",
+    "dbt/v3_1/models/staging/stg_services.sql": "4859fbfbd3467b85b6858e4f53e966b4ec5689743944b087a37c7ddeee4d5542",
+    "dbt/v3_1/models/staging/stg_shipments.sql": "9a90af67aff1242f9d9f8570e3e93a4588249c1dd1be3700e974db6d68b013c9",
+    "dbt/v3_1/models/staging/stg_sort_tasks.sql": "a65d466100c8303175bc4856f17607e4252d634872d44bf56d02d303a68010e6",
+    "dbt/v3_1/models/staging/stg_transfer_tasks.sql": "74282b8d96697b0fa8f5e7122d18dc7074f545fb85d50410f85e47655bfc8c71",
+    "dbt/v3_1/models/staging/stg_trip_stops.sql": "482bb3b37baba81c67df816beb889996302f0df8747df36ef2a41d739589da52",
+    "dbt/v3_1/tests/t09_area_name_unicode.sql": "ad0c219e65fcff393cdde77d8ca1bd8822398eaa09584fbfd1fedc54a92e8791",
+    "dbt/v3_1/tests/t09_audit_unique.sql": "f3b1735c726890ce8a585ee249fdbe2fb1fd8120b44511eb9ff0c94a901ffc4b",
+    "dbt/v3_1/tests/t09_conflict_fixture.sql": "2afefa6539feece87e0b0f5762fe35f048262790e45381f75ad22774e9f19403",
+    "dbt/v3_1/tests/t09_disposition_unique.sql": "19845ff326b5b1f29901acbd2e8e62f0329253890f282fe0765224fd05c1bf29",
+    "dbt/v3_1/tests/t09_explicit_date_formats.sql": "55aa1b80e1c81845c93c8823f7a16945cf7e11dd36788b74b14f52dd9c19021b",
+    "dbt/v3_1/tests/t09_future_ready.sql": "2f754ca59bc8120c959733ff23b3a640936778f0484249157d52ac5b1af9c38c",
+    "dbt/v3_1/tests/t09_grain_areas.sql": "d86f51bc6d501473d875595fa96357736a31784286bd91e8db32d8dae30a7fa2",
+    "dbt/v3_1/tests/t09_grain_cities.sql": "0809a16156b58b4d21d965ed8c423722cb23e677e71cbbdf780d7b654af313fd",
+    "dbt/v3_1/tests/t09_grain_courier_trips.sql": "ec678631af195b2dd1dd4b024b80e741b46583ff5d766c5a3e2fe3d8b0c94e48",
+    "dbt/v3_1/tests/t09_grain_delivery_tasks.sql": "11aaceb17e881009c4773d9cafc98a204b0f700a00a94f3cdb7b2eaac09c6e70",
+    "dbt/v3_1/tests/t09_grain_employee_shifts.sql": "bad4e92dc2a78a537528ffe2da1c312ccbe7c3fd2500288f105758d3dafb9cfa",
+    "dbt/v3_1/tests/t09_grain_employees.sql": "2437ab9e6cbb98c293b3e07f0e31654661b0947162d6048a0dd2a48b62a28a31",
+    "dbt/v3_1/tests/t09_grain_hub_daily_capacity.sql": "fb4618e8a927f4657e1d7eaaac496ee763ff1bfe1472b284c2f477412e07e94b",
+    "dbt/v3_1/tests/t09_grain_hub_events.sql": "f9cc50d0fafd12a0d4a9b62e46fba9bda10759c31f3d4c819115afd9afe8cc4f",
+    "dbt/v3_1/tests/t09_grain_hubs.sql": "120892239c3c1dc213558add61636dd605e9a1a70d600cc21c05037c2ca93ef6",
+    "dbt/v3_1/tests/t09_grain_pickup_tasks.sql": "9f65e6dee9dc9de8c9a467c1f445cdd3b6c7586e16a4f1592e2fe06c7bbb7c17",
+    "dbt/v3_1/tests/t09_grain_return_tasks.sql": "bbbb4cf7e910d7f84dc018d0c476edef3ecf405e0ef9c7dc385585a35f5c928c",
+    "dbt/v3_1/tests/t09_grain_services.sql": "c1c3bae5be834e79280c6f67d051c6e35d4953dc3319f8ce9149395d09e76383",
+    "dbt/v3_1/tests/t09_grain_shipments.sql": "c3373bac13618b475d1611239864bee9c9c776260369386c3d5d1d46656e80ba",
+    "dbt/v3_1/tests/t09_grain_sort_tasks.sql": "7b6fe55e74d3c7a1b2867841c971c30db22974ce42d95d6cf031e4e083d31cbe",
+    "dbt/v3_1/tests/t09_grain_transfer_tasks.sql": "d3a623161041de20b2865fbac83f1fa97381aa3c8868c5fc14bfcd0f2630f487",
+    "dbt/v3_1/tests/t09_grain_trip_stops.sql": "41b31b3b0fd1d7264e0c35a2f03b9f34201ea2fbefad40a0a6dc079c7af1e956",
+    "dbt/v3_1/tests/t09_impact_scope.sql": "9adf87db64386e24843baa81aeb60e21f12d3d0e2cdc4d98604c22d071c4d4e8",
+    "dbt/v3_1/tests/t09_null_semantics.sql": "00ec354a0236255c165e7229032db643aca14d9dce10617f199f956ab56f675f",
+    "dbt/v3_1/tests/t09_reconcile_areas.sql": "f1b110dbe73800be4a0e3c32b59ce3ab67a182dd5b5d621ccaf3e778f962f9e6",
+    "dbt/v3_1/tests/t09_reconcile_cities.sql": "f33cb4d21f252353dde34225cf1e87464a68fe41ad18ad9025919d48aa483f73",
+    "dbt/v3_1/tests/t09_reconcile_courier_trips.sql": "c289ac505e1af686dbb189385858dcfac7553d7827dbae8727990255ad2e0660",
+    "dbt/v3_1/tests/t09_reconcile_delivery_tasks.sql": "1f1ac7e90a3bf3af21076ace25725a117d5eb03879e759fbf4348b4e5baf4cd1",
+    "dbt/v3_1/tests/t09_reconcile_employee_shifts.sql": "b8f1b2f657f1a1bbe66a3f5fe1b8be63f9398cd86262117827873a7ecf1d0ad3",
+    "dbt/v3_1/tests/t09_reconcile_employees.sql": "1ee37a76454a07b6ea484f95c0f62cac9af1a11859f3cc84c62f155992eccd21",
+    "dbt/v3_1/tests/t09_reconcile_hub_daily_capacity.sql": "822d63abb17ceeba9eb260b6bb6c974d4e642f81b19481ade6f7e7020ff744bc",
+    "dbt/v3_1/tests/t09_reconcile_hub_events.sql": "587c54b45c9cce3b99e2977888df83e6ec5e4577b7a93988390ecefd09e35144",
+    "dbt/v3_1/tests/t09_reconcile_hubs.sql": "9bbfd55a032936f52673146d297065d979d3d59dea27a48d14c9baf9f2a92478",
+    "dbt/v3_1/tests/t09_reconcile_pickup_tasks.sql": "c983b81e71f5792b454cc36512ecc890a55663687bb17ac9bf30004104afedf9",
+    "dbt/v3_1/tests/t09_reconcile_return_tasks.sql": "c7c2e7fe188e62b46c7d3fdc3cd33a9e7c6afcf1fbd32b23183608f94ef3a17e",
+    "dbt/v3_1/tests/t09_reconcile_services.sql": "c58c73eda2f1859ed0a0efb8fdb6657461c4d4b6ec5f6e1cab927baf7b651834",
+    "dbt/v3_1/tests/t09_reconcile_shipments.sql": "02798ca7d5268d70d8e678143e9d3bab10bb082662ca42fb159f05c401a15f42",
+    "dbt/v3_1/tests/t09_reconcile_sort_tasks.sql": "c35272ddf87d10bae30618e67af7144d3129f4f5b799117aa6b81c99ef16f390",
+    "dbt/v3_1/tests/t09_reconcile_transfer_tasks.sql": "37cc488e38bbdd25d5bb797c78572624930f0cb2a681cd91ad2ebd70069a6169",
+    "dbt/v3_1/tests/t09_reconcile_trip_stops.sql": "8aa617f7fc23af08e6e3aff49cfdd32843eb0da8452882cc46292433ad67822e",
+    "dbt/v3_1/tests/t09_safe_fields.sql": "f682ba2a0c0a3b902b24064b9a31841c9f6d938de6f580bd7dee603ae234dde7",
+    "dbt/v3_1/tests/t09_snapshot_areas.sql": "e53d5adc899d28bad0dd65cb1473696a2e71226a406a41a1a22bdcfe5bb8c5c2",
+    "dbt/v3_1/tests/t09_snapshot_cities.sql": "60d7e9f5e912632fe911df0b8ad4ac91c95bafb0aa0e2e6535ea96bd020f9f17",
+    "dbt/v3_1/tests/t09_snapshot_courier_trips.sql": "d503b24806f3ccb90ec22b87c2e6b367c1834e852bb31a0a32d430231b3a58a9",
+    "dbt/v3_1/tests/t09_snapshot_delivery_tasks.sql": "b1fd60b69a4df65d186c4297fb043dc0636e23f074baa457bf63a6b62601e5a3",
+    "dbt/v3_1/tests/t09_snapshot_employee_shifts.sql": "241de19929818b309faca355ed2f73cb76715fa3db28a9ed4d88932fcc24c5ef",
+    "dbt/v3_1/tests/t09_snapshot_employees.sql": "e435b824c18bdcfc9cee494117fbe586b2922154423a9c9a28ba38efaafea7ae",
+    "dbt/v3_1/tests/t09_snapshot_hub_daily_capacity.sql": "cef8421de0216dd0ad381197c31b34d73abe3845d50d7c4d6fa924d9043d497a",
+    "dbt/v3_1/tests/t09_snapshot_hub_events.sql": "01adeb2995c5b6d3fdd75b7c288b33a5e20fbe01bee679eebf64b955c68f5598",
+    "dbt/v3_1/tests/t09_snapshot_hubs.sql": "58f2ad9d81fa19da777843e2c0b31a7b2e6f53fcf55f0f5eb8c82e60f7c958bf",
+    "dbt/v3_1/tests/t09_snapshot_pickup_tasks.sql": "62a9ec98bec92bdbf0a78b095e3e78bce7d0a57c7bdc5f907cccbb03cef39df3",
+    "dbt/v3_1/tests/t09_snapshot_return_tasks.sql": "564f95f05353bc05528312412c143dc36f50b1e84d34a48247a1f5b5d84133de",
+    "dbt/v3_1/tests/t09_snapshot_services.sql": "c6881adc2b046c35e5f5b81f6b1f721d2e6445588eeff40a3d4025f7c7dca5fc",
+    "dbt/v3_1/tests/t09_snapshot_shipments.sql": "b11a84711006fac843082cfb855a9c16be891f1e824ee40053a88061b1ea9770",
+    "dbt/v3_1/tests/t09_snapshot_sort_tasks.sql": "afcbd52396e9911b6626f0f7812f38e09c8d31213fc459dc7ac9e0a515e57a94",
+    "dbt/v3_1/tests/t09_snapshot_transfer_tasks.sql": "1d54f767b76107f841fbb2fd6a25646d7de71782dea29a3be73b405110ca7b31",
+    "dbt/v3_1/tests/t09_snapshot_trip_stops.sql": "fde40bbc8657e55e53e74394a93f112560fc55c5a0d5e2863217a86ed180ceac",
+    "dbt/v3_1/tests/t09_types.sql": "a7c079563cdafee74ce835dc6b6179fca343741e93a79389e94f820549b89625",
+    "scripts/v31/accept_t09.py": "0ad13538fd79bf491e241cfcf1f8d9952e268f2f450be456672200728ab6e421",
+    "scripts/v31/evaluate_t09_oracle.py": "dcf2bb8a3561b31227d38f480491b977383910e8c773d1e9599d1230d2c7d6a5",
+    "scripts/v31/finalize_t09.py": "5df93ffdd62cbbb0e0201581c352585496327a1886a275a9b6aff0559209486a",
+    "scripts/v31/generate_staging.py": "a16d45aa7f27affd8b257bcc31416c397c196a83e7b1ee87386645ddf0d10a33",
+    "scripts/v31/generate_staging_business.py": "03a2dbde90ccfb12a417ff566fc607746bd1b84c03741dfa0fe2c903f78c4154",
+    "scripts/v31/generate_staging_impact.py": "39204f0a72437d7decafd2fb1790821d251149f1c5cd12ad143cf114a7be95d1",
+    "scripts/v31/generate_staging_tests.py": "a3aa2bc23e403499e44c2823aaffa13e665bdf9ceb03818c4003f7b1c6ca107e",
+    "scripts/v31/replay_t09.py": "259a3e84d4460e4c82a9718f637adc17d19ce62d30daead1adf0de348b61f4e0",
+    "scripts/v31/run_staging.py": "11503216637598101196558bb8cbf44172c4412c328ff8188d324d1d96affa64",
+    "scripts/v31/staging_contract.py": "f568561ace501d97d99bc6c12e1359bb178c46651ddd4b4cb386fa81a2434835",
+    "scripts/v31/t09_reconcile_sql.py": "2f6059a23d1ae844b37f24470607a066432cca0887716c5a89f29da3de2155f1",
+    "scripts/v31/t09_snapshot.py": "f8908e18942162859cb446555141321b0923b82955ccb15b649e03e54ec35ddc",
+    "scripts/v31/t09_support.py": "2dc8255fa419b66ce36c10f4faf48e1d07fb4c3edca82b3a7138bb8468a840a4",
+    "scripts/v31/update_t09_context.py": "af35819b08a6b1c1171639ebebc678e63a79418f271f7ded55d8b84fffe3db38",
+    "scripts/v31/verify_t09_scenarios.py": "e9d9bdddd616e619565f02de593ec864b5aadf5f302a34a4acb38377066f0cec",
+    "sql/v3_1/T09_Audit.sql": "785cf1b87d75755bba73c00fd79472c1056b1489bc25543596642864b165efa4",
+    "sql/v3_1/T09_Reconcile.sql": "d7e34b84d196ec483a2d305a043e77e393aeae4b2b0b19591d13dc8325822fdc"
+  },
+  "baseline_preservation": {
+    "status": "PASS",
+    "baseline_file_count": 156,
+    "modified": [
+      "docs/v3_1/ExpressCourierDW_v3_1_CONTEXT_UPDATED.md",
+      "docs/v3_1/ExpressCourierDW_v3_1_TASKS_UPDATED.md"
+    ],
+    "missing": [],
+    "created": [
+      "dbt/v3_1/macros/snapshot.sql",
+      "dbt/v3_1/models/_sources.yml",
+      "dbt/v3_1/models/audit/dq_impact.sql",
+      "dbt/v3_1/models/audit/dq_issue.sql",
+      "dbt/v3_1/models/audit/rejected_rows.sql",
+      "dbt/v3_1/models/normalize/nrm_areas.sql",
+      "dbt/v3_1/models/normalize/nrm_cities.sql",
+      "dbt/v3_1/models/normalize/nrm_courier_trips.sql",
+      "dbt/v3_1/models/normalize/nrm_delivery_tasks.sql",
+      "dbt/v3_1/models/normalize/nrm_employee_shifts.sql",
+      "dbt/v3_1/models/normalize/nrm_employees.sql",
+      "dbt/v3_1/models/normalize/nrm_hub_daily_capacity.sql",
+      "dbt/v3_1/models/normalize/nrm_hub_events.sql",
+      "dbt/v3_1/models/normalize/nrm_hubs.sql",
+      "dbt/v3_1/models/normalize/nrm_pickup_tasks.sql",
+      "dbt/v3_1/models/normalize/nrm_return_tasks.sql",
+      "dbt/v3_1/models/normalize/nrm_services.sql",
+      "dbt/v3_1/models/normalize/nrm_shipments.sql",
+      "dbt/v3_1/models/normalize/nrm_sort_tasks.sql",
+      "dbt/v3_1/models/normalize/nrm_transfer_tasks.sql",
+      "dbt/v3_1/models/normalize/nrm_trip_stops.sql",
+      "dbt/v3_1/models/quality/dq_activity_context.sql",
+      "dbt/v3_1/models/quality/dq_areas.sql",
+      "dbt/v3_1/models/quality/dq_business.sql",
+      "dbt/v3_1/models/quality/dq_cities.sql",
+      "dbt/v3_1/models/quality/dq_courier_trips.sql",
+      "dbt/v3_1/models/quality/dq_delivery_tasks.sql",
+      "dbt/v3_1/models/quality/dq_employee_shifts.sql",
+      "dbt/v3_1/models/quality/dq_employees.sql",
+      "dbt/v3_1/models/quality/dq_hub_daily_capacity.sql",
+      "dbt/v3_1/models/quality/dq_hub_events.sql",
+      "dbt/v3_1/models/quality/dq_hubs.sql",
+      "dbt/v3_1/models/quality/dq_pickup_tasks.sql",
+      "dbt/v3_1/models/quality/dq_return_tasks.sql",
+      "dbt/v3_1/models/quality/dq_services.sql",
+      "dbt/v3_1/models/quality/dq_shipments.sql",
+      "dbt/v3_1/models/quality/dq_sort_tasks.sql",
+      "dbt/v3_1/models/quality/dq_task_links.sql",
+      "dbt/v3_1/models/quality/dq_transfer_tasks.sql",
+      "dbt/v3_1/models/quality/dq_trip_stops.sql",
+      "dbt/v3_1/models/quality/dq_visit_context.sql",
+      "dbt/v3_1/models/staging/stg_areas.sql",
+      "dbt/v3_1/models/staging/stg_cities.sql",
+      "dbt/v3_1/models/staging/stg_courier_trips.sql",
+      "dbt/v3_1/models/staging/stg_delivery_tasks.sql",
+      "dbt/v3_1/models/staging/stg_employee_shifts.sql",
+      "dbt/v3_1/models/staging/stg_employees.sql",
+      "dbt/v3_1/models/staging/stg_hub_daily_capacity.sql",
+      "dbt/v3_1/models/staging/stg_hub_events.sql",
+      "dbt/v3_1/models/staging/stg_hubs.sql",
+      "dbt/v3_1/models/staging/stg_pickup_tasks.sql",
+      "dbt/v3_1/models/staging/stg_return_tasks.sql",
+      "dbt/v3_1/models/staging/stg_services.sql",
+      "dbt/v3_1/models/staging/stg_shipments.sql",
+      "dbt/v3_1/models/staging/stg_sort_tasks.sql",
+      "dbt/v3_1/models/staging/stg_transfer_tasks.sql",
+      "dbt/v3_1/models/staging/stg_trip_stops.sql",
+      "dbt/v3_1/tests/t09_area_name_unicode.sql",
+      "dbt/v3_1/tests/t09_audit_unique.sql",
+      "dbt/v3_1/tests/t09_conflict_fixture.sql",
+      "dbt/v3_1/tests/t09_disposition_unique.sql",
+      "dbt/v3_1/tests/t09_explicit_date_formats.sql",
+      "dbt/v3_1/tests/t09_future_ready.sql",
+      "dbt/v3_1/tests/t09_grain_areas.sql",
+      "dbt/v3_1/tests/t09_grain_cities.sql",
+      "dbt/v3_1/tests/t09_grain_courier_trips.sql",
+      "dbt/v3_1/tests/t09_grain_delivery_tasks.sql",
+      "dbt/v3_1/tests/t09_grain_employee_shifts.sql",
+      "dbt/v3_1/tests/t09_grain_employees.sql",
+      "dbt/v3_1/tests/t09_grain_hub_daily_capacity.sql",
+      "dbt/v3_1/tests/t09_grain_hub_events.sql",
+      "dbt/v3_1/tests/t09_grain_hubs.sql",
+      "dbt/v3_1/tests/t09_grain_pickup_tasks.sql",
+      "dbt/v3_1/tests/t09_grain_return_tasks.sql",
+      "dbt/v3_1/tests/t09_grain_services.sql",
+      "dbt/v3_1/tests/t09_grain_shipments.sql",
+      "dbt/v3_1/tests/t09_grain_sort_tasks.sql",
+      "dbt/v3_1/tests/t09_grain_transfer_tasks.sql",
+      "dbt/v3_1/tests/t09_grain_trip_stops.sql",
+      "dbt/v3_1/tests/t09_impact_scope.sql",
+      "dbt/v3_1/tests/t09_null_semantics.sql",
+      "dbt/v3_1/tests/t09_reconcile_areas.sql",
+      "dbt/v3_1/tests/t09_reconcile_cities.sql",
+      "dbt/v3_1/tests/t09_reconcile_courier_trips.sql",
+      "dbt/v3_1/tests/t09_reconcile_delivery_tasks.sql",
+      "dbt/v3_1/tests/t09_reconcile_employee_shifts.sql",
+      "dbt/v3_1/tests/t09_reconcile_employees.sql",
+      "dbt/v3_1/tests/t09_reconcile_hub_daily_capacity.sql",
+      "dbt/v3_1/tests/t09_reconcile_hub_events.sql",
+      "dbt/v3_1/tests/t09_reconcile_hubs.sql",
+      "dbt/v3_1/tests/t09_reconcile_pickup_tasks.sql",
+      "dbt/v3_1/tests/t09_reconcile_return_tasks.sql",
+      "dbt/v3_1/tests/t09_reconcile_services.sql",
+      "dbt/v3_1/tests/t09_reconcile_shipments.sql",
+      "dbt/v3_1/tests/t09_reconcile_sort_tasks.sql",
+      "dbt/v3_1/tests/t09_reconcile_transfer_tasks.sql",
+      "dbt/v3_1/tests/t09_reconcile_trip_stops.sql",
+      "dbt/v3_1/tests/t09_safe_fields.sql",
+      "dbt/v3_1/tests/t09_snapshot_areas.sql",
+      "dbt/v3_1/tests/t09_snapshot_cities.sql",
+      "dbt/v3_1/tests/t09_snapshot_courier_trips.sql",
+      "dbt/v3_1/tests/t09_snapshot_delivery_tasks.sql",
+      "dbt/v3_1/tests/t09_snapshot_employee_shifts.sql",
+      "dbt/v3_1/tests/t09_snapshot_employees.sql",
+      "dbt/v3_1/tests/t09_snapshot_hub_daily_capacity.sql",
+      "dbt/v3_1/tests/t09_snapshot_hub_events.sql",
+      "dbt/v3_1/tests/t09_snapshot_hubs.sql",
+      "dbt/v3_1/tests/t09_snapshot_pickup_tasks.sql",
+      "dbt/v3_1/tests/t09_snapshot_return_tasks.sql",
+      "dbt/v3_1/tests/t09_snapshot_services.sql",
+      "dbt/v3_1/tests/t09_snapshot_shipments.sql",
+      "dbt/v3_1/tests/t09_snapshot_sort_tasks.sql",
+      "dbt/v3_1/tests/t09_snapshot_transfer_tasks.sql",
+      "dbt/v3_1/tests/t09_snapshot_trip_stops.sql",
+      "dbt/v3_1/tests/t09_types.sql",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+      "docs/v3_1/T09_STAGING_REPORT.md",
+      "scripts/v31/accept_t09.py",
+      "scripts/v31/evaluate_t09_oracle.py",
+      "scripts/v31/finalize_t09.py",
+      "scripts/v31/generate_staging.py",
+      "scripts/v31/generate_staging_business.py",
+      "scripts/v31/generate_staging_impact.py",
+      "scripts/v31/generate_staging_tests.py",
+      "scripts/v31/replay_t09.py",
+      "scripts/v31/run_staging.py",
+      "scripts/v31/staging_contract.py",
+      "scripts/v31/t09_reconcile_sql.py",
+      "scripts/v31/t09_snapshot.py",
+      "scripts/v31/t09_support.py",
+      "scripts/v31/update_t09_context.py",
+      "scripts/v31/verify_t09_scenarios.py",
+      "sql/v3_1/T09_Audit.sql",
+      "sql/v3_1/T09_Reconcile.sql"
+    ],
+    "all_code_hashes_match": true,
+    "Python_AST": "PASS",
+    "evidence_consistency": "PASS",
+    "branch": "feature/v3-1-t07",
+    "head": "ea4276e440d91450c276ae4ff42e771493ec3fcb"
+  },
+  "documentation_sha256": {
+    "docs/v3_1/ExpressCourierDW_v3_1_CONTEXT_UPDATED.md": "9c6752964fd731428195ecdb603ac018e6eb0aaa40466276b21ac1fb7fd91090",
+    "docs/v3_1/ExpressCourierDW_v3_1_TASKS_UPDATED.md": "4448b853fb1168dc404ec3f2919eaa064afbaf6faaf867fdfabf8a0f81a33927",
+    "docs/v3_1/T09_STAGING_REPORT.md": "fc4491438d050d4010b3d4c71fd730d6c5c19347f0e22676e1ce1e68a72672ef"
+  }
+}

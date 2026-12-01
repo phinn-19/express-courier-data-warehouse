@@ -1,0 +1,335 @@
+{
+  "dbt_project_original_sha256": "b111287b0a174e9bd90cf4c2c66d28d0247dd25b80fdd1a0f457f9c9a451d6ec",
+  "dbt_project_t10_sha256": "b46ef0f202ccbcb4f948b9f051d56966d426b3dadf5bf2cf6f9efd1bbcc448f8",
+  "dimensions": {
+    "dim_date": {
+      "pk": "date_key",
+      "keys": [
+        "date_key"
+      ],
+      "attrs": [
+        [
+          "full_date",
+          "DATE",
+          true
+        ],
+        [
+          "day",
+          "INT",
+          true
+        ],
+        [
+          "month",
+          "INT",
+          true
+        ],
+        [
+          "quarter",
+          "INT",
+          true
+        ],
+        [
+          "calendar_year",
+          "INT",
+          true
+        ],
+        [
+          "iso_year",
+          "INT",
+          true
+        ],
+        [
+          "iso_week",
+          "INT",
+          true
+        ],
+        [
+          "week_start",
+          "DATE",
+          true
+        ],
+        [
+          "is_full_observed_week",
+          "INT",
+          false
+        ],
+        [
+          "is_observed_day",
+          "INT",
+          false
+        ]
+      ],
+      "expected_real": 1096,
+      "sentinel": null
+    },
+    "dim_hub": {
+      "pk": "hub_key",
+      "keys": [
+        "hub_id"
+      ],
+      "attrs": [
+        [
+          "hub_id",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "hub_name",
+          "NVARCHAR(256)",
+          true
+        ],
+        [
+          "city_id",
+          "NVARCHAR(64)",
+          true
+        ],
+        [
+          "city_name",
+          "NVARCHAR(256)",
+          true
+        ]
+      ],
+      "expected_real": 4,
+      "sentinel": null
+    },
+    "dim_area": {
+      "pk": "area_key",
+      "keys": [
+        "area_id"
+      ],
+      "attrs": [
+        [
+          "area_id",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "area_name",
+          "NVARCHAR(256)",
+          true
+        ],
+        [
+          "city_id",
+          "NVARCHAR(64)",
+          true
+        ],
+        [
+          "city_name",
+          "NVARCHAR(256)",
+          true
+        ],
+        [
+          "assigned_hub_id",
+          "NVARCHAR(64)",
+          true
+        ],
+        [
+          "assigned_hub_name",
+          "NVARCHAR(256)",
+          true
+        ]
+      ],
+      "expected_real": 12,
+      "sentinel": null
+    },
+    "dim_service": {
+      "pk": "service_key",
+      "keys": [
+        "service_id"
+      ],
+      "attrs": [
+        [
+          "service_id",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "service_name",
+          "NVARCHAR(256)",
+          true
+        ],
+        [
+          "sla_hours",
+          "INT",
+          true
+        ],
+        [
+          "pickup_target_hours",
+          "INT",
+          true
+        ]
+      ],
+      "expected_real": 3,
+      "sentinel": null
+    },
+    "dim_employee": {
+      "pk": "employee_key",
+      "keys": [
+        "employee_id"
+      ],
+      "attrs": [
+        [
+          "employee_id",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "contract_type",
+          "NVARCHAR(64)",
+          true
+        ],
+        [
+          "hire_date",
+          "DATE",
+          true
+        ],
+        [
+          "home_hub_id",
+          "NVARCHAR(64)",
+          true
+        ],
+        [
+          "declared_role",
+          "NVARCHAR(64)",
+          true
+        ]
+      ],
+      "expected_real": 56,
+      "sentinel": null
+    },
+    "dim_role": {
+      "pk": "role_key",
+      "keys": [
+        "role_code"
+      ],
+      "attrs": [
+        [
+          "role_code",
+          "NVARCHAR(64)",
+          false
+        ]
+      ],
+      "expected_real": 4,
+      "sentinel": null
+    },
+    "dim_task_type": {
+      "pk": "task_type_key",
+      "keys": [
+        "task_type_code"
+      ],
+      "attrs": [
+        [
+          "task_type_code",
+          "NVARCHAR(64)",
+          false
+        ]
+      ],
+      "expected_real": 5,
+      "sentinel": null
+    },
+    "dim_shipment_status": {
+      "pk": "shipment_status_key",
+      "keys": [
+        "status_code"
+      ],
+      "attrs": [
+        [
+          "status_code",
+          "NVARCHAR(64)",
+          false
+        ]
+      ],
+      "expected_real": 3,
+      "sentinel": null
+    },
+    "dim_trip_type": {
+      "pk": "trip_type_key",
+      "keys": [
+        "trip_type_code"
+      ],
+      "attrs": [
+        [
+          "trip_type_code",
+          "NVARCHAR(64)",
+          false
+        ]
+      ],
+      "expected_real": 3,
+      "sentinel": null
+    },
+    "dim_shift_status": {
+      "pk": "shift_status_key",
+      "keys": [
+        "shift_status_code"
+      ],
+      "attrs": [
+        [
+          "shift_status_code",
+          "NVARCHAR(64)",
+          false
+        ]
+      ],
+      "expected_real": 3,
+      "sentinel": null
+    },
+    "dim_visit_type": {
+      "pk": "visit_type_key",
+      "keys": [
+        "visit_type_code"
+      ],
+      "attrs": [
+        [
+          "visit_type_code",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "requires_sorting",
+          "INT",
+          true
+        ]
+      ],
+      "expected_real": 5,
+      "sentinel": null
+    },
+    "dim_task_state": {
+      "pk": "task_state_key",
+      "keys": [
+        "task_status",
+        "delivery_outcome",
+        "failure_reason",
+        "return_reason",
+        "transfer_direction"
+      ],
+      "attrs": [
+        [
+          "task_status",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "delivery_outcome",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "failure_reason",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "return_reason",
+          "NVARCHAR(64)",
+          false
+        ],
+        [
+          "transfer_direction",
+          "NVARCHAR(64)",
+          false
+        ]
+      ],
+      "expected_real": null,
+      "sentinel": null
+    }
+  }
+}

@@ -1,0 +1,2888 @@
+{
+  "task": "T12",
+  "status": "PASS_T12_SQL_SCOPE",
+  "checks": {
+    "trusted_fk_48": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "pk_18": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_delivery.v_shipment_cohort_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_delivery.v_shipment_cohort_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_delivery.v_delivery_attempt_cohort_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_delivery.v_delivery_attempt_cohort_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_hub.v_hub_visit_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_hub.v_hub_visit_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_hub.v_hub_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_hub.v_hub_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_transfer.v_transfer_flow_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_transfer.v_transfer_flow_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_transfer.v_transfer_wait_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_transfer.v_transfer_wait_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_transfer.v_transfer_trip_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_transfer.v_transfer_trip_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_staff.v_workload_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_staff.v_workload_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "grain:mart_staff.v_staff_capacity_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "axis:mart_staff.v_staff_capacity_daily": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:shipment_count": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:sla_eligible": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:delivery_attempts": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:closed_visits": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:hub_inbound": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:hub_outbound": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:transfer_arrivals": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:transfer_departures": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:transfer_trips": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:ready_tasks": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:completed_tasks": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "daily_recon:shifts": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "sla_balance": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "attempt_balance": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "full_sort_duration": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "no_sort_not_in_sort": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "inventory_valid_balance": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "inventory_invalid_null": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "sort_capacity": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "transfer_load": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "transfer_role_na": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "sort_feasible": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "workload_balance": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "workload_invalid_null": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "shift_overlap": {
+      "violations": 0,
+      "status": "PASS"
+    }
+  },
+  "analysis": {
+    "excluded_shipment_dates": [
+      {
+        "order_date_key": -1,
+        "rows": 40,
+        "measure_count": 40
+      }
+    ],
+    "excluded_attempt_dates": [
+      {
+        "order_date_key": -1,
+        "rows": 42,
+        "measure_count": 42
+      }
+    ],
+    "inventory_coverage_by_hub": [
+      {
+        "hub_name": "Cầu Giấy",
+        "days": 731,
+        "valid_days": 15,
+        "first_invalid_date": 20240116,
+        "unknown_presence_days": 716,
+        "max_unknown_presence": 23
+      },
+      {
+        "hub_name": "Hoàng Mai",
+        "days": 731,
+        "valid_days": 47,
+        "first_invalid_date": 20240217,
+        "unknown_presence_days": 684,
+        "max_unknown_presence": 21
+      },
+      {
+        "hub_name": "Thủ Đức",
+        "days": 731,
+        "valid_days": 59,
+        "first_invalid_date": 20240229,
+        "unknown_presence_days": 672,
+        "max_unknown_presence": 23
+      },
+      {
+        "hub_name": "Tân Bình",
+        "days": 731,
+        "valid_days": 5,
+        "first_invalid_date": 20240106,
+        "unknown_presence_days": 726,
+        "max_unknown_presence": 33
+      }
+    ],
+    "staff_coverage_by_role": [
+      {
+        "role_code": "DELIVERY",
+        "grid_rows": 2924,
+        "valid_rows": 2924
+      },
+      {
+        "role_code": "PICKUP",
+        "grid_rows": 2924,
+        "valid_rows": 2924
+      },
+      {
+        "role_code": "SORT",
+        "grid_rows": 2924,
+        "valid_rows": 2924
+      },
+      {
+        "role_code": "TRANSFER",
+        "grid_rows": 2924,
+        "valid_rows": 0
+      }
+    ],
+    "july_delivery_yoy": [
+      {
+        "yr": 2024,
+        "receiver_city_name": null,
+        "shipments": 4,
+        "delivered": 4,
+        "on_time": 1,
+        "sla_eligible": 4,
+        "on_time_pct": "25.000000000000",
+        "retry_pct": "0E-12"
+      },
+      {
+        "yr": 2025,
+        "receiver_city_name": null,
+        "shipments": 4,
+        "delivered": 4,
+        "on_time": 3,
+        "sla_eligible": 4,
+        "on_time_pct": "75.000000000000",
+        "retry_pct": "0E-12"
+      },
+      {
+        "yr": 2024,
+        "receiver_city_name": "Hà Nội",
+        "shipments": 3700,
+        "delivered": 3628,
+        "on_time": 2063,
+        "sla_eligible": 3628,
+        "on_time_pct": "56.863285556780",
+        "retry_pct": "9.729729729729"
+      },
+      {
+        "yr": 2025,
+        "receiver_city_name": "Hà Nội",
+        "shipments": 4284,
+        "delivered": 4218,
+        "on_time": 2469,
+        "sla_eligible": 4218,
+        "on_time_pct": "58.534850640113",
+        "retry_pct": "9.477124183006"
+      },
+      {
+        "yr": 2024,
+        "receiver_city_name": "TP. Hồ Chí Minh",
+        "shipments": 4920,
+        "delivered": 4819,
+        "on_time": 2633,
+        "sla_eligible": 4819,
+        "on_time_pct": "54.637891678771",
+        "retry_pct": "9.207317073170"
+      },
+      {
+        "yr": 2025,
+        "receiver_city_name": "TP. Hồ Chí Minh",
+        "shipments": 5605,
+        "delivered": 5482,
+        "on_time": 3009,
+        "sla_eligible": 5482,
+        "on_time_pct": "54.888726742064",
+        "retry_pct": "9.794826048171"
+      }
+    ],
+    "july_staff_weekly": [
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 389,
+        "completed_tasks": 389
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 382,
+        "completed_tasks": 382
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 474,
+        "completed_tasks": 474
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 432,
+        "completed_tasks": 427
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 214,
+        "completed_tasks": 213
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 332,
+        "completed_tasks": 331
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 321,
+        "completed_tasks": 324
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 600,
+        "completed_tasks": 576
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 337,
+        "completed_tasks": 362
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 200,
+        "completed_tasks": 175
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 440,
+        "completed_tasks": 442
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 432,
+        "completed_tasks": 432
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 676,
+        "completed_tasks": 567
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 500,
+        "completed_tasks": 486
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 230,
+        "completed_tasks": 249
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 102,
+        "completed_tasks": 103
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 98,
+        "completed_tasks": 98
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 149,
+        "completed_tasks": 149
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 106,
+        "completed_tasks": 106
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 61,
+        "completed_tasks": 41
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 454,
+        "completed_tasks": 454
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 391,
+        "completed_tasks": 391
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 435,
+        "completed_tasks": 435
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 531,
+        "completed_tasks": 519
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 211,
+        "completed_tasks": 223
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 375,
+        "completed_tasks": 382
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 370,
+        "completed_tasks": 362
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 591,
+        "completed_tasks": 591
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 388,
+        "completed_tasks": 391
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 189,
+        "completed_tasks": 178
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 497,
+        "completed_tasks": 497
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 459,
+        "completed_tasks": 459
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 719,
+        "completed_tasks": 496
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 506,
+        "completed_tasks": 592
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 235,
+        "completed_tasks": 246
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 105,
+        "completed_tasks": 105
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 115,
+        "completed_tasks": 115
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 105,
+        "completed_tasks": 105
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 138,
+        "completed_tasks": 137
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 58,
+        "completed_tasks": 56
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 533,
+        "completed_tasks": 532
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 525,
+        "completed_tasks": 526
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 611,
+        "completed_tasks": 608
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 644,
+        "completed_tasks": 647
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 236,
+        "completed_tasks": 227
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 497,
+        "completed_tasks": 500
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 464,
+        "completed_tasks": 465
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 800,
+        "completed_tasks": 788
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 508,
+        "completed_tasks": 509
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 242,
+        "completed_tasks": 231
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 613,
+        "completed_tasks": 613
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 604,
+        "completed_tasks": 604
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 933,
+        "completed_tasks": 706
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 670,
+        "completed_tasks": 741
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 287,
+        "completed_tasks": 264
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 158,
+        "completed_tasks": 158
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 144,
+        "completed_tasks": 144
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 174,
+        "completed_tasks": 174
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 171,
+        "completed_tasks": 171
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 55,
+        "completed_tasks": 52
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 503,
+        "completed_tasks": 503
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 532,
+        "completed_tasks": 531
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 619,
+        "completed_tasks": 620
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 583,
+        "completed_tasks": 579
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 250,
+        "completed_tasks": 248
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 422,
+        "completed_tasks": 423
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 474,
+        "completed_tasks": 480
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 795,
+        "completed_tasks": 783
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 484,
+        "completed_tasks": 488
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 235,
+        "completed_tasks": 231
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 571,
+        "completed_tasks": 570
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 624,
+        "completed_tasks": 625
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 948,
+        "completed_tasks": 690
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 661,
+        "completed_tasks": 682
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 291,
+        "completed_tasks": 268
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-01",
+        "last_day": "2024-07-07",
+        "new_tasks": 120,
+        "completed_tasks": 120
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-08",
+        "last_day": "2024-07-14",
+        "new_tasks": 144,
+        "completed_tasks": 143
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-15",
+        "last_day": "2024-07-21",
+        "new_tasks": 149,
+        "completed_tasks": 150
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2024-07-22",
+        "last_day": "2024-07-28",
+        "new_tasks": 171,
+        "completed_tasks": 171
+      },
+      {
+        "yr": 2024,
+        "iso_year": 2024,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 3,
+        "first_day": "2024-07-29",
+        "last_day": "2024-07-31",
+        "new_tasks": 53,
+        "completed_tasks": 46
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 422,
+        "completed_tasks": 422
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 466,
+        "completed_tasks": 466
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 498,
+        "completed_tasks": 498
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 523,
+        "completed_tasks": 523
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 301,
+        "completed_tasks": 301
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 340,
+        "completed_tasks": 359
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 397,
+        "completed_tasks": 386
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 644,
+        "completed_tasks": 642
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 428,
+        "completed_tasks": 435
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 260,
+        "completed_tasks": 238
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 476,
+        "completed_tasks": 475
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 518,
+        "completed_tasks": 519
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 796,
+        "completed_tasks": 593
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 563,
+        "completed_tasks": 595
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 322,
+        "completed_tasks": 340
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 97,
+        "completed_tasks": 97
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 110,
+        "completed_tasks": 110
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 142,
+        "completed_tasks": 142
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 135,
+        "completed_tasks": 135
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 72,
+        "completed_tasks": 72
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 416,
+        "completed_tasks": 415
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 471,
+        "completed_tasks": 472
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 513,
+        "completed_tasks": 513
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 532,
+        "completed_tasks": 532
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 302,
+        "completed_tasks": 302
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 377,
+        "completed_tasks": 387
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 453,
+        "completed_tasks": 457
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 674,
+        "completed_tasks": 654
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 444,
+        "completed_tasks": 465
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 268,
+        "completed_tasks": 260
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 485,
+        "completed_tasks": 484
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 564,
+        "completed_tasks": 565
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 791,
+        "completed_tasks": 598
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 601,
+        "completed_tasks": 616
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 310,
+        "completed_tasks": 352
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 120,
+        "completed_tasks": 120
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 148,
+        "completed_tasks": 149
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 138,
+        "completed_tasks": 138
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 139,
+        "completed_tasks": 139
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 85,
+        "completed_tasks": 85
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 555,
+        "completed_tasks": 554
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 612,
+        "completed_tasks": 613
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 659,
+        "completed_tasks": 659
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 686,
+        "completed_tasks": 686
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 401,
+        "completed_tasks": 401
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 468,
+        "completed_tasks": 485
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 559,
+        "completed_tasks": 551
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 790,
+        "completed_tasks": 780
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 634,
+        "completed_tasks": 648
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 366,
+        "completed_tasks": 351
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 631,
+        "completed_tasks": 630
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 703,
+        "completed_tasks": 704
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 933,
+        "completed_tasks": 775
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 799,
+        "completed_tasks": 768
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 447,
+        "completed_tasks": 456
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 145,
+        "completed_tasks": 144
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 171,
+        "completed_tasks": 172
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 194,
+        "completed_tasks": 194
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 171,
+        "completed_tasks": 171
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 110,
+        "completed_tasks": 110
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 543,
+        "completed_tasks": 543
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 596,
+        "completed_tasks": 595
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 656,
+        "completed_tasks": 657
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 699,
+        "completed_tasks": 699
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 380,
+        "completed_tasks": 380
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 495,
+        "completed_tasks": 510
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 515,
+        "completed_tasks": 520
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 821,
+        "completed_tasks": 803
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 603,
+        "completed_tasks": 616
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 358,
+        "completed_tasks": 350
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 648,
+        "completed_tasks": 644
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 683,
+        "completed_tasks": 687
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 987,
+        "completed_tasks": 723
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 797,
+        "completed_tasks": 770
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 449,
+        "completed_tasks": 440
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 27,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 6,
+        "first_day": "2025-07-01",
+        "last_day": "2025-07-06",
+        "new_tasks": 159,
+        "completed_tasks": 159
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 28,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-07",
+        "last_day": "2025-07-13",
+        "new_tasks": 148,
+        "completed_tasks": 147
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 29,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-14",
+        "last_day": "2025-07-20",
+        "new_tasks": 158,
+        "completed_tasks": 159
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 30,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 7,
+        "first_day": "2025-07-21",
+        "last_day": "2025-07-27",
+        "new_tasks": 163,
+        "completed_tasks": 163
+      },
+      {
+        "yr": 2025,
+        "iso_year": 2025,
+        "iso_week": 31,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "july_days": 4,
+        "first_day": "2025-07-28",
+        "last_day": "2025-07-31",
+        "new_tasks": 108,
+        "completed_tasks": 108
+      }
+    ],
+    "july2025_staff_shortage": [
+      {
+        "hub_key": 3,
+        "role_key": 3,
+        "hub_name": "Cầu Giấy",
+        "role_code": "DELIVERY",
+        "demand": 2210,
+        "hours": "735.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "442.000000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 3,
+        "role_key": 1,
+        "hub_name": "Cầu Giấy",
+        "role_code": "PICKUP",
+        "demand": 2100,
+        "hours": "730.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "420.000000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 3,
+        "role_key": 2,
+        "hub_name": "Cầu Giấy",
+        "role_code": "SORT",
+        "demand": 2675,
+        "hours": "619.000000",
+        "rate": "10.0000",
+        "feasible_sort_capacity": "2635.0000",
+        "required_hours": "267.500000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 3,
+        "role_key": 4,
+        "hub_name": "Cầu Giấy",
+        "role_code": "TRANSFER",
+        "demand": 556,
+        "hours": "387.000000",
+        "rate": null,
+        "feasible_sort_capacity": null,
+        "required_hours": null,
+        "shortage_hours": null,
+        "additional_shifts_8h": null
+      },
+      {
+        "hub_key": 4,
+        "role_key": 3,
+        "hub_name": "Hoàng Mai",
+        "role_code": "DELIVERY",
+        "demand": 2234,
+        "hours": "754.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "446.800000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 4,
+        "role_key": 1,
+        "hub_name": "Hoàng Mai",
+        "role_code": "PICKUP",
+        "demand": 2246,
+        "hours": "742.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "449.200000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 4,
+        "role_key": 2,
+        "hub_name": "Hoàng Mai",
+        "role_code": "SORT",
+        "demand": 2751,
+        "hours": "607.000000",
+        "rate": "10.0000",
+        "feasible_sort_capacity": "2728.0000",
+        "required_hours": "275.100000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 4,
+        "role_key": 4,
+        "hub_name": "Hoàng Mai",
+        "role_code": "TRANSFER",
+        "demand": 631,
+        "hours": "393.000000",
+        "rate": null,
+        "feasible_sort_capacity": null,
+        "required_hours": null,
+        "shortage_hours": null,
+        "additional_shifts_8h": null
+      },
+      {
+        "hub_key": 2,
+        "role_key": 3,
+        "hub_name": "Thủ Đức",
+        "role_code": "DELIVERY",
+        "demand": 2913,
+        "hours": "944.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "582.600000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 2,
+        "role_key": 1,
+        "hub_name": "Thủ Đức",
+        "role_code": "PICKUP",
+        "demand": 2853,
+        "hours": "928.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "570.600000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 2,
+        "role_key": 2,
+        "hub_name": "Thủ Đức",
+        "role_code": "SORT",
+        "demand": 3513,
+        "hours": "611.000000",
+        "rate": "10.0000",
+        "feasible_sort_capacity": "3500.0000",
+        "required_hours": "351.300000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 2,
+        "role_key": 4,
+        "hub_name": "Thủ Đức",
+        "role_code": "TRANSFER",
+        "demand": 791,
+        "hours": "410.000000",
+        "rate": null,
+        "feasible_sort_capacity": null,
+        "required_hours": null,
+        "shortage_hours": null,
+        "additional_shifts_8h": null
+      },
+      {
+        "hub_key": 1,
+        "role_key": 3,
+        "hub_name": "Tân Bình",
+        "role_code": "DELIVERY",
+        "demand": 2874,
+        "hours": "962.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "574.800000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 1,
+        "role_key": 1,
+        "hub_name": "Tân Bình",
+        "role_code": "PICKUP",
+        "demand": 2828,
+        "hours": "930.000000",
+        "rate": "5.0000",
+        "feasible_sort_capacity": null,
+        "required_hours": "565.600000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 1,
+        "role_key": 2,
+        "hub_name": "Tân Bình",
+        "role_code": "SORT",
+        "demand": 3564,
+        "hours": "600.000000",
+        "rate": "10.0000",
+        "feasible_sort_capacity": "3360.0000",
+        "required_hours": "356.400000000000000",
+        "shortage_hours": "0.000000",
+        "additional_shifts_8h": "0"
+      },
+      {
+        "hub_key": 1,
+        "role_key": 4,
+        "hub_name": "Tân Bình",
+        "role_code": "TRANSFER",
+        "demand": 736,
+        "hours": "386.000000",
+        "rate": null,
+        "feasible_sort_capacity": null,
+        "required_hours": null,
+        "shortage_hours": null,
+        "additional_shifts_8h": null
+      }
+    ],
+    "hub_stage_kpi": [
+      {
+        "hub_name": "Cầu Giấy",
+        "closed_visits": 56496,
+        "avg_dwell_min": "1000.797861",
+        "avg_sort_wait_full_min": "868.580418",
+        "avg_sort_full_min": "5.991868",
+        "avg_outbound_full_min": "87.013793"
+      },
+      {
+        "hub_name": "Hoàng Mai",
+        "closed_visits": 58022,
+        "avg_dwell_min": "916.335458",
+        "avg_sort_wait_full_min": "783.890994",
+        "avg_sort_full_min": "5.999198",
+        "avg_outbound_full_min": "78.446136"
+      },
+      {
+        "hub_name": "Thủ Đức",
+        "closed_visits": 74871,
+        "avg_dwell_min": "1204.805772",
+        "avg_sort_wait_full_min": "1114.449295",
+        "avg_sort_full_min": "6.003419",
+        "avg_outbound_full_min": "69.603023"
+      },
+      {
+        "hub_name": "Tân Bình",
+        "closed_visits": 73150,
+        "avg_dwell_min": "1324.462802",
+        "avg_sort_wait_full_min": "1250.419347",
+        "avg_sort_full_min": "5.993496",
+        "avg_outbound_full_min": "64.955641"
+      }
+    ],
+    "transfer_kpi": [
+      {
+        "from_hub_name": "Hoàng Mai",
+        "to_hub_name": "Cầu Giấy",
+        "trips": 2641,
+        "avg_trip_minutes": "100.000000",
+        "utilization_pct": "11.792881484286"
+      },
+      {
+        "from_hub_name": "Cầu Giấy",
+        "to_hub_name": "Hoàng Mai",
+        "trips": 2575,
+        "avg_trip_minutes": "100.000000",
+        "utilization_pct": "11.661165048543"
+      },
+      {
+        "from_hub_name": "Thủ Đức",
+        "to_hub_name": "Tân Bình",
+        "trips": 2927,
+        "avg_trip_minutes": "100.000000",
+        "utilization_pct": "13.670994192005"
+      },
+      {
+        "from_hub_name": "Tân Bình",
+        "to_hub_name": "Thủ Đức",
+        "trips": 2806,
+        "avg_trip_minutes": "100.000000",
+        "utilization_pct": "13.790092658588"
+      }
+    ],
+    "trace_retry_delivered": {
+      "shipment": [
+        {
+          "shipment_id": "SH00000015",
+          "created_at": "2024-01-01 20:46:00",
+          "picked_at": "2024-01-02 09:19:00",
+          "delivered_at": "2024-01-04 08:49:00",
+          "returned_at": null,
+          "closed_at": "2024-01-04 08:49:00",
+          "shipment_status": "DELIVERED"
+        }
+      ],
+      "tasks": [
+        {
+          "task_type": "PICKUP",
+          "source_task_id": "PU00000015",
+          "requested_at": "2024-01-01 20:46:00",
+          "ready_at_effective": "2024-01-01 20:46:00",
+          "completed_at": "2024-01-02 09:19:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": "TR00000138",
+          "shift_id": "SF00000045"
+        },
+        {
+          "task_type": "SORT",
+          "source_task_id": "SO00000163",
+          "requested_at": "2024-01-02 10:17:00",
+          "ready_at_effective": "2024-01-02 10:17:00",
+          "completed_at": "2024-01-02 10:32:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": null,
+          "shift_id": "SF00000048"
+        },
+        {
+          "task_type": "TRANSFER",
+          "source_task_id": "TF00000040",
+          "requested_at": "2024-01-02 10:32:00",
+          "ready_at_effective": "2024-01-02 10:32:00",
+          "completed_at": "2024-01-02 13:07:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": "TR00000200",
+          "shift_id": "SF00000054"
+        },
+        {
+          "task_type": "SORT",
+          "source_task_id": "SO00000377",
+          "requested_at": "2024-01-02 13:07:00",
+          "ready_at_effective": "2024-01-03 00:00:00",
+          "completed_at": "2024-01-03 09:30:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": null,
+          "shift_id": "SF00000103"
+        },
+        {
+          "task_type": "DELIVERY",
+          "source_task_id": "DE00000357",
+          "requested_at": "2024-01-03 09:30:00",
+          "ready_at_effective": "2024-01-03 09:30:00",
+          "completed_at": "2024-01-03 10:44:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "FAILED",
+          "attempt_no": 1,
+          "trip_id": "TR00000383",
+          "shift_id": "SF00000104"
+        },
+        {
+          "task_type": "DELIVERY",
+          "source_task_id": "DE00000520",
+          "requested_at": "2024-01-03 11:04:00",
+          "ready_at_effective": "2024-01-04 08:00:00",
+          "completed_at": "2024-01-04 08:49:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "DELIVERED",
+          "attempt_no": 2,
+          "trip_id": "TR00000576",
+          "shift_id": "SF00000148"
+        }
+      ],
+      "visits": [
+        {
+          "visit_id": "V00000175",
+          "hub_key": 3,
+          "in_at": "2024-01-02 10:17:00",
+          "sort_start_at": "2024-01-02 10:26:00",
+          "sort_end_at": "2024-01-02 10:32:00",
+          "out_at": "2024-01-02 12:12:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "115.0000"
+        },
+        {
+          "visit_id": "V00000389",
+          "hub_key": 4,
+          "in_at": "2024-01-02 13:07:00",
+          "sort_start_at": "2024-01-03 09:23:00",
+          "sort_end_at": "2024-01-03 09:30:00",
+          "out_at": "2024-01-03 10:15:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "1268.0000"
+        },
+        {
+          "visit_id": "V00000786",
+          "hub_key": 4,
+          "in_at": "2024-01-03 11:04:00",
+          "sort_start_at": null,
+          "sort_end_at": null,
+          "out_at": "2024-01-04 08:12:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "1268.0000"
+        }
+      ]
+    },
+    "trace_returned": {
+      "shipment": [
+        {
+          "shipment_id": "SH00000010",
+          "created_at": "2024-01-01 17:52:00",
+          "picked_at": "2024-01-02 08:31:00",
+          "delivered_at": null,
+          "returned_at": "2024-01-05 09:53:00",
+          "closed_at": "2024-01-05 09:53:00",
+          "shipment_status": "RETURNED"
+        }
+      ],
+      "tasks": [
+        {
+          "task_type": "PICKUP",
+          "source_task_id": "PU00000010",
+          "requested_at": "2024-01-01 17:52:00",
+          "ready_at_effective": "2024-01-01 17:52:00",
+          "completed_at": "2024-01-02 08:31:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": "TR00000136",
+          "shift_id": "SF00000045"
+        },
+        {
+          "task_type": "SORT",
+          "source_task_id": "SO00000149",
+          "requested_at": "2024-01-02 08:46:00",
+          "ready_at_effective": "2024-01-02 08:46:00",
+          "completed_at": "2024-01-02 09:12:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": null,
+          "shift_id": "SF00000048"
+        },
+        {
+          "task_type": "DELIVERY",
+          "source_task_id": "DE00000104",
+          "requested_at": "2024-01-02 09:12:00",
+          "ready_at_effective": "2024-01-02 09:12:00",
+          "completed_at": "2024-01-02 09:58:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "FAILED",
+          "attempt_no": 1,
+          "trip_id": "TR00000213",
+          "shift_id": "SF00000050"
+        },
+        {
+          "task_type": "DELIVERY",
+          "source_task_id": "DE00000275",
+          "requested_at": "2024-01-02 10:24:00",
+          "ready_at_effective": "2024-01-03 08:00:00",
+          "completed_at": "2024-01-03 09:14:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "FAILED",
+          "attempt_no": 2,
+          "trip_id": "TR00000359",
+          "shift_id": "SF00000096"
+        },
+        {
+          "task_type": "DELIVERY",
+          "source_task_id": "DE00000509",
+          "requested_at": "2024-01-03 09:57:00",
+          "ready_at_effective": "2024-01-04 08:00:00",
+          "completed_at": "2024-01-04 09:00:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "FAILED",
+          "attempt_no": 3,
+          "trip_id": "TR00000557",
+          "shift_id": "SF00000138"
+        },
+        {
+          "task_type": "RETURN",
+          "source_task_id": "RT00000011",
+          "requested_at": "2024-01-04 09:18:00",
+          "ready_at_effective": "2024-01-05 08:00:00",
+          "completed_at": "2024-01-05 09:53:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": "TR00000748",
+          "shift_id": "SF00000183"
+        }
+      ],
+      "visits": [
+        {
+          "visit_id": "V00000161",
+          "hub_key": 3,
+          "in_at": "2024-01-02 08:46:00",
+          "sort_start_at": "2024-01-02 09:06:00",
+          "sort_end_at": "2024-01-02 09:12:00",
+          "out_at": "2024-01-02 09:27:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "41.0000"
+        },
+        {
+          "visit_id": "V00000455",
+          "hub_key": 3,
+          "in_at": "2024-01-02 10:24:00",
+          "sort_start_at": null,
+          "sort_end_at": null,
+          "out_at": "2024-01-03 08:45:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "1341.0000"
+        },
+        {
+          "visit_id": "V00000773",
+          "hub_key": 3,
+          "in_at": "2024-01-03 09:57:00",
+          "sort_start_at": null,
+          "sort_end_at": null,
+          "out_at": "2024-01-04 08:30:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "1353.0000"
+        },
+        {
+          "visit_id": "V00001127",
+          "hub_key": 3,
+          "in_at": "2024-01-04 09:18:00",
+          "sort_start_at": null,
+          "sort_end_at": null,
+          "out_at": "2024-01-05 08:40:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "1402.0000"
+        }
+      ]
+    },
+    "trace_pending": {
+      "shipment": [
+        {
+          "shipment_id": "SH00180609",
+          "created_at": "2025-12-22 21:37:00",
+          "picked_at": "2025-12-23 09:14:00",
+          "delivered_at": null,
+          "returned_at": null,
+          "closed_at": null,
+          "shipment_status": "OPEN"
+        }
+      ],
+      "tasks": [
+        {
+          "task_type": "PICKUP",
+          "source_task_id": "PU00180609",
+          "requested_at": "2025-12-22 21:37:00",
+          "ready_at_effective": "2025-12-22 21:37:00",
+          "completed_at": "2025-12-23 09:14:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": "TR00117845",
+          "shift_id": "SF00035780"
+        },
+        {
+          "task_type": "SORT",
+          "source_task_id": "SO00234728",
+          "requested_at": "2025-12-23 09:46:00",
+          "ready_at_effective": "2025-12-23 09:46:00",
+          "completed_at": "2025-12-27 09:07:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": null,
+          "shift_id": "SF00036009"
+        },
+        {
+          "task_type": "TRANSFER",
+          "source_task_id": "TF00055531",
+          "requested_at": "2025-12-27 09:07:00",
+          "ready_at_effective": "2025-12-27 09:07:00",
+          "completed_at": "2025-12-27 10:07:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": "TR00118603",
+          "shift_id": "SF00036017"
+        },
+        {
+          "task_type": "SORT",
+          "source_task_id": "SO00236550",
+          "requested_at": "2025-12-27 10:07:00",
+          "ready_at_effective": "2025-12-28 00:00:00",
+          "completed_at": "2025-12-31 08:50:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "N/A",
+          "attempt_no": null,
+          "trip_id": null,
+          "shift_id": "SF00036250"
+        },
+        {
+          "task_type": "DELIVERY",
+          "source_task_id": "DE00202864",
+          "requested_at": "2025-12-31 08:50:00",
+          "ready_at_effective": "2025-12-31 08:50:00",
+          "completed_at": "2025-12-31 09:34:00",
+          "task_status": "COMPLETED",
+          "delivery_outcome": "FAILED",
+          "attempt_no": 1,
+          "trip_id": "TR00119274",
+          "shift_id": "SF00036253"
+        },
+        {
+          "task_type": "DELIVERY",
+          "source_task_id": "DE00202969",
+          "requested_at": "2025-12-31 09:46:00",
+          "ready_at_effective": "2026-01-01 08:00:00",
+          "completed_at": null,
+          "task_status": "PENDING",
+          "delivery_outcome": "N/A",
+          "attempt_no": 2,
+          "trip_id": null,
+          "shift_id": null
+        }
+      ],
+      "visits": [
+        {
+          "visit_id": "V00259999",
+          "hub_key": 1,
+          "in_at": "2025-12-23 09:46:00",
+          "sort_start_at": "2025-12-27 09:00:00",
+          "sort_end_at": "2025-12-27 09:07:00",
+          "out_at": "2025-12-27 09:12:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "5726.0000"
+        },
+        {
+          "visit_id": "V00261986",
+          "hub_key": 2,
+          "in_at": "2025-12-27 10:07:00",
+          "sort_start_at": "2025-12-31 08:44:00",
+          "sort_end_at": "2025-12-31 08:50:00",
+          "out_at": "2025-12-31 09:00:00",
+          "state_at_cutoff": "CLOSED",
+          "dwell_minutes": "5693.0000"
+        },
+        {
+          "visit_id": "V00263742",
+          "hub_key": 2,
+          "in_at": "2025-12-31 09:46:00",
+          "sort_start_at": null,
+          "sort_end_at": null,
+          "out_at": null,
+          "state_at_cutoff": "OPEN",
+          "dwell_minutes": null
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "T09 dirty-data and full-build regression use previous T09/T10C evidence; not rerun here",
+    "Final redesigned web/API and cloud parity belong to T15",
+    "Trace samples are illustrative actual Fact rows, not independent raw reprocessing"
+  ]
+}

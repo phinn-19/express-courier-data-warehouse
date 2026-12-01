@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('p_dim_date') }} WHERE date_key<=0 OR full_date IS NULL OR date_key<>CONVERT(int,CONVERT(char(8),full_date,112)) OR iso_week NOT BETWEEN 1 AND 53 OR iso_year<>YEAR(DATEADD(day,3,week_start)) OR is_observed_day NOT IN (0,1) OR is_full_observed_week NOT IN (0,1)

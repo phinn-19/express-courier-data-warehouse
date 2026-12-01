@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "files": [
+    "static/app.js",
+    "static/charts.js"
+  ],
+  "command": "node --check"
+}

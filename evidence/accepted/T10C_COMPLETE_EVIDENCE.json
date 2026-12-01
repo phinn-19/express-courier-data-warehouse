@@ -1,0 +1,351 @@
+{
+  "status": "PASS_T10C_LOCAL_SCOPE",
+  "task": "T10C",
+  "mode": "SUPPLEMENTAL_WITH_REPLAY",
+  "binding": {
+    "run_id": "b6cee5e9-0403-446f-8fa3-b11c1fdd70a3",
+    "snapshot_id": "d716c330-a16d-407b-bbbf-235a369a0a8c",
+    "dataset_version": "b2be0f578039a9b7fab266623d4c101831d41e4f0a0e0dc922a10c1dbc194691",
+    "processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2"
+  },
+  "capacity_before": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 4352.0,
+    "data_used_mib": 4172.875,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 162.9139404296875,
+    "log_allocated_mib": 1983.9921875,
+    "log_used_mib": 8.3642578125,
+    "log_used_percent": 0.4215872287750244
+  },
+  "cross_fact": {
+    "trip_parcel_counts": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "shift_completed_tasks": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "delivered_shipments": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "shipment_valid_dwell": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "hub_outbound_by_day": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "hub_sort_by_day": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "delivery_attempt_balance": {
+      "violations": 0,
+      "status": "PASS"
+    },
+    "sla_balance": {
+      "violations": 0,
+      "status": "PASS"
+    }
+  },
+  "scratch": {
+    "schema": "t10c_probe_a47529fdd9",
+    "foreign_keys": [
+      {
+        "constraint": "FK_fact_courier_trip_area_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_base_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_destination_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_employee_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_role_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_shift_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_trip_end_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_trip_start_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_courier_trip_trip_type_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_employee_shift_employee_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_employee_shift_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_employee_shift_role_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_employee_shift_shift_status_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_employee_shift_work_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_daily_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_daily_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_visit_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_visit_in_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_visit_out_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_visit_sort_end_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_visit_sort_start_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_hub_visit_visit_type_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_closed_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_delivered_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_destination_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_order_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_origin_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_pickup_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_promised_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_receiver_area_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_returned_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_sender_area_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_service_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_shipment_lifecycle_shipment_status_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_completed_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_departed_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_employee_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_operational_hub_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_order_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_ready_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_receiver_area_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_requested_date_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_role_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_sender_area_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_service_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_task_state_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_task_type_key",
+        "error": 547,
+        "status": "PASS"
+      },
+      {
+        "constraint": "FK_fact_task_transfer_to_hub_key",
+        "error": 547,
+        "status": "PASS"
+      }
+    ],
+    "scd_type1": [
+      {
+        "dimension": "dim_hub",
+        "old_key": 1,
+        "updated_key": 1,
+        "new_key": 5,
+        "repeat_stable": true,
+        "status": "PASS"
+      },
+      {
+        "dimension": "dim_area",
+        "old_key": 1,
+        "updated_key": 1,
+        "new_key": 13,
+        "repeat_stable": true,
+        "status": "PASS"
+      },
+      {
+        "dimension": "dim_service",
+        "old_key": 1,
+        "updated_key": 1,
+        "new_key": 4,
+        "repeat_stable": true,
+        "status": "PASS"
+      },
+      {
+        "dimension": "dim_employee",
+        "old_key": 1,
+        "updated_key": 1,
+        "new_key": 57,
+        "repeat_stable": true,
+        "status": "PASS"
+      }
+    ],
+    "rolled_back": true
+  },
+  "capacity_after": {
+    "server": "LAPTOP-FEPL79DG\\SQLEXPRESS",
+    "database": "ExpressCourierDW_V3_1",
+    "data_allocated_mib": 4352.0,
+    "data_used_mib": 4173.0,
+    "data_limit_mib": 10240,
+    "stop_used_mib": 9216,
+    "d_free_gib": 162.91393661499023,
+    "log_allocated_mib": 1983.9921875,
+    "log_used_mib": 10.052734375,
+    "log_used_percent": 0.5066922307014465
+  },
+  "replay_evidence": "D:\\ExpressCourierDW\\logs\\t10c\\20261130_115139_a081b3e0\\T10C_EVIDENCE.json",
+  "replay_status": "FACT_REPLAY_PASS_T10C_PENDING"
+}

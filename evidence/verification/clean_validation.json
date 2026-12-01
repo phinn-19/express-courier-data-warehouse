@@ -1,0 +1,356 @@
+{
+  "passed": 76,
+  "total": 76,
+  "checks": [
+    {
+      "check": "cities.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "hubs.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "areas.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "services.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "employees.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "employee_shifts.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "hub_daily_capacity.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "shipments.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "courier_trips.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "trip_stops.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "pickup_tasks.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "hub_events.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "sort_tasks.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "transfer_tasks.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "delivery_tasks.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "return_tasks.csv manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "PK city_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK hub_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK area_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK service_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK employee_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK shift_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK hub_id,work_date",
+      "status": "PASS"
+    },
+    {
+      "check": "PK shipment_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK trip_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK stop_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK pickup_task_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK event_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK sort_task_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK transfer_task_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK delivery_task_id",
+      "status": "PASS"
+    },
+    {
+      "check": "PK return_task_id",
+      "status": "PASS"
+    },
+    {
+      "check": "Danh mục đúng thành phố, kho, vai trò",
+      "status": "PASS"
+    },
+    {
+      "check": "Vận đơn đúng kho gửi/nhận, cùng thành phố",
+      "status": "PASS"
+    },
+    {
+      "check": "SLA, cân nặng, tiền nguồn hợp lệ",
+      "status": "PASS"
+    },
+    {
+      "check": "Ca đúng nhân viên/kho/vai trò/ngày tuyển",
+      "status": "PASS"
+    },
+    {
+      "check": "Ca WORKED/OFF/ABSENT và giờ hợp lệ",
+      "status": "PASS"
+    },
+    {
+      "check": "Chuyến đúng ca, kho, vai trò",
+      "status": "PASS"
+    },
+    {
+      "check": "Điểm dừng thuộc chuyến, nằm trong thời gian chuyến",
+      "status": "PASS"
+    },
+    {
+      "check": "Thứ tự điểm dừng liên tục, không chồng thời gian",
+      "status": "PASS"
+    },
+    {
+      "check": "Điểm dừng đúng khu vực hoặc kho đích",
+      "status": "PASS"
+    },
+    {
+      "check": "pickup yêu cầu và trạng thái",
+      "status": "PASS"
+    },
+    {
+      "check": "pickup đúng chuyến và điểm dừng",
+      "status": "PASS"
+    },
+    {
+      "check": "pickup đúng điểm phục vụ, không ra ngoài thời gian dừng",
+      "status": "PASS"
+    },
+    {
+      "check": "delivery yêu cầu và trạng thái",
+      "status": "PASS"
+    },
+    {
+      "check": "delivery đúng chuyến và điểm dừng",
+      "status": "PASS"
+    },
+    {
+      "check": "delivery đúng điểm phục vụ, không ra ngoài thời gian dừng",
+      "status": "PASS"
+    },
+    {
+      "check": "return yêu cầu và trạng thái",
+      "status": "PASS"
+    },
+    {
+      "check": "return đúng chuyến và điểm dừng",
+      "status": "PASS"
+    },
+    {
+      "check": "return đúng điểm phục vụ, không ra ngoài thời gian dừng",
+      "status": "PASS"
+    },
+    {
+      "check": "transfer yêu cầu và trạng thái",
+      "status": "PASS"
+    },
+    {
+      "check": "transfer đúng chuyến và điểm dừng",
+      "status": "PASS"
+    },
+    {
+      "check": "Trung chuyển đúng kho đích, giờ đi và đến",
+      "status": "PASS"
+    },
+    {
+      "check": "Chuyến không rỗng, không vượt giới hạn kiện, không lặp kiện",
+      "status": "PASS"
+    },
+    {
+      "check": "Điểm dừng có nhiệm vụ và có chuyến gom nhiều kiện",
+      "status": "PASS"
+    },
+    {
+      "check": "Thao tác phục vụ từng kiện không chồng lấn trong chuyến",
+      "status": "PASS"
+    },
+    {
+      "check": "Phân loại đúng ca và trạng thái",
+      "status": "PASS"
+    },
+    {
+      "check": "Không chồng chuyến hoặc nhiệm vụ phân loại của cùng nhân viên",
+      "status": "PASS"
+    },
+    {
+      "check": "Giới hạn phân loại theo kho/ngày",
+      "status": "PASS"
+    },
+    {
+      "check": "Sự kiện kho không trùng loại/lượt, đúng kỳ",
+      "status": "PASS"
+    },
+    {
+      "check": "Lượt kho đúng một đơn/kho/loại, IN trước OUT",
+      "status": "PASS"
+    },
+    {
+      "check": "Các lượt kho không chồng lấn",
+      "status": "PASS"
+    },
+    {
+      "check": "Mốc phân loại hợp lệ, không phân loại lại khi giao lại/hoàn",
+      "status": "PASS"
+    },
+    {
+      "check": "Nhiệm vụ phân loại khớp lượt kho, mốc và mã sự kiện",
+      "status": "PASS"
+    },
+    {
+      "check": "Một yêu cầu lấy mỗi đơn; nhập kho đúng cuối chuyến",
+      "status": "PASS"
+    },
+    {
+      "check": "Chuyển đi/hoàn đúng hướng và 2 lượt kho",
+      "status": "PASS"
+    },
+    {
+      "check": "Yêu cầu trung chuyển đúng lượt nguồn và mốc sẵn sàng",
+      "status": "PASS"
+    },
+    {
+      "check": "Mỗi OUT đúng một chuyến, không xuất lượt còn chờ",
+      "status": "PASS"
+    },
+    {
+      "check": "Giao lần 1–3 liên tục, chỉ giao lại sau thất bại không từ chối",
+      "status": "PASS"
+    },
+    {
+      "check": "Giao đầu sau phân loại tại kho đích, giao lại sau nhập lại kho",
+      "status": "PASS"
+    },
+    {
+      "check": "Kết quả giao/COD hợp lệ",
+      "status": "PASS"
+    },
+    {
+      "check": "Mỗi lần giao thất bại đều nhập lại kho khi kết thúc chuyến",
+      "status": "PASS"
+    },
+    {
+      "check": "Hoàn về người gửi chỉ sau từ chối hoặc lần 3 thất bại",
+      "status": "PASS"
+    },
+    {
+      "check": "Mỗi đơn kết thúc tối đa một lần, không giao sau thành công",
+      "status": "PASS"
+    },
+    {
+      "check": "Đối soát toàn bộ vận đơn tại cuối kỳ",
+      "status": "PASS"
+    },
+    {
+      "check": "Tồn kho không âm, khớp lượt kho mở",
+      "status": "PASS"
+    }
+  ],
+  "stats": {
+    "shipments": 183434,
+    "rows": 2270049,
+    "cross_hub_shipments": 55105,
+    "trips": 119294,
+    "multi_parcel_trips": 84334,
+    "multi_parcel_trips_by_type": {
+      "DELIVERY": {
+        "total": 51489,
+        "multi": 40009,
+        "max": 12
+      },
+      "PICKUP": {
+        "total": 56856,
+        "multi": 34858,
+        "max": 10
+      },
+      "TRANSFER": {
+        "total": 10949,
+        "multi": 9467,
+        "max": 37
+      }
+    },
+    "multi_parcel_stops": 104329,
+    "delivered": 178447,
+    "returned": 3742,
+    "unfinished": 1245,
+    "on_time": 127998,
+    "failed_attempts": 24497,
+    "executed_retries": 20708,
+    "forward_transfers": 54812,
+    "return_transfers": 1141,
+    "open_hub_visits": 1112,
+    "days_at_sort_capacity": 939,
+    "max_end_of_day_stock": 445,
+    "year_city": {
+      "HCM": {
+        "2024": 48090,
+        "2025": 55512
+      },
+      "HN": {
+        "2024": 37195,
+        "2025": 42637
+      }
+    }
+  }
+}

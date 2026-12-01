@@ -1,0 +1,2 @@
+{{ config(materialized='table', schema='transform', pre_hook=v31_t10_binding(), as_columnstore=false) }}
+SELECT t.employee_id,CASE WHEN t._q_contract_type='VALID' THEN t.contract_type END contract_type,CASE WHEN t._q_hire_date='VALID' THEN t.hire_date END hire_date,CASE WHEN t._q_hub_id='VALID' THEN t.hub_id END home_hub_id,CASE WHEN t._q_role='VALID' THEN t.role END declared_role FROM {{ source('v31_t10_stg', 'employees') }} t WHERE t._q_employee_id='VALID' AND t.employee_id IS NOT NULL

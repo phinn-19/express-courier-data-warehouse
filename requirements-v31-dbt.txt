@@ -1,0 +1,5 @@
+# Existing .venv-dbt, Python 3.12.10. Keep pandas validation in .venv.
+dbt-core==1.12.6
+dbt-sqlserver==1.12.2
+pyodbc==5.4.0
+PyYAML==6.0.3

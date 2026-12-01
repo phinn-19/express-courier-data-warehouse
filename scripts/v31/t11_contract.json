@@ -1,0 +1,240 @@
+{
+  "mart_delivery.v_shipment_cohort_daily": {
+    "grain": [
+      "order_date_key",
+      "sender_area_key",
+      "receiver_area_key",
+      "service_key"
+    ],
+    "date_key": "order_date_key",
+    "required": [
+      "order_date_key",
+      "sender_area_key",
+      "receiver_area_key",
+      "service_key",
+      "shipment_count",
+      "delivered_count",
+      "returned_count",
+      "closed_shipment_count",
+      "sla_eligible_count",
+      "on_time_count",
+      "late_delivery_count",
+      "sla_unknown_count",
+      "attempted_shipment_count",
+      "retried_shipment_count",
+      "delivery_lead_time_minutes",
+      "delivery_lead_time_valid_count",
+      "total_dwell_minutes",
+      "total_dwell_valid_shipment_count",
+      "receiver_city_id"
+    ]
+  },
+  "mart_delivery.v_delivery_attempt_cohort_daily": {
+    "grain": [
+      "order_date_key",
+      "sender_area_key",
+      "receiver_area_key",
+      "service_key",
+      "task_state_key"
+    ],
+    "date_key": "order_date_key",
+    "required": [
+      "order_date_key",
+      "sender_area_key",
+      "receiver_area_key",
+      "service_key",
+      "task_state_key",
+      "delivery_request_count",
+      "delivery_attempt_count",
+      "success_attempt_count",
+      "failed_attempt_count",
+      "receiver_city_id",
+      "failure_reason"
+    ]
+  },
+  "mart_hub.v_hub_visit_daily": {
+    "grain": [
+      "out_date_key",
+      "hub_key",
+      "visit_type_key"
+    ],
+    "date_key": "out_date_key",
+    "required": [
+      "out_date_key",
+      "hub_key",
+      "visit_type_key",
+      "closed_visit_count",
+      "dwell_minutes",
+      "valid_dwell_visit_count",
+      "sort_wait_minutes",
+      "valid_sort_wait_count",
+      "sorting_minutes",
+      "valid_sorting_count",
+      "outbound_wait_minutes",
+      "valid_outbound_wait_count",
+      "no_sort_wait_minutes",
+      "valid_no_sort_wait_count",
+      "full_sort_visit_count",
+      "full_sort_dwell_minutes",
+      "full_sort_wait_minutes",
+      "full_sorting_minutes",
+      "full_sort_outbound_wait_minutes",
+      "city_id"
+    ]
+  },
+  "mart_hub.v_hub_daily": {
+    "grain": [
+      "date_key",
+      "hub_key"
+    ],
+    "date_key": "date_key",
+    "required": [
+      "date_key",
+      "hub_key",
+      "sort_capacity_count",
+      "sort_requested_count",
+      "sorted_count",
+      "unsorted_opening_count",
+      "unsorted_eod_count",
+      "sort_ready_new_count",
+      "sort_ready_opening_count",
+      "sort_ready_eod_count",
+      "capacity_reached_flag",
+      "valid_capacity_day_count",
+      "inbound_count",
+      "outbound_count",
+      "opening_inventory_count",
+      "closing_inventory_count",
+      "sorted_waiting_outbound_count",
+      "no_sort_inventory_count",
+      "unknown_inventory_state_count",
+      "inventory_valid_day_count",
+      "sort_balance_valid_day_count",
+      "sort_ready_balance_valid_day_count",
+      "city_id"
+    ]
+  },
+  "mart_transfer.v_transfer_flow_daily": {
+    "grain": [
+      "completed_date_key",
+      "from_hub_key",
+      "to_hub_key",
+      "transfer_direction"
+    ],
+    "date_key": "completed_date_key",
+    "required": [
+      "completed_date_key",
+      "from_hub_key",
+      "to_hub_key",
+      "transfer_direction",
+      "transfer_count",
+      "transfer_minutes",
+      "valid_transfer_duration_count",
+      "city_id"
+    ]
+  },
+  "mart_transfer.v_transfer_wait_daily": {
+    "grain": [
+      "departed_date_key",
+      "from_hub_key",
+      "to_hub_key",
+      "transfer_direction"
+    ],
+    "date_key": "departed_date_key",
+    "required": [
+      "departed_date_key",
+      "from_hub_key",
+      "to_hub_key",
+      "transfer_direction",
+      "departed_transfer_count",
+      "transfer_wait_minutes",
+      "valid_wait_count",
+      "city_id"
+    ]
+  },
+  "mart_transfer.v_transfer_trip_daily": {
+    "grain": [
+      "trip_start_date_key",
+      "from_hub_key",
+      "to_hub_key"
+    ],
+    "date_key": "trip_start_date_key",
+    "required": [
+      "trip_start_date_key",
+      "from_hub_key",
+      "to_hub_key",
+      "transfer_trip_count",
+      "trip_duration_minutes",
+      "valid_trip_duration_count",
+      "loaded_known_trip_count",
+      "loaded_known_parcel_count",
+      "valid_load_trip_count",
+      "valid_loaded_parcel_count",
+      "valid_parcel_capacity_count",
+      "city_id"
+    ]
+  },
+  "mart_staff.v_workload_daily": {
+    "grain": [
+      "date_key",
+      "hub_key",
+      "role_key"
+    ],
+    "date_key": "date_key",
+    "required": [
+      "date_key",
+      "hub_key",
+      "role_key",
+      "new_ready_task_count",
+      "completed_task_count",
+      "opening_backlog_count",
+      "closing_backlog_count",
+      "workload_balance_valid_flag",
+      "city_id",
+      "role_code"
+    ]
+  },
+  "mart_staff.v_staff_capacity_daily": {
+    "grain": [
+      "work_date_key",
+      "hub_key",
+      "role_key"
+    ],
+    "date_key": "work_date_key",
+    "required": [
+      "work_date_key",
+      "hub_key",
+      "role_key",
+      "shift_count",
+      "worked_shift_count",
+      "absent_shift_count",
+      "planned_work_minutes",
+      "available_work_minutes",
+      "planned_shift_valid_count",
+      "available_shift_valid_count",
+      "productive_minutes",
+      "productive_shift_valid_count",
+      "standard_capacity_count",
+      "standard_capacity_valid_count",
+      "standard_tasks_per_hour",
+      "productivity_eligible_shift_count",
+      "productivity_task_count",
+      "productivity_available_minutes",
+      "excluded_shift_count",
+      "excluded_task_count",
+      "activity_eligible_shift_count",
+      "activity_productive_minutes",
+      "activity_available_minutes",
+      "sort_capacity_count",
+      "feasible_sort_capacity_count",
+      "capacity_coverage_valid_flag",
+      "transfer_trip_count",
+      "transfer_parcel_count",
+      "valid_load_trip_count",
+      "valid_loaded_parcel_count",
+      "valid_parcel_capacity_count",
+      "city_id",
+      "role_code"
+    ]
+  }
+}

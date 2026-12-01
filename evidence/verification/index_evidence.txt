@@ -1,0 +1,52 @@
+1. Index: python pipeline/check_submission.py --indexes; optional SELECT-only catalog check; NO benchmark
+START accepted-index-evidence
+{
+  "dimensions": 12,
+  "facts": {
+    "fact_hub_visit": 263751,
+    "fact_task": 684254,
+    "fact_courier_trip": 119294,
+    "fact_employee_shift": 36257,
+    "fact_shipment_lifecycle": 183434,
+    "fact_hub_daily": 2924
+  },
+  "total_fact_rows": 1289914,
+  "primary_keys": 18,
+  "trusted_foreign_keys": 48,
+  "marts": 4,
+  "views": 9,
+  "index_status": "PASS_INDEX_BENCHMARK_KEPT",
+  "retained_indexes": [
+    {
+      "table": "fact_task",
+      "name": "IX_v31_delivery_order_state",
+      "reserved_mib": 9.320312
+    },
+    {
+      "table": "fact_shipment_lifecycle",
+      "name": "IX_v31_ship_order_area_service",
+      "reserved_mib": 16.820312
+    },
+    {
+      "table": "fact_courier_trip",
+      "name": "IX_v31_transfer_start_route",
+      "reserved_mib": 0.632812
+    },
+    {
+      "table": "fact_hub_visit",
+      "name": "IX_v31_visit_out_hub_type",
+      "reserved_mib": 24.570312
+    },
+    {
+      "table": "fact_task",
+      "name": "IX_v31_workload_done",
+      "reserved_mib": 14.632812
+    },
+    {
+      "table": "fact_task",
+      "name": "IX_v31_workload_ready",
+      "reserved_mib": 14.632812
+    }
+  ]
+}
+Evidence: D:\ExpressCourierDW\submission\qa\orchestration\index_evidence\Index_20261201_004619_759_8b6adb3c

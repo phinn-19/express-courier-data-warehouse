@@ -1,0 +1,71 @@
+{
+  "static": {
+    "compiled_python_files": 57,
+    "required_dependencies": 20,
+    "t09_processing_version": "eed89ef835a5225f66cb80c7081fb0da5085ffe82d1a7baa08465e364983c4e2",
+    "secret_scan": "No high-confidence matches; pattern scan is not a full security audit",
+    "large_files": [
+      {
+        "path": "data/ExpressCourierDW_v3_1_data.zip",
+        "bytes": 65121121
+      }
+    ]
+  },
+  "accepted": {
+    "dimensions": 12,
+    "facts": {
+      "fact_hub_visit": 263751,
+      "fact_task": 684254,
+      "fact_courier_trip": 119294,
+      "fact_employee_shift": 36257,
+      "fact_shipment_lifecycle": 183434,
+      "fact_hub_daily": 2924
+    },
+    "total_fact_rows": 1289914,
+    "primary_keys": 18,
+    "trusted_foreign_keys": 48,
+    "marts": 4,
+    "views": 9,
+    "index_status": "PASS_INDEX_BENCHMARK_KEPT",
+    "retained_indexes": [
+      {
+        "table": "fact_task",
+        "name": "IX_v31_delivery_order_state",
+        "reserved_mib": 9.320312
+      },
+      {
+        "table": "fact_shipment_lifecycle",
+        "name": "IX_v31_ship_order_area_service",
+        "reserved_mib": 16.820312
+      },
+      {
+        "table": "fact_courier_trip",
+        "name": "IX_v31_transfer_start_route",
+        "reserved_mib": 0.632812
+      },
+      {
+        "table": "fact_hub_visit",
+        "name": "IX_v31_visit_out_hub_type",
+        "reserved_mib": 24.570312
+      },
+      {
+        "table": "fact_task",
+        "name": "IX_v31_workload_done",
+        "reserved_mib": 14.632812
+      },
+      {
+        "table": "fact_task",
+        "name": "IX_v31_workload_ready",
+        "reserved_mib": 14.632812
+      }
+    ]
+  },
+  "archive": {
+    "sha256": "943ba6d3714cbedcf7af12056462723fb0db3c5b67ef2e4e950f9be51ef0ae4b",
+    "raw_csv": 16,
+    "reference_csv": 16,
+    "generator": "4 original scripts match archive bytes",
+    "zip_crc": "PASS",
+    "csv_sha256": "32/32 match manifests"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED_NO_VERIFIED_ISOLATED_TEST_DATABASE",
+  "user_confirmation": "Owner confirms no independent test environment; requested manual DBA scripts for ExpressCourierDW_V3_1_TEST and database-only identity.",
+  "catalog_scope": "SELECT-only master catalog; no DDL/DML",
+  "catalog_read_succeeded": true,
+  "expected_test_database_present": false,
+  "current_windows_identity_is_sysadmin": true,
+  "restricted_test_login_verified": false,
+  "dbt_test_destination_verified": false,
+  "sql_test_guard_verified": false,
+  "database_writers_executed": false,
+  "production_changes": false,
+  "provisioning_scripts_executed": false,
+  "requirements": [
+    "DBA manually provisions new TEST database",
+    "Fresh dedicated test login has effective access only to TEST among the three ExpressCourierDW databases",
+    "SELECT-only preflight verifies actual identity, marker, permissions and capacity",
+    "Only then port Python/dbt/SQL guards together and validate negative guards before ETL"
+  ],
+  "privacy": "Only the relevant existence/privilege outcomes are exported; unrelated database names and raw host/catalog output remain outside handoff"
+}

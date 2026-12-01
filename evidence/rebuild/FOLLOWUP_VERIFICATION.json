@@ -1,0 +1,46 @@
+{
+  "status": "OFFLINE_DELIVERY_VERIFIED_REBUILD_BLOCKED",
+  "python_syntax_files": 60,
+  "web_unit_api_transport": {
+    "passed": 42,
+    "failed": 0,
+    "scope": "Fixtures/fake connections; no production or cloud connections"
+  },
+  "isolation_guard_unit_tests": {
+    "passed": 10,
+    "scope": "In-memory fake connection; not SQL Server runtime proof"
+  },
+  "orchestration_subprocess_cases": 26,
+  "central_profile_smoke_cases": 3,
+  "readme_local_images": 18,
+  "shields_badges": 15,
+  "sqlplans": 12,
+  "benchmark_table_matches_evidence": true,
+  "schema_diagrams": "Contract-derived, rendered in Chrome as inline SVG HTML and visually inspected",
+  "powershell_syntax": "PASS",
+  "sql_provisioning": "STATIC_REVIEW_ONLY_NOT_EXECUTED",
+  "test_database_exists": false,
+  "test_identity_verified": false,
+  "python_dbt_sql_writer_guard_verified_on_test": false,
+  "rebuild_end_to_end": "NOT_RUN_BLOCKED",
+  "accepted_runtime_files_unchanged": 263,
+  "original_workspace_files_unchanged": 360,
+  "stable_previous_zip_unchanged": true,
+  "production_writes": 0,
+  "provisioning_executed": false,
+  "index_benchmark_rerun": false,
+  "web_or_sync_process_changes": false,
+  "render_changes": false,
+  "github_push": false,
+  "blockers": [
+    "Owner confirms no verified TEST database or dedicated restricted identity",
+    "Current Windows identity is sysadmin; not a rebuild identity",
+    "Python/dbt/SQL portable writer adapters are not implemented or verified against TEST",
+    "Log-space DMV requires server performance permission; database-only identity needs an approved scoped monitoring design",
+    "Historical publication binding, branch and source/version contracts need a controlled TEST lifecycle"
+  ],
+  "note": "Offline PASS fields do not imply an end-to-end rebuild PASS",
+  "evaluated_at": "2026-12-01T01:36:15.004831+07:00",
+  "excluded_local_configuration_files": [],
+  "packager": "Regenerates shippable file manifest; CRC and every ZIP entry SHA-256 verified; writes external receipt; refuses overwrite"
+}

@@ -1,0 +1,130 @@
+{
+  "source_contracts": [
+    "config/v3_1/t10a_contract.json",
+    "scripts/v31/t10b1_contract.json",
+    "scripts/v31/t10_remaining_contract.json"
+  ],
+  "fact_dimension_roles": {
+    "fact_hub_visit": {
+      "dim_hub": [
+        "hub_key"
+      ],
+      "dim_visit_type": [
+        "visit_type_key"
+      ],
+      "dim_date": [
+        "in_date_key",
+        "sort_start_date_key",
+        "sort_end_date_key",
+        "out_date_key"
+      ]
+    },
+    "fact_task": {
+      "dim_task_type": [
+        "task_type_key"
+      ],
+      "dim_task_state": [
+        "task_state_key"
+      ],
+      "dim_role": [
+        "role_key"
+      ],
+      "dim_date": [
+        "order_date_key",
+        "requested_date_key",
+        "ready_date_key",
+        "completed_date_key",
+        "departed_date_key"
+      ],
+      "dim_hub": [
+        "operational_hub_key",
+        "transfer_to_hub_key"
+      ],
+      "dim_area": [
+        "sender_area_key",
+        "receiver_area_key"
+      ],
+      "dim_service": [
+        "service_key"
+      ],
+      "dim_employee": [
+        "employee_key"
+      ]
+    },
+    "fact_courier_trip": {
+      "dim_date": [
+        "trip_start_date_key",
+        "trip_end_date_key",
+        "shift_date_key"
+      ],
+      "dim_hub": [
+        "base_hub_key",
+        "destination_hub_key"
+      ],
+      "dim_area": [
+        "area_key"
+      ],
+      "dim_employee": [
+        "employee_key"
+      ],
+      "dim_role": [
+        "role_key"
+      ],
+      "dim_trip_type": [
+        "trip_type_key"
+      ]
+    },
+    "fact_employee_shift": {
+      "dim_date": [
+        "work_date_key"
+      ],
+      "dim_hub": [
+        "hub_key"
+      ],
+      "dim_employee": [
+        "employee_key"
+      ],
+      "dim_role": [
+        "role_key"
+      ],
+      "dim_shift_status": [
+        "shift_status_key"
+      ]
+    },
+    "fact_shipment_lifecycle": {
+      "dim_date": [
+        "order_date_key",
+        "pickup_date_key",
+        "delivered_date_key",
+        "returned_date_key",
+        "closed_date_key",
+        "promised_date_key"
+      ],
+      "dim_area": [
+        "sender_area_key",
+        "receiver_area_key"
+      ],
+      "dim_hub": [
+        "origin_hub_key",
+        "destination_hub_key"
+      ],
+      "dim_service": [
+        "service_key"
+      ],
+      "dim_shipment_status": [
+        "shipment_status_key"
+      ]
+    },
+    "fact_hub_daily": {
+      "dim_hub": [
+        "hub_key"
+      ],
+      "dim_date": [
+        "date_key"
+      ]
+    }
+  },
+  "foreign_keys": 48,
+  "dimensions": 12,
+  "facts": 6
+}

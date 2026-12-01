@@ -1,0 +1,26 @@
+version: 2
+sources:
+  - name: v31_t10_stg
+    database: ExpressCourierDW_V3_1
+    schema: stg
+    tables:
+      - name: cities
+        identifier: stg_cities
+      - name: hubs
+        identifier: stg_hubs
+      - name: areas
+        identifier: stg_areas
+      - name: services
+        identifier: stg_services
+      - name: employees
+        identifier: stg_employees
+      - name: pickup_tasks
+        identifier: stg_pickup_tasks
+      - name: sort_tasks
+        identifier: stg_sort_tasks
+      - name: delivery_tasks
+        identifier: stg_delivery_tasks
+      - name: return_tasks
+        identifier: stg_return_tasks
+      - name: transfer_tasks
+        identifier: stg_transfer_tasks

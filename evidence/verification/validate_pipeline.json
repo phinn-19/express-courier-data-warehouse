@@ -1,0 +1,20 @@
+{
+  "stage": "Validate",
+  "mode": "execute",
+  "started_at": "2026-12-01T00:53:33.3161868+07:00",
+  "finished_at": "2026-12-01T00:53:42.5432896+07:00",
+  "duration_seconds": 9.227102799999999,
+  "exit_code": 0,
+  "error": null,
+  "steps": [
+    {
+      "name": "offline-validation",
+      "started_at": "2026-12-01T00:53:33.3911970+07:00",
+      "finished_at": "2026-12-01T00:53:42.5287960+07:00",
+      "duration_seconds": 9.137599,
+      "exit_code": 0,
+      "log": "offline-validation.log"
+    }
+  ],
+  "evidence": "D:\\ExpressCourierDW\\submission\\qa\\final_validation3\\Validate_20261201_005333_316_117af9e4"
+}

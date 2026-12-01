@@ -1,0 +1,13 @@
+SELECT visit_id FROM {{ ref('p_fact_hub_visit') }}
+WHERE visit_count<>1 OR state_at_cutoff NOT IN ('CLOSED','OPEN','UNKNOWN')
+ OR (state_at_cutoff='OPEN' AND (out_event_count<>0 OR out_date_key<>-2 OR out_at IS NOT NULL OR open_visit_count<>1 OR elapsed_open_minutes IS NULL OR elapsed_open_minutes<0))
+ OR (state_at_cutoff='UNKNOWN' AND (open_visit_count IS NOT NULL OR closed_visit_count IS NOT NULL OR elapsed_open_minutes IS NOT NULL))
+ OR (state_at_cutoff='CLOSED' AND (closed_visit_count<>1 OR open_visit_count<>0 OR valid_dwell_visit_count<>1 OR out_date_key<=0 OR in_date_key<=0))
+ OR (valid_dwell_visit_count=1 AND (dwell_minutes IS NULL OR dwell_minutes<0)) OR (valid_dwell_visit_count=0 AND dwell_minutes IS NOT NULL)
+ OR (valid_sort_wait_count=1 AND (sort_wait_minutes IS NULL OR sort_wait_minutes<0)) OR (valid_sort_wait_count=0 AND sort_wait_minutes IS NOT NULL)
+ OR (valid_sorting_count=1 AND (sorting_minutes IS NULL OR sorting_minutes<0)) OR (valid_sorting_count=0 AND sorting_minutes IS NOT NULL)
+ OR (valid_outbound_wait_count=1 AND (outbound_wait_minutes IS NULL OR outbound_wait_minutes<0)) OR (valid_outbound_wait_count=0 AND outbound_wait_minutes IS NOT NULL)
+ OR (valid_no_sort_wait_count=1 AND (no_sort_wait_minutes IS NULL OR no_sort_wait_minutes<>dwell_minutes)) OR (valid_no_sort_wait_count=0 AND no_sort_wait_minutes IS NOT NULL)
+ OR (requires_sorting=0 AND (sort_wait_minutes IS NOT NULL OR sorting_minutes IS NOT NULL OR outbound_wait_minutes IS NOT NULL))
+ OR (full_sort_visit_count=1 AND (requires_sorting<>1 OR in_at>sort_start_at OR sort_start_at>sort_end_at OR sort_end_at>out_at OR ABS(dwell_minutes-sort_wait_minutes-sorting_minutes-outbound_wait_minutes)>0.0003))
+ OR (out_event_count>0 AND out_at IS NULL AND state_at_cutoff='OPEN')

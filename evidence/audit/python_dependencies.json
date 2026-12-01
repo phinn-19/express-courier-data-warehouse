@@ -1,0 +1,757 @@
+[
+  {
+    "path": "scripts/v31/accept_t08.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "pathlib",
+      "subprocess",
+      "zipfile",
+      "pyodbc",
+      "environment",
+      "raw_source",
+      "raw_loader",
+      "raw_schema"
+    ],
+    "cli": [
+      "parser.add_argument('--run-dir', type=Path, required=True)",
+      "parser.add_argument('--first-batch', required=True)",
+      "parser.add_argument('--replay-batch')"
+    ],
+    "path_literals": [
+      "official_acceptance.json",
+      "fixture_tests_published/fixture_acceptance.json",
+      "ExpressCourierDW_v3_1_DESIGN_APPROVED.zip",
+      "fixture_tests_final/fixture_acceptance.json",
+      "official_acceptance_first_attempt.json",
+      "result.json",
+      "logs/t07/final_state_20261130_135350.json",
+      "official_acceptance_first_attempt.json",
+      "result.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/accept_t09.py",
+    "imports": [
+      "__future__",
+      "json",
+      "hashlib",
+      "subprocess",
+      "datetime",
+      "environment",
+      "raw_source",
+      "raw_loader",
+      "staging_contract",
+      "t09_support",
+      "pathlib",
+      "argparse"
+    ],
+    "cli": [
+      "p.add_argument('--verify-raw', action='store_true')"
+    ],
+    "path_literals": [
+      "acceptance.json",
+      "acceptance.json",
+      "content_after.json",
+      "acceptance.json",
+      "baseline.json",
+      "run.json",
+      "run/artifacts/manifest.json",
+      "docs/v3_1/T08_EVIDENCE_SUMMARY.json",
+      "acceptance.json",
+      ".json",
+      "latest.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/accept_t10.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "hashlib",
+      "json",
+      "os",
+      "subprocess",
+      "time",
+      "uuid",
+      "datetime",
+      "environment",
+      "run_dimensions",
+      "run_hub_visit",
+      "run_remaining_facts"
+    ],
+    "cli": [
+      "parser.add_argument('--replay-facts', action='store_true', help='Actually rebuild six projections and reload six physical facts, one transaction per fact. Fact identity keys may change.')"
+    ],
+    "path_literals": [
+      "T10C phase 1: integrated verification. Optional actual fact replay.\nCopy to scripts/v31/accept_t10.py. Does not mark T10 DONE.\n",
+      "test_summary.json",
+      "T10C_EVIDENCE.json",
+      "T10C_EVIDENCE.json",
+      "T10C_EVIDENCE.json",
+      "artifacts/run_results.json",
+      "T10C_EVIDENCE.json",
+      "T10C_EVIDENCE.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/accept_t12.py",
+    "imports": [
+      "datetime",
+      "pathlib",
+      "json",
+      "uuid",
+      "traceback",
+      "pyodbc",
+      "run_marts"
+    ],
+    "cli": [],
+    "path_literals": [
+      "T12_EVIDENCE.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/benchmark_indexes.py",
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "re",
+      "statistics",
+      "time",
+      "uuid",
+      "datetime",
+      "pathlib",
+      "xml.etree",
+      "pyodbc",
+      "run_marts"
+    ],
+    "cli": [
+      "ap.add_argument('--repeats', type=int, default=3, choices=range(3, 11))",
+      "ap.add_argument('--keep', action='store_true', help='commit all candidate indexes if result consistency checks pass (not an automatic speed recommendation)')"
+    ],
+    "path_literals": [
+      ".sqlplan",
+      ".sqlplan",
+      "INDEX_EVIDENCE.json",
+      "INDEX_EVIDENCE.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/complete_t10c.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "subprocess",
+      "sys",
+      "uuid",
+      "pyodbc",
+      "datetime",
+      "environment",
+      "run_dimensions",
+      "run_remaining_facts",
+      "accept_t10"
+    ],
+    "cli": [
+      "p.add_argument('--replay-facts', action='store_true')"
+    ],
+    "path_literals": [
+      "T10B1_HubVisit.sql",
+      "T10C_COMPLETE_EVIDENCE.json",
+      "T10C_COMPLETE_EVIDENCE.json",
+      "T10C_COMPLETE_EVIDENCE.json",
+      ".sql",
+      "T10C_COMPLETE_EVIDENCE.json",
+      "*/T10C_EVIDENCE.json",
+      "*/T10C_EVIDENCE.json",
+      "T10A_Dimensions.sql",
+      "T10A_LoadDimensions.sql",
+      "scripts/v31/accept_t10.py"
+    ]
+  },
+  {
+    "path": "scripts/v31/create_database.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "pathlib",
+      "shutil",
+      "pyodbc",
+      "environment"
+    ],
+    "cli": [
+      "parser.add_argument('--backup-evidence', type=Path, required=True)",
+      "parser.add_argument('--execute', action='store_true')"
+    ],
+    "path_literals": []
+  },
+  {
+    "path": "scripts/v31/environment.py",
+    "imports": [
+      "__future__",
+      "shutil",
+      "pathlib",
+      "pyodbc"
+    ],
+    "cli": [],
+    "path_literals": []
+  },
+  {
+    "path": "scripts/v31/evaluate_t09_oracle.py",
+    "imports": [
+      "__future__",
+      "csv",
+      "io",
+      "json",
+      "pathlib",
+      "zipfile",
+      "collections",
+      "datetime",
+      "decimal",
+      "environment",
+      "raw_source",
+      "t09_support",
+      "staging_contract",
+      "argparse"
+    ],
+    "cli": [
+      "p.add_argument('--compare-reference', action='store_true')"
+    ],
+    "path_literals": [
+      "oracle_evaluation.json",
+      ".json",
+      "run.json",
+      "latest.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/finalize_t09.py",
+    "imports": [
+      "__future__",
+      "hashlib",
+      "json",
+      "pathlib",
+      "environment",
+      "t09_support"
+    ],
+    "cli": [],
+    "path_literals": [
+      "acceptance.json",
+      "oracle_evaluation.json",
+      "snapshot_contract.json",
+      "scenario_acceptance.json",
+      "replay.json",
+      "static_verification.json",
+      "impact_compile_probe.json",
+      "reconciliation_query.json",
+      "baseline.json",
+      "sql/v3_1/T09_Reconcile.sql",
+      "*/run.json",
+      "initial_oracle_observation.json",
+      "logs/t09/acceptance_raw_helper_first_attempt.json",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+      ".\\.venv-dbt\\Scripts\\python.exe -B scripts/v31/run_staging.py",
+      ".\\.venv\\Scripts\\python.exe -B scripts/v31/accept_t09.py --verify-raw",
+      ".\\.venv\\Scripts\\python.exe -B scripts/v31/verify_t09_scenarios.py",
+      ".\\.venv\\Scripts\\python.exe -B scripts/v31/evaluate_t09_oracle.py --compare-reference",
+      "Dùng `sql/v3_1/T09_Reconcile.sql` để kiểm tra publication và đối soát đủ 16 bảng. Mẫu nguyên tắc:",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+      "scripts/v31/t09_support.py",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+      "run.json",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/generate_staging.py",
+    "imports": [
+      "__future__",
+      "json",
+      "environment",
+      "raw_source",
+      "staging_contract"
+    ],
+    "cli": [],
+    "path_literals": [
+      "models/_sources.yml",
+      ".sql",
+      ".sql",
+      ".sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/generate_staging_business.py",
+    "imports": [
+      "generate_staging",
+      "raw_source"
+    ],
+    "cli": [],
+    "path_literals": [
+      "models/quality/dq_visit_context.sql",
+      "models/quality/dq_task_links.sql",
+      "models/quality/dq_activity_context.sql",
+      "models/quality/dq_business.sql",
+      "models/audit/dq_issue.sql",
+      "models/audit/rejected_rows.sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/generate_staging_impact.py",
+    "imports": [
+      "generate_staging",
+      "raw_source"
+    ],
+    "cli": [],
+    "path_literals": [
+      "models/audit/dq_impact.sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/generate_staging_tests.py",
+    "imports": [
+      "generate_staging",
+      "raw_source",
+      "staging_contract"
+    ],
+    "cli": [],
+    "path_literals": [
+      "tests/t09_types.sql",
+      "tests/t09_audit_unique.sql",
+      "tests/t09_disposition_unique.sql",
+      "tests/t09_safe_fields.sql",
+      "tests/t09_null_semantics.sql",
+      "tests/t09_future_ready.sql",
+      "tests/t09_explicit_date_formats.sql",
+      "tests/t09_conflict_fixture.sql",
+      "tests/t09_area_name_unicode.sql",
+      "tests/t09_impact_scope.sql",
+      ".sql",
+      ".sql",
+      ".sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/raw_loader.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "dataclasses",
+      "datetime",
+      "hashlib",
+      "json",
+      "pathlib",
+      "time",
+      "uuid",
+      "pyodbc",
+      "environment",
+      "raw_schema",
+      "raw_source"
+    ],
+    "cli": [
+      "parser.add_argument('--archive', type=Path, default=DEFAULT_ARCHIVE)",
+      "parser.add_argument('--batch-size', type=int, default=1000)",
+      "parser.add_argument('--check', action='store_true', help='Inspect official raw input without SQL writes')"
+    ],
+    "path_literals": [
+      "manifest.json",
+      "result.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/raw_schema.py",
+    "imports": [
+      "__future__",
+      "re",
+      "environment",
+      "raw_source"
+    ],
+    "cli": [],
+    "path_literals": [
+      "sql/v3_1/T08_Raw.sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/raw_source.py",
+    "imports": [
+      "__future__",
+      "contextlib",
+      "dataclasses",
+      "csv",
+      "hashlib",
+      "importlib.util",
+      "io",
+      "json",
+      "pathlib",
+      "zipfile",
+      "environment"
+    ],
+    "cli": [],
+    "path_literals": [
+      "C:\\Users\\Admin\\Downloads\\ExpressCourierDW_v3_1_data.zip",
+      "scripts/03_Load_Raw_Idempotent_v2.py",
+      "config/v3_1/raw_contract.json",
+      "manifest.json",
+      "manifest.json",
+      "manifest.json",
+      "manifest.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/replay_t09.py",
+    "imports": [
+      "__future__",
+      "json",
+      "pathlib",
+      "environment",
+      "t09_support",
+      "accept_t09",
+      "run_staging"
+    ],
+    "cli": [],
+    "path_literals": [
+      ".json",
+      "replay.json",
+      "run.json",
+      "latest.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/run_dbt.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "zoneinfo",
+      "json",
+      "os",
+      "pathlib",
+      "subprocess",
+      "yaml",
+      "environment"
+    ],
+    "cli": [
+      "parser.add_argument('action', choices=('debug', 'parse', 'guard'))"
+    ],
+    "path_literals": [
+      "artifacts/manifest.json",
+      "result.json",
+      "profiles.yml"
+    ]
+  },
+  {
+    "path": "scripts/v31/run_dimensions.py",
+    "imports": [
+      "__future__",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "subprocess",
+      "time",
+      "uuid",
+      "datetime",
+      "environment",
+      "raw_loader"
+    ],
+    "cli": [],
+    "path_literals": [
+      "dbt/dbt_project.yml",
+      "guard.sql",
+      "generate_schema_name.sql",
+      "artifacts/run_results.json",
+      "result.json",
+      "config/v3_1/t10a_contract.json",
+      "dbt_project.before.yml",
+      "T10A_EVIDENCE.json",
+      "T10A_EVIDENCE.json",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+      "sql/v3_1/T10A_LoadDimensions.sql",
+      "sql/v3_1/T10A_Dimensions.sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/run_hub_visit.py",
+    "imports": [
+      "__future__",
+      "json",
+      "os",
+      "subprocess",
+      "time",
+      "uuid",
+      "datetime",
+      "environment",
+      "run_dimensions",
+      "raw_loader"
+    ],
+    "cli": [],
+    "path_literals": [
+      "guard.sql",
+      "generate_schema_name.sql",
+      "process.json",
+      "scripts/v31/t10b1_contract.json",
+      "T10B1_EVIDENCE.json",
+      "T10B1_EVIDENCE.json",
+      "dbt/dbt_project.yml",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+      "artifacts/run_results.json",
+      "sql/v3_1/T10B1_HubVisit.sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/run_marts.py",
+    "imports": [
+      "pathlib",
+      "datetime",
+      "json",
+      "uuid",
+      "sys",
+      "pyodbc",
+      "environment"
+    ],
+    "cli": [],
+    "path_literals": [
+      "t11_contract.json",
+      "*.sql",
+      "T11_EVIDENCE.json",
+      "T11_EVIDENCE.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/run_remaining_facts.py",
+    "imports": [
+      "__future__",
+      "hashlib",
+      "json",
+      "os",
+      "subprocess",
+      "time",
+      "uuid",
+      "datetime",
+      "pathlib",
+      "environment",
+      "run_dimensions",
+      "raw_loader",
+      "run_hub_visit"
+    ],
+    "cli": [],
+    "path_literals": [
+      "guard.sql",
+      "generate_schema_name.sql",
+      "process.json",
+      "scripts/v31/t10_remaining_contract.json",
+      "scripts/v31/run_remaining_facts.py",
+      "scripts/v31/t10_remaining_contract.json",
+      "/evidence.json",
+      "T10_REMAINING_EVIDENCE.json",
+      "T10_REMAINING_EVIDENCE.json",
+      "dbt/dbt_project.yml",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json",
+      ".sql",
+      ".sql",
+      ".sql",
+      "artifacts/run_results.json",
+      "evidence.json",
+      ".sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/run_staging.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "subprocess",
+      "time",
+      "uuid",
+      "yaml",
+      "environment",
+      "raw_loader",
+      "t09_snapshot",
+      "t09_support"
+    ],
+    "cli": [
+      "parser.add_argument('--parse-only', action='store_true')"
+    ],
+    "path_literals": [
+      "artifacts/run_results.json",
+      "scripts/v31/staging_contract.py",
+      "result.json",
+      "*.sql",
+      "*.yml",
+      "run.json",
+      "latest.json",
+      "config/v3_1/profiles.yml",
+      "run.json",
+      "sql/v3_1/T09_Audit.sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/staging_contract.py",
+    "imports": [
+      "raw_source"
+    ],
+    "cli": [],
+    "path_literals": []
+  },
+  {
+    "path": "scripts/v31/t09_reconcile_sql.py",
+    "imports": [
+      "environment",
+      "raw_source"
+    ],
+    "cli": [],
+    "path_literals": [
+      "Wrote read-only T09_Reconcile.sql",
+      "sql/v3_1/T09_Reconcile.sql"
+    ]
+  },
+  {
+    "path": "scripts/v31/t09_snapshot.py",
+    "imports": [
+      "__future__",
+      "concurrent.futures",
+      "pathlib",
+      "json",
+      "environment",
+      "raw_source",
+      "raw_loader",
+      "t09_support"
+    ],
+    "cli": [],
+    "path_literals": [
+      "snapshot_contract.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/t09_support.py",
+    "imports": [
+      "__future__",
+      "hashlib",
+      "json",
+      "subprocess",
+      "pathlib",
+      "environment",
+      "accept_t08",
+      "raw_source"
+    ],
+    "cli": [],
+    "path_literals": [
+      "baseline.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/update_t09_context.py",
+    "imports": [
+      "__future__",
+      "hashlib",
+      "json",
+      "re",
+      "zipfile",
+      "environment",
+      "t09_support"
+    ],
+    "cli": [],
+    "path_literals": [
+      "context_tasks_before_T09.zip",
+      "## 3. Bàn giao sau T09 (trạng thái hiện hành)\n\nT09 DONE ngày 30/11/2026. Xem T09_STAGING_REPORT.md và T09_EVIDENCE_SUMMARY.json:\n16 nguồn/16 Staging; ",
+      "context_tasks_update.json",
+      "docs/v3_1/T09_EVIDENCE_SUMMARY.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/verify_t07.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "zoneinfo",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "subprocess",
+      "sys",
+      "pyodbc",
+      "yaml",
+      "environment"
+    ],
+    "cli": [
+      "parser.add_argument('--baseline', type=Path, required=True)"
+    ],
+    "path_literals": [
+      "scripts/v31/run_dbt.py",
+      "scripts/v31/create_database.py",
+      "sql_backup_restore.json",
+      "acceptance.json",
+      "backup_manifest.json",
+      "acceptance.json",
+      "command.json",
+      "dbt/profiles.yml",
+      "config/dbt_demo/profiles.yml",
+      "scripts/v31/run_dbt.py",
+      "artifacts/manifest.json",
+      "dbt/target/manifest.json",
+      "profiles.yml",
+      "config/v3_1/profiles.yml"
+    ]
+  },
+  {
+    "path": "scripts/v31/verify_t08.py",
+    "imports": [
+      "__future__",
+      "argparse",
+      "csv",
+      "hashlib",
+      "io",
+      "json",
+      "pathlib",
+      "shutil",
+      "sys",
+      "time",
+      "uuid",
+      "pyodbc",
+      "environment",
+      "raw_loader",
+      "raw_schema",
+      "raw_source"
+    ],
+    "cli": [
+      "parser.add_argument('--fixtures', type=Path, required=True)"
+    ],
+    "path_literals": [
+      "manifest.json",
+      "manifest.json",
+      "fixture_acceptance.json",
+      "manifest.json",
+      "fixture_acceptance.json"
+    ]
+  },
+  {
+    "path": "scripts/v31/verify_t09_scenarios.py",
+    "imports": [
+      "__future__",
+      "json",
+      "pathlib",
+      "environment",
+      "t09_support"
+    ],
+    "cli": [],
+    "path_literals": [
+      "run/artifacts/manifest.json",
+      "test/artifacts/compiled/express_courier_dw/v3_1/tests/t09_explicit_date_formats.sql",
+      "scenario_acceptance.json",
+      "dbt/v3_1/models/quality/dq_business.sql",
+      "run.json",
+      "latest.json"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+version: 2
+sources:
+  - name: v31_raw
+    database: ExpressCourierDW_V3_1
+    schema: raw
+    description: "Physical history; access ONLY through v31_snapshot_source with immutable run UUID."
+    tables:
+      - name: cities
+      - name: hubs
+      - name: areas
+      - name: services
+      - name: employees
+      - name: employee_shifts
+      - name: hub_daily_capacity
+      - name: shipments
+      - name: courier_trips
+      - name: trip_stops
+      - name: pickup_tasks
+      - name: hub_events
+      - name: sort_tasks
+      - name: transfer_tasks
+      - name: delivery_tasks
+      - name: return_tasks
+

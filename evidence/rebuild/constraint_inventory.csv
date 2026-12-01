@@ -1,0 +1,98 @@
+﻿scope,path,constraint,line_numbers,count
+accepted_runtime,scripts/v31/accept_t08.py,drive_D,199,1
+accepted_runtime,scripts/v31/accept_t08.py,archive_path,15 197 198 201,4
+accepted_runtime,scripts/v31/accept_t08.py,historical_evidence,182 199,2
+accepted_runtime,scripts/v31/accept_t08.py,publication_binding,157,1
+accepted_runtime,scripts/v31/accept_t09.py,branch,46,1
+accepted_runtime,scripts/v31/accept_t09.py,archive_path,8 48,2
+accepted_runtime,scripts/v31/accept_t09.py,historical_evidence,33 51,2
+accepted_runtime,scripts/v31/accept_t09.py,publication_binding,53 62 63,3
+accepted_runtime,scripts/v31/accept_t10.py,database,141,1
+accepted_runtime,scripts/v31/accept_t10.py,branch,139,1
+accepted_runtime,scripts/v31/complete_t10c.py,database,107 118,2
+accepted_runtime,scripts/v31/complete_t10c.py,branch,105,1
+accepted_runtime,scripts/v31/create_database.py,drive_D,48 52,2
+accepted_runtime,scripts/v31/environment.py,server,8,1
+accepted_runtime,scripts/v31/environment.py,database,9 67,2
+accepted_runtime,scripts/v31/environment.py,drive_D,49,1
+accepted_runtime,scripts/v31/evaluate_t09_oracle.py,archive_path,15 67 73,3
+accepted_runtime,scripts/v31/evaluate_t09_oracle.py,publication_binding,64,1
+accepted_runtime,scripts/v31/finalize_t09.py,drive_D,91,1
+accepted_runtime,scripts/v31/finalize_t09.py,branch,62 91,2
+accepted_runtime,scripts/v31/finalize_t09.py,historical_evidence,40 42 85 163 164,5
+accepted_runtime,scripts/v31/finalize_t09.py,publication_binding,98,1
+accepted_runtime,scripts/v31/generate_staging.py,database,128,1
+accepted_runtime,scripts/v31/raw_loader.py,database,20,1
+accepted_runtime,scripts/v31/raw_loader.py,archive_path,17 282,2
+accepted_runtime,scripts/v31/raw_loader.py,publication_binding,38 236 238,3
+accepted_runtime,scripts/v31/raw_schema.py,database,102,1
+accepted_runtime,scripts/v31/raw_schema.py,publication_binding,40 86,2
+accepted_runtime,scripts/v31/raw_source.py,archive_path,19 50,2
+accepted_runtime,scripts/v31/replay_t09.py,hash_contract,13,1
+accepted_runtime,scripts/v31/run_dbt.py,historical_evidence,35,1
+accepted_runtime,scripts/v31/run_dimensions.py,database,16 223,2
+accepted_runtime,scripts/v31/run_dimensions.py,branch,219,1
+accepted_runtime,scripts/v31/run_dimensions.py,hash_contract,35 38 39,3
+accepted_runtime,scripts/v31/run_dimensions.py,historical_evidence,48,1
+accepted_runtime,scripts/v31/run_dimensions.py,publication_binding,52 54 59 75 76 198 199 202 203,9
+accepted_runtime,scripts/v31/run_hub_visit.py,database,122,1
+accepted_runtime,scripts/v31/run_hub_visit.py,branch,120,1
+accepted_runtime,scripts/v31/run_hub_visit.py,hash_contract,16,1
+accepted_runtime,scripts/v31/run_hub_visit.py,historical_evidence,19,1
+accepted_runtime,scripts/v31/run_hub_visit.py,publication_binding,23 25 30 31 32 43 44 107 108 110,10
+accepted_runtime,scripts/v31/run_marts.py,database,8,1
+accepted_runtime,scripts/v31/run_marts.py,publication_binding,40 42,2
+accepted_runtime,scripts/v31/run_remaining_facts.py,database,137,1
+accepted_runtime,scripts/v31/run_remaining_facts.py,branch,135,1
+accepted_runtime,scripts/v31/run_remaining_facts.py,hash_contract,20,1
+accepted_runtime,scripts/v31/run_remaining_facts.py,historical_evidence,23,1
+accepted_runtime,scripts/v31/run_remaining_facts.py,publication_binding,26 28 33 34 35 49 115 116,8
+accepted_runtime,scripts/v31/run_staging.py,database,65,1
+accepted_runtime,scripts/v31/run_staging.py,hash_contract,18 67 77 78,4
+accepted_runtime,scripts/v31/run_staging.py,publication_binding,94,1
+accepted_runtime,scripts/v31/t09_reconcile_sql.py,database,7,1
+accepted_runtime,scripts/v31/t09_reconcile_sql.py,publication_binding,9,1
+accepted_runtime,scripts/v31/t09_snapshot.py,publication_binding,12 43 44,3
+accepted_runtime,scripts/v31/t09_support.py,database,28,1
+accepted_runtime,scripts/v31/t09_support.py,historical_evidence,33,1
+accepted_runtime,scripts/v31/t09_support.py,publication_binding,39,1
+accepted_runtime,scripts/v31/update_t09_context.py,branch,42,1
+accepted_runtime,scripts/v31/update_t09_context.py,historical_evidence,11 43 62,3
+accepted_runtime,scripts/v31/update_t09_context.py,publication_binding,38,1
+accepted_runtime,scripts/v31/verify_t07.py,historical_evidence,31,1
+accepted_runtime,scripts/v31/verify_t08.py,archive_path,20,1
+accepted_runtime,scripts/v31/verify_t09_scenarios.py,database,77,1
+accepted_runtime,dbt/v3_1/macros/guard.sql,server,17,1
+accepted_runtime,dbt/v3_1/macros/guard.sql,database,11 18,2
+accepted_runtime,dbt/v3_1/models/_sources.yml,database,4,1
+accepted_runtime,dbt/v3_1_t10/macros/guard.sql,server,17,1
+accepted_runtime,dbt/v3_1_t10/macros/guard.sql,database,11 18,2
+accepted_runtime,dbt/v3_1_t10/macros/t10_binding.sql,publication_binding,13,1
+accepted_runtime,dbt/v3_1_t10/models/_sources.yml,database,4,1
+accepted_runtime,dbt/v3_1_t10/models/facts/_visit_sources.yml,database,4,1
+accepted_runtime,sql/v3_1/T08_Raw.sql,server,3 14 27 42 50 59 70 77 89 96 109 116 129 136 150 157 177 184 196 203 225 232 251 258 276 283 301 308 325 332 351 358 381 388 412 419 440 447 465 469 473 477 481 485 489 493 497 501 505 509 513 517 521 525 529 533 537 541 545 549 553 557 561 565 569 573 577 581 585 589 593 597,72
+accepted_runtime,sql/v3_1/T08_Raw.sql,database,1 3 14 27 42 50 59 70 77 89 96 109 116 129 136 150 157 177 184 196 203 225 232 251 258 276 283 301 308 325 332 351 358 381 388 412 419 440 447 465 469 473 477 481 485 489 493 497 501 505 509 513 517 521 525 529 533 537 541 545 549 553 557 561 565 569 573 577 581 585 589 593 597,73
+accepted_runtime,sql/v3_1/T08_Raw.sql,publication_binding,43 457,2
+accepted_runtime,sql/v3_1/T09_Audit.sql,server,2,1
+accepted_runtime,sql/v3_1/T09_Audit.sql,database,3,1
+accepted_runtime,sql/v3_1/T09_Audit.sql,publication_binding,27 28 29,3
+accepted_runtime,sql/v3_1/T09_Reconcile.sql,database,2,1
+accepted_runtime,sql/v3_1/T09_Reconcile.sql,publication_binding,4,1
+accepted_runtime,config/v3_1/profiles.example.yml,server,8,1
+accepted_runtime,config/v3_1/profiles.example.yml,database,9,1
+accepted_runtime,config/v3_1/t10a_contract.json,hash_contract,2 3,2
+accepted_runtime,scripts/v31/raw_loader.py,server_permission_for_log_dmv,86,1
+new_assessment,pipeline/rebuild_profile.py,database,16 17,2
+new_assessment,pipeline/rebuild_profile.py,hash_contract,92 93 99,3
+profile_example,config/rebuild.example.json,server,3 4,2
+profile_example,config/rebuild.example.json,database,5,1
+manual_DBA_script,sql/rebuild/01_create_test_database.sql,server,5,1
+manual_DBA_script,sql/rebuild/01_create_test_database.sql,database,16 20 22 23 24 25 27 29,8
+manual_DBA_script,sql/rebuild/02_map_test_login.sql,server,6,1
+manual_DBA_script,sql/rebuild/02_map_test_login.sql,database,16 30 40 42 58,5
+existing_web_runtime,web_v31/store.py,server,17,1
+existing_web_runtime,web_v31/store.py,database,4 5,2
+existing_web_runtime,web_v31/store.py,hash_contract,29 33 34 35,4
+existing_web_runtime,web_v31/store.py,publication_binding,28 29 34,3
+existing_web_runtime,web_v31/sync.py,hash_contract,10,1
+existing_web_runtime,web_v31/snapshot_v2.py,hash_contract,36,1

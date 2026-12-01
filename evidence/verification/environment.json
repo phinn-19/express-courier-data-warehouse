@@ -1,0 +1,23 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "pandas": "3.1.1",
+    "pyodbc": "5.3.0",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "psycopg": "3.3.9",
+    "pytest": "9.2.0",
+    "httpx": "0.29.0",
+    "playwright": "1.65.2"
+  },
+  "test_dependency_source": "Existing web_v31/.qa/deps on original machine; no installation into running project venv",
+  "network_policy": "Restricted",
+  "docker": "Docker CLI present; daemon/API access denied; no fresh image build/run performed",
+  "demo": "URL supplied by user; HTTP inaccessible from sandbox and web reader; online state unverified",
+  "github": {
+    "url": "https://github.com/phinn-19/express-courier-data-warehouse",
+    "visibility": "Public web page read successfully",
+    "main": "Legacy README visible; v3.1 submission not pushed",
+    "connector": "GitHub tool transport unavailable; public web fallback"
+  }
+}

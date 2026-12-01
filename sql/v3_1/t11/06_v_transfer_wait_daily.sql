@@ -1,0 +1,4 @@
+CREATE OR ALTER VIEW mart_transfer.v_transfer_wait_daily AS
+WITH a AS (SELECT f.departed_date_key,f.operational_hub_key from_hub_key,f.transfer_to_hub_key to_hub_key,ts.transfer_direction,COUNT_BIG(*) departed_transfer_count,SUM(f.[transfer_wait_minutes]) AS [transfer_wait_minutes],
+ SUM(f.[valid_wait_count]) AS [valid_wait_count] FROM dw.fact_task f JOIN dw.dim_date d ON d.date_key=f.departed_date_key AND d.is_observed_day=1 JOIN dw.dim_task_state ts ON ts.task_state_key=f.task_state_key WHERE f.task_type='TRANSFER' AND f.departed_at IS NOT NULL GROUP BY f.departed_date_key,f.operational_hub_key,f.transfer_to_hub_key,ts.transfer_direction)
+ SELECT a.*,d.full_date,d.iso_year,d.iso_week,d.is_full_observed_week,h.hub_name from_hub_name,h.hub_id from_hub_id,h.city_id,h.city_name,k.hub_name to_hub_name,k.hub_id to_hub_id FROM a JOIN dw.dim_date d ON d.date_key=a.departed_date_key JOIN dw.dim_hub h ON h.hub_key=a.from_hub_key JOIN dw.dim_hub k ON k.hub_key=a.to_hub_key;

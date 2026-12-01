@@ -1,0 +1,1318 @@
+{
+  "task": "INDEX_BENCHMARK",
+  "status": "PASS_INDEX_BENCHMARK_KEPT",
+  "repeats": 3,
+  "queries": {
+    "Q1_july_yoy": "SELECT order_date_key/10000 yr,receiver_city_name,SUM(shipment_count) shipments,SUM(on_time_count) on_time,SUM(sla_eligible_count) eligible FROM mart_delivery.v_shipment_cohort_daily WHERE order_date_key BETWEEN 20240701 AND 20240731 OR order_date_key BETWEEN 20250701 AND 20250731 GROUP BY order_date_key/10000,receiver_city_name",
+    "Q2_delivery_attempts": "SELECT receiver_area_name,delivery_outcome,failure_reason,SUM(delivery_attempt_count) attempts,SUM(success_attempt_count) successes,SUM(failed_attempt_count) failures FROM mart_delivery.v_delivery_attempt_cohort_daily WHERE order_date_key BETWEEN 20250701 AND 20250731 GROUP BY receiver_area_name,delivery_outcome,failure_reason",
+    "Q3_hub_stages": "SELECT hub_name,SUM(full_sort_visit_count) visits,SUM(full_sort_wait_minutes) wait_minutes,SUM(full_sorting_minutes) sort_minutes,SUM(full_sort_outbound_wait_minutes) outbound_minutes FROM mart_hub.v_hub_visit_daily WHERE out_date_key BETWEEN 20250701 AND 20250731 GROUP BY hub_name",
+    "Q4_transfer_load": "SELECT from_hub_name,to_hub_name,SUM(transfer_trip_count) trips,SUM(valid_loaded_parcel_count) loaded,SUM(valid_parcel_capacity_count) capacity FROM mart_transfer.v_transfer_trip_daily WHERE trip_start_date_key BETWEEN 20250701 AND 20250731 GROUP BY from_hub_name,to_hub_name",
+    "Q5_peak_week": "SELECT iso_year,iso_week,hub_name,role_code,SUM(new_ready_task_count) new_tasks,SUM(completed_task_count) completed FROM mart_staff.v_workload_daily WHERE date_key BETWEEN 20250701 AND 20250731 GROUP BY iso_year,iso_week,hub_name,role_code",
+    "Q6_staff_capacity": "WITH w AS (SELECT hub_key,role_key,MAX(CASE WHEN date_key=20250701 THEN opening_backlog_count END)+SUM(new_ready_task_count) demand FROM mart_staff.v_workload_daily WHERE date_key BETWEEN 20250701 AND 20250731 GROUP BY hub_key,role_key HAVING MIN(workload_balance_valid_flag)=1 AND COUNT_BIG(*)=31), c AS (SELECT hub_key,role_key,SUM(available_work_minutes)/60.0 hours,CASE WHEN MIN(capacity_coverage_valid_flag)=1 AND COUNT_BIG(*)=31 AND COUNT(standard_tasks_per_hour)=31 AND MIN(standard_tasks_per_hour)=MAX(standard_tasks_per_hour) THEN MIN(standard_tasks_per_hour) END rate,SUM(feasible_sort_capacity_count) feasible FROM mart_staff.v_staff_capacity_daily WHERE work_date_key BETWEEN 20250701 AND 20250731 GROUP BY hub_key,role_key) SELECT w.hub_key,w.role_key,w.demand,c.hours,c.rate,c.feasible,CASE WHEN c.rate>0 AND c.hours IS NOT NULL THEN CASE WHEN w.demand/NULLIF(c.rate,0)>c.hours THEN CEILING((w.demand/NULLIF(c.rate,0)-c.hours)/8.0) ELSE 0 END END additional_shifts_8h FROM w JOIN c ON w.hub_key=c.hub_key AND w.role_key=c.role_key"
+  },
+  "candidate_ddl": [
+    "CREATE NONCLUSTERED INDEX [IX_v31_ship_order_area_service] ON dw.[fact_shipment_lifecycle] ([order_date_key],[sender_area_key],[receiver_area_key],[service_key]) INCLUDE ([shipment_count],[delivered_count],[returned_count],[closed_shipment_count],[sla_eligible_count],[on_time_count],[late_delivery_count],[sla_unknown_count],[attempted_shipment_count],[retried_shipment_count],[delivery_lead_time_minutes],[delivery_lead_time_valid_count],[total_dwell_minutes],[total_dwell_valid_shipment_count])",
+    "CREATE NONCLUSTERED INDEX [IX_v31_delivery_order_state] ON dw.[fact_task] ([order_date_key],[sender_area_key],[receiver_area_key],[service_key],[task_state_key]) INCLUDE ([delivery_request_count],[delivery_attempt_count],[success_attempt_count],[failed_attempt_count]) WHERE task_type=N'DELIVERY'",
+    "CREATE NONCLUSTERED INDEX [IX_v31_visit_out_hub_type] ON dw.[fact_hub_visit] ([out_date_key],[hub_key],[visit_type_key]) INCLUDE ([closed_visit_count],[dwell_minutes],[valid_dwell_visit_count],[sort_wait_minutes],[valid_sort_wait_count],[sorting_minutes],[valid_sorting_count],[outbound_wait_minutes],[valid_outbound_wait_count],[no_sort_wait_minutes],[valid_no_sort_wait_count],[full_sort_visit_count]) WHERE state_at_cutoff='CLOSED'",
+    "CREATE NONCLUSTERED INDEX [IX_v31_transfer_start_route] ON dw.[fact_courier_trip] ([trip_start_date_key],[base_hub_key],[destination_hub_key]) INCLUDE ([transfer_trip_count],[trip_duration_minutes],[valid_trip_duration_count],[loaded_parcel_count],[parcel_capacity_count],[valid_load_trip_count]) WHERE trip_type=N'TRANSFER'",
+    "CREATE NONCLUSTERED INDEX [IX_v31_workload_ready] ON dw.[fact_task] ([ready_date_key],[operational_hub_key],[role_key]) WHERE ready_valid_count=1",
+    "CREATE NONCLUSTERED INDEX [IX_v31_workload_done] ON dw.[fact_task] ([completed_date_key],[operational_hub_key],[role_key]) WHERE completed_task_count=1 AND completion_time_valid_count=1 AND ready_valid_count=1"
+  ],
+  "method": "Warm cache; one warm-up per query and phase, repeated client elapsed timing, separate actual execution plan and STATISTICS IO/TIME diagnostic. No server cache flushing.",
+  "limitations": [
+    "SQL logical reads only if driver returns STATISTICS IO messages; NULL means not captured.",
+    "Actual-plan CPU and elapsed are single diagnostic executions, not medians.",
+    "Benchmarks are SQL Mart queries, not end-to-end web/Render.",
+    "Trial tests all candidates together; per-index causal attribution requires isolated trials.",
+    "Results are affected by concurrent activity and memory/cache."
+  ],
+  "server": "16.0.1000.6",
+  "edition": "Express Edition (64-bit)",
+  "space_before": {
+    "allocated_data_mib": 4480.0,
+    "used_data_mib": 4187.25
+  },
+  "existing_indexes": [
+    [
+      "dim_area",
+      "PK_dim_area",
+      "CLUSTERED"
+    ],
+    [
+      "dim_area",
+      "UQ_dim_area_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_date",
+      "PK_dim_date",
+      "CLUSTERED"
+    ],
+    [
+      "dim_date",
+      "UX_dim_date_full_date",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_employee",
+      "PK_dim_employee",
+      "CLUSTERED"
+    ],
+    [
+      "dim_employee",
+      "UQ_dim_employee_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_hub",
+      "PK_dim_hub",
+      "CLUSTERED"
+    ],
+    [
+      "dim_hub",
+      "UQ_dim_hub_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_role",
+      "PK_dim_role",
+      "CLUSTERED"
+    ],
+    [
+      "dim_role",
+      "UQ_dim_role_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_service",
+      "PK_dim_service",
+      "CLUSTERED"
+    ],
+    [
+      "dim_service",
+      "UQ_dim_service_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_shift_status",
+      "PK_dim_shift_status",
+      "CLUSTERED"
+    ],
+    [
+      "dim_shift_status",
+      "UQ_dim_shift_status_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_shipment_status",
+      "PK_dim_shipment_status",
+      "CLUSTERED"
+    ],
+    [
+      "dim_shipment_status",
+      "UQ_dim_shipment_status_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_task_state",
+      "PK_dim_task_state",
+      "CLUSTERED"
+    ],
+    [
+      "dim_task_state",
+      "UQ_dim_task_state_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_task_type",
+      "PK_dim_task_type",
+      "CLUSTERED"
+    ],
+    [
+      "dim_task_type",
+      "UQ_dim_task_type_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_trip_type",
+      "PK_dim_trip_type",
+      "CLUSTERED"
+    ],
+    [
+      "dim_trip_type",
+      "UQ_dim_trip_type_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "dim_visit_type",
+      "PK_dim_visit_type",
+      "CLUSTERED"
+    ],
+    [
+      "dim_visit_type",
+      "UQ_dim_visit_type_business",
+      "NONCLUSTERED"
+    ],
+    [
+      "fact_courier_trip",
+      "PK_fact_courier_trip",
+      "CLUSTERED"
+    ],
+    [
+      "fact_courier_trip",
+      "UQ_fact_courier_trip",
+      "NONCLUSTERED"
+    ],
+    [
+      "fact_employee_shift",
+      "PK_fact_employee_shift",
+      "CLUSTERED"
+    ],
+    [
+      "fact_employee_shift",
+      "UQ_fact_employee_shift",
+      "NONCLUSTERED"
+    ],
+    [
+      "fact_hub_daily",
+      "PK_fact_hub_daily",
+      "CLUSTERED"
+    ],
+    [
+      "fact_hub_daily",
+      "UQ_fact_hub_daily",
+      "NONCLUSTERED"
+    ],
+    [
+      "fact_hub_visit",
+      "PK_fact_hub_visit",
+      "CLUSTERED"
+    ],
+    [
+      "fact_hub_visit",
+      "UQ_fact_hub_visit",
+      "NONCLUSTERED"
+    ],
+    [
+      "fact_shipment_lifecycle",
+      "PK_fact_shipment_lifecycle",
+      "CLUSTERED"
+    ],
+    [
+      "fact_shipment_lifecycle",
+      "UQ_fact_shipment_lifecycle",
+      "NONCLUSTERED"
+    ],
+    [
+      "fact_task",
+      "PK_fact_task",
+      "CLUSTERED"
+    ],
+    [
+      "fact_task",
+      "UQ_fact_task",
+      "NONCLUSTERED"
+    ]
+  ],
+  "before": {
+    "Q1_july_yoy": {
+      "rows": 6,
+      "sha256": "b783f69a05b52b4947b061ca26cbbc4129d473ff231755a59a21c5c3dfc6ea51",
+      "elapsed_client_ms": [
+        138.185,
+        148.741,
+        113.743
+      ],
+      "median_client_ms": 138.185,
+      "logical_reads": 5041,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "dim_area",
+          "logical_reads": 52
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_shipment_lifecycle",
+          "logical_reads": 4979
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 10
+        }
+      ],
+      "plan_cpu_ms": 121,
+      "plan_elapsed_ms": 121,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_shipment_lifecycle]",
+          "index": "[PK_fact_shipment_lifecycle]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_area]",
+          "index": "[PK_dim_area]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_area'. Scan count 0, logical reads 52, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_shipment_lifecycle'. Scan count 1, logical reads 4979, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 10, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 125 ms,  elapsed time = 134 ms."
+      ]
+    },
+    "Q2_delivery_attempts": {
+      "rows": 61,
+      "sha256": "0556f7a2cf126616c4496abe9a7685961a91a9a5c11d904d96c47994c42acfbb",
+      "elapsed_client_ms": [
+        246.104,
+        231.986,
+        207.435
+      ],
+      "median_client_ms": 231.986,
+      "logical_reads": 38784,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "dim_area",
+          "logical_reads": 122
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_task",
+          "logical_reads": 38656
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 4
+        },
+        {
+          "table": "dim_task_state",
+          "logical_reads": 2
+        }
+      ],
+      "plan_cpu_ms": 319,
+      "plan_elapsed_ms": 319,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_task_state]",
+          "index": "[PK_dim_task_state]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_task]",
+          "index": "[PK_fact_task]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_area]",
+          "index": "[PK_dim_area]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_area'. Scan count 0, logical reads 122, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_task'. Scan count 1, logical reads 38656, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_task_state'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 235 ms,  elapsed time = 328 ms."
+      ]
+    },
+    "Q3_hub_stages": {
+      "rows": 4,
+      "sha256": "8b5fbd71aa8d4afd224c4781d6274c60f00dfe6d0708bf04f5eb9248a0fffd8c",
+      "elapsed_client_ms": [
+        76.464,
+        71.77,
+        74.519
+      ],
+      "median_client_ms": 74.519,
+      "logical_reads": 8759,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 8
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_hub_visit",
+          "logical_reads": 8747
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 4
+        }
+      ],
+      "plan_cpu_ms": 74,
+      "plan_elapsed_ms": 74,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_hub_visit]",
+          "index": "[PK_fact_hub_visit]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 0, logical reads 8, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_hub_visit'. Scan count 1, logical reads 8747, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 78 ms,  elapsed time = 81 ms."
+      ]
+    },
+    "Q4_transfer_load": {
+      "rows": 4,
+      "sha256": "001a53989a5633f4977a3bd705da445ccdc5cd9b21dae65c595034b886b4f5f4",
+      "elapsed_client_ms": [
+        37.809,
+        39.374,
+        37.702
+      ],
+      "median_client_ms": 37.809,
+      "logical_reads": 2637,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_courier_trip",
+          "logical_reads": 2629
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 4
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 4
+        }
+      ],
+      "plan_cpu_ms": 37,
+      "plan_elapsed_ms": 37,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_courier_trip]",
+          "index": "[PK_fact_courier_trip]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_courier_trip'. Scan count 1, logical reads 2629, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 47 ms,  elapsed time = 48 ms."
+      ]
+    },
+    "Q5_peak_week": {
+      "rows": 80,
+      "sha256": "f83f6ff393e9ad9e88ce290760842e9af62a9c26dba35e4bd9398c78e1038dde",
+      "elapsed_client_ms": [
+        321.513,
+        322.946,
+        349.913
+      ],
+      "median_client_ms": 322.946,
+      "logical_reads": 77354,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_task",
+          "logical_reads": 77312
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 32
+        },
+        {
+          "table": "dim_role",
+          "logical_reads": 8
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 2
+        }
+      ],
+      "plan_cpu_ms": 331,
+      "plan_elapsed_ms": 331,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_task]",
+          "index": "[PK_fact_task]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_role]",
+          "index": "[PK_dim_role]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_task]",
+          "index": "[PK_fact_task]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_task'. Scan count 2, logical reads 77312, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 16, logical reads 32, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_role'. Scan count 4, logical reads 8, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 297 ms,  elapsed time = 338 ms."
+      ]
+    },
+    "Q6_staff_capacity": {
+      "rows": 16,
+      "sha256": "428a577bfafbae2d1831fda616b8e4dc09afd2e86970076e1d7126356a13d910",
+      "elapsed_client_ms": [
+        4864.727,
+        4738.821,
+        5088.347
+      ],
+      "median_client_ms": 4864.727,
+      "logical_reads": 724620,
+      "io_tables": [
+        {
+          "table": "fact_employee_shift",
+          "logical_reads": 25200
+        },
+        {
+          "table": "fact_hub_daily",
+          "logical_reads": 1984
+        },
+        {
+          "table": "Worktable",
+          "logical_reads": 1512
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 42
+        },
+        {
+          "table": "dim_role",
+          "logical_reads": 40
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 34
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_task",
+          "logical_reads": 695808
+        }
+      ],
+      "plan_cpu_ms": 5423,
+      "plan_elapsed_ms": 5424,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_role]",
+          "index": "[PK_dim_role]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_task]",
+          "index": "[PK_fact_task]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_task]",
+          "index": "[PK_fact_task]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_task]",
+          "index": "[PK_fact_task]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_role]",
+          "index": "[PK_dim_role]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_employee_shift]",
+          "index": "[PK_fact_employee_shift]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_hub_daily]",
+          "index": "[UQ_fact_hub_daily]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[fact_hub_daily]",
+          "index": "[PK_fact_hub_daily]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_employee_shift]",
+          "index": "[PK_fact_employee_shift]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_employee_shift'. Scan count 28, logical reads 25200, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_hub_daily'. Scan count 0, logical reads 1984, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 1, logical reads 1512, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 17, logical reads 42, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_role'. Scan count 4, logical reads 40, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 1, logical reads 34, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_task'. Scan count 18, logical reads 695808, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 5015 ms,  elapsed time = 5447 ms."
+      ]
+    }
+  },
+  "candidate_sizes": [
+    {
+      "table": "fact_task",
+      "name": "IX_v31_delivery_order_state",
+      "reserved_mib": 9.320312
+    },
+    {
+      "table": "fact_shipment_lifecycle",
+      "name": "IX_v31_ship_order_area_service",
+      "reserved_mib": 16.820312
+    },
+    {
+      "table": "fact_courier_trip",
+      "name": "IX_v31_transfer_start_route",
+      "reserved_mib": 0.632812
+    },
+    {
+      "table": "fact_hub_visit",
+      "name": "IX_v31_visit_out_hub_type",
+      "reserved_mib": 24.570312
+    },
+    {
+      "table": "fact_task",
+      "name": "IX_v31_workload_done",
+      "reserved_mib": 14.632812
+    },
+    {
+      "table": "fact_task",
+      "name": "IX_v31_workload_ready",
+      "reserved_mib": 14.632812
+    }
+  ],
+  "space_trial": {
+    "allocated_data_mib": 4480.0,
+    "used_data_mib": 4267.8125
+  },
+  "after": {
+    "Q1_july_yoy": {
+      "rows": 6,
+      "sha256": "b783f69a05b52b4947b061ca26cbbc4129d473ff231755a59a21c5c3dfc6ea51",
+      "elapsed_client_ms": [
+        60.757,
+        62.083,
+        64.018
+      ],
+      "median_client_ms": 62.083,
+      "logical_reads": 260,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 24
+        },
+        {
+          "table": "fact_shipment_lifecycle",
+          "logical_reads": 223
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 10
+        },
+        {
+          "table": "dim_area",
+          "logical_reads": 3
+        }
+      ],
+      "plan_cpu_ms": 54,
+      "plan_elapsed_ms": 58,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_area]",
+          "index": "[PK_dim_area]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_shipment_lifecycle]",
+          "index": "[IX_v31_ship_order_area_service]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 1, logical reads 24, physical reads 1, page server reads 0, read-ahead reads 23, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_shipment_lifecycle'. Scan count 2, logical reads 223, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 10, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_area'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 63 ms,  elapsed time = 64 ms."
+      ]
+    },
+    "Q2_delivery_attempts": {
+      "rows": 61,
+      "sha256": "0556f7a2cf126616c4496abe9a7685961a91a9a5c11d904d96c47994c42acfbb",
+      "elapsed_client_ms": [
+        33.966,
+        30.994,
+        32.462
+      ],
+      "median_client_ms": 32.462,
+      "logical_reads": 197,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_task",
+          "logical_reads": 188
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 4
+        },
+        {
+          "table": "dim_area",
+          "logical_reads": 3
+        },
+        {
+          "table": "dim_task_state",
+          "logical_reads": 2
+        }
+      ],
+      "plan_cpu_ms": 37,
+      "plan_elapsed_ms": 37,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Index Scan",
+          "table": "[dim_task_state]",
+          "index": "[UQ_dim_task_state_business]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_area]",
+          "index": "[PK_dim_area]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_task]",
+          "index": "[IX_v31_delivery_order_state]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_task'. Scan count 31, logical reads 188, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_area'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_task_state'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 47 ms,  elapsed time = 48 ms."
+      ]
+    },
+    "Q3_hub_stages": {
+      "rows": 4,
+      "sha256": "8b5fbd71aa8d4afd224c4781d6274c60f00dfe6d0708bf04f5eb9248a0fffd8c",
+      "elapsed_client_ms": [
+        18.984,
+        19.086,
+        19.014
+      ],
+      "median_client_ms": 19.014,
+      "logical_reads": 286,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_hub_visit",
+          "logical_reads": 280
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 4
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 2
+        }
+      ],
+      "plan_cpu_ms": 21,
+      "plan_elapsed_ms": 21,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_hub_visit]",
+          "index": "[IX_v31_visit_out_hub_type]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_hub_visit'. Scan count 31, logical reads 280, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 31 ms,  elapsed time = 29 ms."
+      ]
+    },
+    "Q4_transfer_load": {
+      "rows": 4,
+      "sha256": "001a53989a5633f4977a3bd705da445ccdc5cd9b21dae65c595034b886b4f5f4",
+      "elapsed_client_ms": [
+        3.869,
+        3.016,
+        2.931
+      ],
+      "median_client_ms": 3.016,
+      "logical_reads": 103,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_courier_trip",
+          "logical_reads": 95
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 4
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 4
+        }
+      ],
+      "plan_cpu_ms": 2,
+      "plan_elapsed_ms": 2,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_courier_trip]",
+          "index": "[IX_v31_transfer_start_route]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_courier_trip'. Scan count 31, logical reads 95, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 2, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 8 ms."
+      ]
+    },
+    "Q5_peak_week": {
+      "rows": 80,
+      "sha256": "f83f6ff393e9ad9e88ce290760842e9af62a9c26dba35e4bd9398c78e1038dde",
+      "elapsed_client_ms": [
+        31.792,
+        29.858,
+        28.302
+      ],
+      "median_client_ms": 29.858,
+      "logical_reads": 240,
+      "io_tables": [
+        {
+          "table": "Worktable",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_task",
+          "logical_reads": 198
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 32
+        },
+        {
+          "table": "dim_role",
+          "logical_reads": 8
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 2
+        }
+      ],
+      "plan_cpu_ms": 37,
+      "plan_elapsed_ms": 38,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_role]",
+          "index": "[PK_dim_role]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_task]",
+          "index": "[IX_v31_workload_ready]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_task]",
+          "index": "[IX_v31_workload_done]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_task'. Scan count 2, logical reads 198, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 16, logical reads 32, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_role'. Scan count 4, logical reads 8, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 0 ms,  elapsed time = 46 ms."
+      ]
+    },
+    "Q6_staff_capacity": {
+      "rows": 16,
+      "sha256": "428a577bfafbae2d1831fda616b8e4dc09afd2e86970076e1d7126356a13d910",
+      "elapsed_client_ms": [
+        4070.708,
+        4224.994,
+        3932.501
+      ],
+      "median_client_ms": 4070.708,
+      "logical_reads": 651025,
+      "io_tables": [
+        {
+          "table": "fact_employee_shift",
+          "logical_reads": 25200
+        },
+        {
+          "table": "fact_hub_daily",
+          "logical_reads": 1984
+        },
+        {
+          "table": "Worktable",
+          "logical_reads": 1512
+        },
+        {
+          "table": "dim_date",
+          "logical_reads": 42
+        },
+        {
+          "table": "dim_role",
+          "logical_reads": 40
+        },
+        {
+          "table": "dim_hub",
+          "logical_reads": 34
+        },
+        {
+          "table": "Workfile",
+          "logical_reads": 0
+        },
+        {
+          "table": "fact_task",
+          "logical_reads": 622213
+        }
+      ],
+      "plan_cpu_ms": 3986,
+      "plan_elapsed_ms": 3987,
+      "plan_files": 1,
+      "access_operators": [
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_task]",
+          "index": "[IX_v31_workload_done]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_task]",
+          "index": "[IX_v31_workload_ready]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_role]",
+          "index": "[PK_dim_role]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_task]",
+          "index": "[PK_fact_task]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_hub]",
+          "index": "[PK_dim_hub]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_role]",
+          "index": "[PK_dim_role]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[dim_date]",
+          "index": "[PK_dim_date]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_employee_shift]",
+          "index": "[PK_fact_employee_shift]"
+        },
+        {
+          "physical_op": "Index Seek",
+          "table": "[fact_hub_daily]",
+          "index": "[UQ_fact_hub_daily]"
+        },
+        {
+          "physical_op": "Clustered Index Seek",
+          "table": "[fact_hub_daily]",
+          "index": "[PK_fact_hub_daily]"
+        },
+        {
+          "physical_op": "Clustered Index Scan",
+          "table": "[fact_employee_shift]",
+          "index": "[PK_fact_employee_shift]"
+        }
+      ],
+      "raw_messages": [
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]SQL Server parse and compile time: \n   CPU time = 0 ms, elapsed time = 0 ms.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_employee_shift'. Scan count 28, logical reads 25200, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_hub_daily'. Scan count 0, logical reads 1984, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Worktable'. Scan count 1, logical reads 1512, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_date'. Scan count 17, logical reads 42, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_role'. Scan count 4, logical reads 40, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'dim_hub'. Scan count 1, logical reads 34, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Table 'fact_task'. Scan count 18, logical reads 622213, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.",
+        "[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]\n SQL Server Execution Times:\n   CPU time = 3906 ms,  elapsed time = 4018 ms."
+      ]
+    }
+  },
+  "comparison": {
+    "Q1_july_yoy": {
+      "same_result": true,
+      "client_before_ms": 138.185,
+      "client_after_ms": 62.083,
+      "client_improvement_pct": 55.07,
+      "reads_before": 5041,
+      "reads_after": 260,
+      "reads_improvement_pct": 94.84
+    },
+    "Q2_delivery_attempts": {
+      "same_result": true,
+      "client_before_ms": 231.986,
+      "client_after_ms": 32.462,
+      "client_improvement_pct": 86.01,
+      "reads_before": 38784,
+      "reads_after": 197,
+      "reads_improvement_pct": 99.49
+    },
+    "Q3_hub_stages": {
+      "same_result": true,
+      "client_before_ms": 74.519,
+      "client_after_ms": 19.014,
+      "client_improvement_pct": 74.48,
+      "reads_before": 8759,
+      "reads_after": 286,
+      "reads_improvement_pct": 96.73
+    },
+    "Q4_transfer_load": {
+      "same_result": true,
+      "client_before_ms": 37.809,
+      "client_after_ms": 3.016,
+      "client_improvement_pct": 92.02,
+      "reads_before": 2637,
+      "reads_after": 103,
+      "reads_improvement_pct": 96.09
+    },
+    "Q5_peak_week": {
+      "same_result": true,
+      "client_before_ms": 322.946,
+      "client_after_ms": 29.858,
+      "client_improvement_pct": 90.75,
+      "reads_before": 77354,
+      "reads_after": 240,
+      "reads_improvement_pct": 99.69
+    },
+    "Q6_staff_capacity": {
+      "same_result": true,
+      "client_before_ms": 4864.727,
+      "client_after_ms": 4070.708,
+      "client_improvement_pct": 16.32,
+      "reads_before": 724620,
+      "reads_after": 651025,
+      "reads_improvement_pct": 10.16
+    }
+  },
+  "space_final": {
+    "allocated_data_mib": 4480.0,
+    "used_data_mib": 4267.8125
+  },
+  "retained_indexes": [
+    {
+      "table": "fact_task",
+      "name": "IX_v31_delivery_order_state",
+      "reserved_mib": 9.320312
+    },
+    {
+      "table": "fact_shipment_lifecycle",
+      "name": "IX_v31_ship_order_area_service",
+      "reserved_mib": 16.820312
+    },
+    {
+      "table": "fact_courier_trip",
+      "name": "IX_v31_transfer_start_route",
+      "reserved_mib": 0.632812
+    },
+    {
+      "table": "fact_hub_visit",
+      "name": "IX_v31_visit_out_hub_type",
+      "reserved_mib": 24.570312
+    },
+    {
+      "table": "fact_task",
+      "name": "IX_v31_workload_done",
+      "reserved_mib": 14.632812
+    },
+    {
+      "table": "fact_task",
+      "name": "IX_v31_workload_ready",
+      "reserved_mib": 14.632812
+    }
+  ]
+}

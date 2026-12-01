@@ -1,0 +1,2 @@
+{{ config(materialized='table', schema='transform', pre_hook=v31_t10_binding(), as_columnstore=false) }}
+SELECT t.service_id,CASE WHEN t._q_service_name='VALID' THEN t.service_name END service_name,CASE WHEN t._q_sla_hours='VALID' THEN t.sla_hours END sla_hours,CASE WHEN t._q_pickup_target_hours='VALID' THEN t.pickup_target_hours END pickup_target_hours FROM {{ source('v31_t10_stg', 'services') }} t WHERE t._q_service_id='VALID' AND t.service_id IS NOT NULL

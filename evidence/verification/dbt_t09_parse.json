@@ -1,0 +1,13 @@
+{
+  "stage": "t09",
+  "status": "PASS",
+  "counts": {
+    "model": 55,
+    "test": 58,
+    "operation": 1
+  },
+  "sources": 16,
+  "legacy_nodes": [],
+  "scope": "dbt parse only; no database connectivity/build claim",
+  "warnings": "Unused configuration paths retained for accepted project SHA-256"
+}

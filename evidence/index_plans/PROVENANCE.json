@@ -1,0 +1,124 @@
+{
+  "status": "REVIEWED_NO_REDACTION_NEEDED",
+  "benchmark_status": "PASS_INDEX_BENCHMARK_KEPT",
+  "benchmark_source": "logs/index_benchmark/20261130_132620_ef423954",
+  "files": [
+    {
+      "file": "before_Q1_july_yoy.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/before_Q1_july_yoy.sqlplan",
+      "sha256": "0e9fa9598f7b0898c1a38c232cb5a44ee32dd6591d6d343760e99bc4c7f6510e",
+      "bytes": 50493,
+      "query": "Q1_july_yoy",
+      "phase": "before",
+      "redacted": false
+    },
+    {
+      "file": "before_Q2_delivery_attempts.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/before_Q2_delivery_attempts.sqlplan",
+      "sha256": "a6bc91e645f95bf19cf0c435f73605ec028c9ba60ad3cd36bb42979ec6964d40",
+      "bytes": 58003,
+      "query": "Q2_delivery_attempts",
+      "phase": "before",
+      "redacted": false
+    },
+    {
+      "file": "before_Q3_hub_stages.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/before_Q3_hub_stages.sqlplan",
+      "sha256": "7432046545d5ffe726bf701e439e86beb6da9b60448cc872c709ab968f0d9f36",
+      "bytes": 53591,
+      "query": "Q3_hub_stages",
+      "phase": "before",
+      "redacted": false
+    },
+    {
+      "file": "before_Q4_transfer_load.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/before_Q4_transfer_load.sqlplan",
+      "sha256": "5155d33b859baf56c13bb4250a9284936d3adc907da5edad56fc11851c31e4ee",
+      "bytes": 47683,
+      "query": "Q4_transfer_load",
+      "phase": "before",
+      "redacted": false
+    },
+    {
+      "file": "before_Q5_peak_week.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/before_Q5_peak_week.sqlplan",
+      "sha256": "10d9c749f59e92f0846afd3d0035dd58b2f27a92685f3c062ea8d4a784952766",
+      "bytes": 59768,
+      "query": "Q5_peak_week",
+      "phase": "before",
+      "redacted": false
+    },
+    {
+      "file": "before_Q6_staff_capacity.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/before_Q6_staff_capacity.sqlplan",
+      "sha256": "a7454880695c833b63e43d734daf7a56915d5df4d7e8578f2c11f69dbfb7e06a",
+      "bytes": 187503,
+      "query": "Q6_staff_capacity",
+      "phase": "before",
+      "redacted": false
+    },
+    {
+      "file": "after_Q1_july_yoy.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/after_Q1_july_yoy.sqlplan",
+      "sha256": "a98bd6d105a68c831a99013e3d10db89517c286fddb42dbda0269cea8d931698",
+      "bytes": 45007,
+      "query": "Q1_july_yoy",
+      "phase": "after",
+      "redacted": false
+    },
+    {
+      "file": "after_Q2_delivery_attempts.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/after_Q2_delivery_attempts.sqlplan",
+      "sha256": "9a486243530625f2252506029bb0adc41ebd565be3c7361dbebb228703a88268",
+      "bytes": 47618,
+      "query": "Q2_delivery_attempts",
+      "phase": "after",
+      "redacted": false
+    },
+    {
+      "file": "after_Q3_hub_stages.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/after_Q3_hub_stages.sqlplan",
+      "sha256": "e198a049c625c8f3ae1023c7e7cbb71308b2d2a7806ebd8c0062e6c1b9f43d79",
+      "bytes": 42982,
+      "query": "Q3_hub_stages",
+      "phase": "after",
+      "redacted": false
+    },
+    {
+      "file": "after_Q4_transfer_load.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/after_Q4_transfer_load.sqlplan",
+      "sha256": "538cf0a7fe6070be89dc1ee35c86b1ac4a23d2b065070b3578032ae521d2993a",
+      "bytes": 45017,
+      "query": "Q4_transfer_load",
+      "phase": "after",
+      "redacted": false
+    },
+    {
+      "file": "after_Q5_peak_week.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/after_Q5_peak_week.sqlplan",
+      "sha256": "cf391d8146582819286f010c7bf83befad49ab1dc918f357a8dab580863b0c2f",
+      "bytes": 50467,
+      "query": "Q5_peak_week",
+      "phase": "after",
+      "redacted": false
+    },
+    {
+      "file": "after_Q6_staff_capacity.sqlplan",
+      "source": "logs/index_benchmark/20261130_132620_ef423954/after_Q6_staff_capacity.sqlplan",
+      "sha256": "403c190125a3a08aa2b2776eaa4d3e6663874eddd82b703e2ea076ccbf487121",
+      "bytes": 183636,
+      "query": "Q6_staff_capacity",
+      "phase": "after",
+      "redacted": false
+    }
+  ],
+  "retained_metadata": [
+    "SQL Server engine build",
+    "logical database ExpressCourierDW_V3_1",
+    "schema/table/index names",
+    "simulated HN/HCM/date/role filter literals",
+    "execution operators, estimates, runtime and resource counters"
+  ],
+  "review": "XML parse plus pattern scan: no host/login/user names, Windows file paths, connection strings or credential literals found. Logical DB name is already documented and needed for plan interpretation.",
+  "scope": "Historical plan files; no benchmark or SQL execution performed"
+}
